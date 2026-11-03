@@ -1,0 +1,29 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}{{ 'Edit budget' if budget else 'New budget' }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">{{ 'Edit budget' if budget else 'New budget' }}</h1>
+    <p class="page-sub">
+      {% if budget %}{{ budget.category.name }} · {{ month.label }}{% else %}For {{ month.label }}{% endif %}
+    </p>
+  </div>
+</div>
+<div class="surface form-surface">
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    {% if not budget %}
+      {{ field(form.category_id, size=None, autofocus=True,
+               hint="Only your expense categories without a budget this month are listed.") }}
+    {% endif %}
+    {{ field(form.amount, size=None, autocomplete='off', prefix=currency_symbol(), autofocus=(budget is not none),
+             hint="The most you plan to spend in this category during " ~ month.label ~ ".") }}
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-brand">{{ form.submit.label.text }}</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('budgets.index', year=month.year, month=month.number) }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

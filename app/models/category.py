@@ -46,8 +46,12 @@ class Category(db.Model):
         primaryjoin="Category.id == Transaction.category_id",
         foreign_keys="Transaction.category_id",
     )
+    # A budget is meaningless without its category: the database removes it
+    # (ON DELETE CASCADE). passive_deletes stops SQLAlchemy from first trying to
+    # set budgets.category_id to NULL, which is not allowed and made the delete fail.
     budgets: Mapped[list[Budget]] = relationship(
         back_populates="category",
         primaryjoin="Category.id == Budget.category_id",
         foreign_keys="Budget.category_id",
+        passive_deletes=True,
     )

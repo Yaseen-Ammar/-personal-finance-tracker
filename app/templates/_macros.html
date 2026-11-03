@@ -140,6 +140,32 @@
   <div class="share-bar" aria-hidden="true"><span style="width: {{ [share, 100]|min }}%"></span></div>
 {% endmacro %}
 
+{# ---- Budgets ---- #}
+
+{# Progress bar for one BudgetLine. The bar is capped at 100% wide; the real percentage
+   (which can exceed 100) is in the label and in aria-valuetext for screen readers. #}
+{% macro budget_progress(l) %}
+  {% set st = l.status.value %}
+  <div class="progress budget-progress" role="progressbar"
+       aria-label="{{ l.category.name }} budget used"
+       aria-valuenow="{{ l.bar_width }}" aria-valuemin="0" aria-valuemax="100"
+       aria-valuetext="{{ l.percent }}% used, {{ ('over budget by ' ~ (l.over_by|currency)) if st == 'over' else ((l.remaining|currency) ~ ' left') }}">
+    <div class="progress-bar budget-{{ st }}" style="width: {{ l.bar_width }}%"></div>
+  </div>
+{% endmacro %}
+
+{# Status in words + a symbol, so it never depends on colour alone. #}
+{% macro budget_status(l) %}
+  {% set st = l.status.value %}
+  {% if st == 'over' %}
+    <span class="budget-tag budget-tag-over"><span aria-hidden="true">▲</span> Over by {{ l.over_by|currency }}</span>
+  {% elif st == 'warning' %}
+    <span class="budget-tag budget-tag-warning"><span aria-hidden="true">●</span> Close to limit · {{ l.remaining|currency }} left</span>
+  {% else %}
+    <span class="budget-tag budget-tag-ok">{{ l.remaining|currency }} left</span>
+  {% endif %}
+{% endmacro %}
+
 {# Bootstrap pagination for a Flask-SQLAlchemy Pagination object. #}
 {% macro render_pagination(p) %}
   {% if p.pages > 1 %}

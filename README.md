@@ -52,6 +52,12 @@ and understand your finances through a dashboard, analytics and exportable repor
 - Search by description, filter by type, category, account and date, sort by date or amount, and paginate
 - Default categories for every new user, plus custom categories with sensible rules (a category in use cannot be deleted or re-typed)
 
+**Budgets**
+- Monthly spending limits per expense category, with a progress bar showing how much is used and how much is left
+- Clear status that never relies on colour alone: fine, **close to limit** (80% or more), or **over budget**, with the exact overspend
+- A budgets summary on the dashboard, a list of spending that has no budget yet, and one-click "copy last month's budgets"
+- Calculated from the same figures as the dashboard: transfers are never spending, and the maths is exact `Decimal`
+
 **Dashboard, analytics and reports**
 - Monthly dashboard: total balance, income, expenses, net cash flow, savings rate, change versus the previous month, and recent transactions
 - Interactive [Chart.js](https://www.chartjs.org/) charts: income vs expenses, spending by category, cash-flow trend with running total
@@ -188,7 +194,7 @@ so a new route cannot be added without authentication by forgetting a decorator.
 - [x] Phase 2: models, migrations and authentication
 - [x] Phase 3: accounts, transactions, categories and transfers
 - [x] Phase 4: dashboard, analytics and reports (CSV export)
-- [ ] Phase 5: monthly category budgets with progress tracking
+- [x] Phase 5: monthly category budgets with progress tracking and overspending alerts
 - [ ] Phase 6: hardening, login rate limiting and a custom 500 page
 - [x] Screenshots (desktop; mobile screenshots still to add)
 - [ ] Phase 7: final polish and documentation
@@ -197,7 +203,7 @@ so a new route cannot be added without authentication by forgetting a decorator.
 
 - Charts load Chart.js from a CDN, so they need an internet connection (tables and totals still work offline).
 - Transfers can be deleted but not edited, and accounts can be archived but not deleted.
-- Budgets exist in the database schema but have no user interface yet.
+- Budgets are per category and per calendar month (no rollover of unspent amounts and no yearly budgets yet).
 
 ## License
 

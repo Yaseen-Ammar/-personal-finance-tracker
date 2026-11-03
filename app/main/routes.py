@@ -3,6 +3,7 @@ from flask_login import current_user, login_required
 
 from app.services.account_service import summarize_accounts
 from app.services.analytics_service import build_dashboard, year_choices
+from app.services.budget_service import summarize as summarize_budgets
 from app.services.chart_data import dashboard_charts
 from app.services.periods import parse_month
 
@@ -27,6 +28,7 @@ def dashboard():
     return render_template(
         "main/dashboard.html",
         data=data,
+        budgets=summarize_budgets(current_user.id, month) if accounts else None,
         accounts=accounts,
         total_balance=total_balance,
         years=year_choices(current_user.id),

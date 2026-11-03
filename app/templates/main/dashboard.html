@@ -1,5 +1,5 @@
 {% extends "app_base.html" %}
-{% from "_macros.html" import stat_card, change_note, month_picker, share_bar, amount, balance %}
+{% from "_macros.html" import stat_card, change_note, month_picker, share_bar, amount, balance, budget_progress, budget_status %}
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
@@ -112,6 +112,39 @@
       </section>
     </div>
   </div>
+  {% endif %}
+
+  {% if budgets and data.has_transactions %}
+  <section class="surface mt-4" aria-labelledby="bud-title">
+    <div class="surface-head">
+      <h2 id="bud-title" class="surface-title">Budgets · {{ data.month.short_label }}</h2>
+      <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('budgets.index', year=data.month.year, month=data.month.number) }}">Manage</a>
+    </div>
+    {% if budgets.lines %}
+    <ul class="budget-list">
+      {% for l in budgets.lines[:4] %}
+      <li class="budget-row">
+        <div class="budget-head">
+          <span class="rank-name">{{ l.category.name }}</span>
+          <span class="amt">{{ l.spent|currency }} <span class="text-muted fw-normal">of {{ l.limit|currency }}</span></span>
+        </div>
+        {{ budget_progress(l) }}
+        <div class="budget-foot"><div>{{ budget_status(l) }} <span class="rank-share">· {{ l.percent }}% used</span></div></div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="small px-3 py-2 mb-0 border-top">
+      {% if budgets.over_count %}<strong class="budget-tag-over">{{ budgets.over_count }} over budget</strong> ·{% endif %}
+      {{ budgets.lines|length }} budget{{ '' if budgets.lines|length == 1 else 's' }} this month
+      {% if budgets.lines|length > 4 %}· <a href="{{ url_for('budgets.index', year=data.month.year, month=data.month.number) }}">see all</a>{% endif %}
+    </p>
+    {% else %}
+    <div class="empty-state empty-state-sm">
+      <p class="mb-2">No budgets for {{ data.month.label }}. Set a monthly limit and see how you're doing.</p>
+      <a href="{{ url_for('budgets.new', year=data.month.year, month=data.month.number) }}">Create a budget</a>
+    </div>
+    {% endif %}
+  </section>
   {% endif %}
 
   <div class="row g-4 mt-0">

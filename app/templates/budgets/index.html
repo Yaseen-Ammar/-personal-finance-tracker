@@ -1,0 +1,99 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import stat_card, month_picker, budget_progress, budget_status, confirm_button %}
+{% block title %}Budgets{% endblock %}
+
+{% block content %}
+{% set month = summary.month %}
+{% set previous = month.shift(-1) %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Budgets</h1>
+    <p class="page-sub">Monthly spending limits for {{ month.label }}. Transfers don't count towards spending.</p>
+  </div>
+  {{ month_picker(month, years, 'budgets.index') }}
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-4">
+  <a class="btn btn-brand" href="{{ url_for('budgets.new', year=month.year, month=month.number) }}">New budget</a>
+  {% if summary.copyable_count %}
+  <form method="post" action="{{ url_for('budgets.copy', year=month.year, month=month.number) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-outline-secondary">Copy budgets from {{ previous.short_label }}</button>
+  </form>
+  {% endif %}
+</div>
+
+{% if summary.lines %}
+  <div class="stat-grid">
+    {% call stat_card('Total budgeted', summary.total_budgeted|currency) %}
+      {{ summary.lines|length }} categor{{ 'y' if summary.lines|length == 1 else 'ies' }}
+    {% endcall %}
+    {% call stat_card('Spent so far', summary.total_spent|currency) %}
+      {{ summary.percent_spent }}% of your budgets
+    {% endcall %}
+    {% call stat_card('Remaining' if summary.remaining >= 0 else 'Over budget by', (summary.remaining|abs)|currency, 'bad' if summary.remaining < 0 else 'good') %}
+      Across budgeted categories
+    {% endcall %}
+    {% call stat_card('Need attention', summary.over_count + summary.warning_count, 'bad' if summary.over_count else '') %}
+      {{ summary.over_count }} over, {{ summary.warning_count }} close to limit
+    {% endcall %}
+  </div>
+
+  <section class="surface" aria-labelledby="bud-list-title">
+    <div class="surface-head"><h2 id="bud-list-title" class="surface-title">Your budgets · most at risk first</h2></div>
+    <ul class="budget-list">
+      {% for l in summary.lines %}
+      <li class="budget-row">
+        <div class="budget-head">
+          <span class="rank-name">{{ l.category.name }}</span>
+          <span class="amt">{{ l.spent|currency }} <span class="text-muted fw-normal">of {{ l.limit|currency }}</span></span>
+        </div>
+        {{ budget_progress(l) }}
+        <div class="budget-foot">
+          <div>{{ budget_status(l) }} <span class="rank-share">· {{ l.percent }}% used</span></div>
+          <div class="d-flex gap-1">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('budgets.edit', budget_id=l.budget.id) }}">Edit<span class="visually-hidden"> {{ l.category.name }} budget</span></a>
+            {{ confirm_button(url_for('budgets.delete', budget_id=l.budget.id), 'Delete budget?',
+                              'Delete the ' ~ month.label ~ ' budget for "' ~ l.category.name ~ '"? Your transactions are not affected.') }}
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% if summary.unbudgeted %}
+  <section class="surface mt-4" aria-labelledby="unbud-title">
+    <div class="surface-head">
+      <h2 id="unbud-title" class="surface-title">Spending without a budget · {{ summary.unbudgeted_total|currency }}</h2>
+    </div>
+    <ul class="list-group list-group-flush">
+      {% for c in summary.unbudgeted %}
+      <li class="list-group-item d-flex justify-content-between align-items-center gap-3">
+        <span>{{ c.name }} <span class="amt ms-2">{{ c.total|currency }}</span></span>
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('budgets.new', year=month.year, month=month.number, category=c.category_id) }}">Set a budget<span class="visually-hidden"> for {{ c.name }}</span></a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+{% else %}
+  <section class="surface onboarding" aria-labelledby="no-budgets">
+    <h2 id="no-budgets" class="onboarding-title">No budgets for {{ month.label }}</h2>
+    <p class="text-muted mb-3">
+      A budget is a monthly limit for one spending category, for example Groceries at $400.
+      You'll see how much is left, and get a warning as you approach the limit.
+    </p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-brand" href="{{ url_for('budgets.new', year=month.year, month=month.number) }}">{{ 'Create a budget' if summary.has_previous else 'Create your first budget' }}</a>
+    </div>
+    {% if summary.unbudgeted %}
+    <p class="small text-muted mt-4 mb-0">
+      You've spent {{ summary.unbudgeted_total|currency }} this month, mostly on
+      {{ summary.unbudgeted[:3]|map(attribute='name')|join(', ') }}. Those are good places to start.
+    </p>
+    {% endif %}
+  </section>
+{% endif %}
+{% endblock %}

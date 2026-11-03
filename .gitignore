@@ -2,6 +2,19 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+
+# Database dumps and backups (these contain real financial data)
+*.sql
+*.dump
+*.bak
+*.backup
+*.sql.gz
 
 # Virtual environments
 .venv/
@@ -14,7 +27,11 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
+.mypy_cache/
+.ruff_cache/
 
 # Editors / OS
 .vscode/
@@ -24,6 +41,7 @@ Thumbs.db
 
 # Local data
 *.sqlite
+*.sqlite3
 *.db
 *.log
 instance/

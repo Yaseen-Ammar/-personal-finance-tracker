@@ -210,6 +210,21 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-body
   .period-picker .form-select { min-width: 6.5rem; }
 }
 
+/* ---- Budgets ---- */
+.budget-list { list-style: none; margin: 0; padding: 0; }
+.budget-row { padding: 1rem 1.25rem; border-bottom: 1px solid #ece4d3; display: grid; gap: .5rem; }
+.budget-row:last-child { border-bottom: 0; }
+.budget-head, .budget-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.budget-progress { height: 10px; background-color: #e9e2d2; border-radius: 99px; }
+/* Fills are >= 3:1 against the track (WCAG 1.4.11) and are never the only status cue. */
+.progress-bar.budget-ok { background-color: var(--gain); }
+.progress-bar.budget-warning { background-color: #a86b00; }
+.progress-bar.budget-over { background-color: var(--loss); }
+.budget-tag { font-weight: 600; font-size: .85rem; }
+.budget-tag-ok { color: var(--ink-soft); font-weight: 500; }
+.budget-tag-warning { color: #8a5a00; }
+.budget-tag-over { color: var(--loss); }
+
 /* Pagination in brand colours (Bootstrap defaults to its own blue). */
 .pagination {
   --bs-pagination-color: var(--brand); --bs-pagination-hover-color: var(--brand-dark);

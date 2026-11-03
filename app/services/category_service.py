@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from sqlalchemy import func, select
 
 from app.extensions import db
-from app.models import Category, FlowType, Transaction
+from app.models import Budget, Category, FlowType, Transaction
 
 from .common import ServiceError, commit, get_owned_or_404
 from .validation import clean_text
@@ -95,6 +95,12 @@ def _transaction_count(category_id: int) -> int:
     ).scalar_one()
 
 
+def _budget_count(category_id: int) -> int:
+    return db.session.execute(
+        select(func.count(Budget.id)).where(Budget.category_id == category_id)
+    ).scalar_one()
+
+
 def update_category(user_id: int, category_id: int, name: str, flow: FlowType) -> Category:
     category = get_owned_or_404(Category, category_id, user_id)
     if category.is_default:
@@ -105,6 +111,12 @@ def update_category(user_id: int, category_id: int, name: str, flow: FlowType) -
         if used:
             raise ServiceError(
                 f"This category has {used} transaction(s), so its type can't be changed."
+            )
+        budgets = _budget_count(category.id)
+        if budgets:  # budgets only make sense for expense categories
+            raise ServiceError(
+                f"This category has {budgets} budget(s), so its type can't be changed. "
+                "Delete its budgets first."
             )
     if _name_taken(user_id, flow, name, exclude_id=category.id):
         raise ServiceError(f"You already have a {flow.value} category named '{name}'.")

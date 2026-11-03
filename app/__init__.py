@@ -48,6 +48,7 @@ def create_app(config_name: str | None = None) -> Flask:
     from .accounts import bp as accounts_bp
     from .analytics import bp as analytics_bp
     from .auth import bp as auth_bp
+    from .budgets import bp as budgets_bp
     from .categories import bp as categories_bp
     from .main import bp as main_bp
     from .reports import bp as reports_bp
@@ -56,7 +57,7 @@ def create_app(config_name: str | None = None) -> Flask:
 
     for blueprint in (
         auth_bp, main_bp, accounts_bp, categories_bp, transactions_bp, transfers_bp,
-        analytics_bp, reports_bp,
+        analytics_bp, reports_bp, budgets_bp,
     ):
         app.register_blueprint(blueprint)
 

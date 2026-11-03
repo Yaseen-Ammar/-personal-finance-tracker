@@ -21,7 +21,7 @@
         <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('categories.edit', category_id=r.category.id) }}">Edit</a>
         {% if r.transaction_count == 0 %}
           {{ confirm_button(url_for('categories.delete', category_id=r.category.id),
-                            'Delete category?', 'Delete "' ~ r.category.name ~ '"? This cannot be undone.') }}
+                            'Delete category?', 'Delete "' ~ r.category.name ~ '"? Any budgets for it are removed too. This cannot be undone.') }}
         {% else %}
           <button class="btn btn-sm btn-outline-danger" disabled
                   title="In use by {{ r.transaction_count }} transaction(s)">Delete</button>
