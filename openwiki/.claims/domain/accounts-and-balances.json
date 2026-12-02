@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2a8bbf0a45ac809a5a725444e59743a50ce7a23a8ca32700f1a7a2c9e7bdf2d6",
+  "pageVersion": "sha256:31b52fcddd7fc47e60c1c8f81bc96a759c50170dbadad4cbb5e90159180d78ae",
   "claims": [
     {
       "id": "claim_24f2a36a91b641d6b4862520f39efefb",
@@ -115,10 +115,24 @@
           "version": "repo-lines-v1:sha256:6034b8cc5f973f06d3cd400bf5c874ae8e37098ac3b82de5af97a4e58d066752:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YWNiYTRiZDlhMjkwODNkMmZmNjViY2Q1NDdlNjM4NjFiMDNjZjAzZDVmMTE0NjYwZTFhMTM1YzU3ODBiYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZDQ3ZGM4MDBlOWI5NTk5NmI0ZWQwNDA0YTdjOTI0YThiZmY1NjhlOTMxNjVhMWE5OGJiYjM5OGMxYTJkOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ODQ1NWQ2NjZjNzc1NGJhZWM5MjE4MWE5YzNiMGNlNDJjODI5ZDc0YzY2ZmI0OTNmYzFiNzk3M2NiMTIwMDcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_ae9126aa7a3e458488b60d1f1b8a9ff1",
+      "statement": "Both creating and deleting a transfer lock the two account rows with SELECT ... FOR UPDATE and reject the operation if either account is archived, so archived accounts stay read-only for transfers even under concurrent archiving.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transfer_service.py#L60-L67",
+          "version": "repo-lines-v1:sha256:f98b3d5fbd9f53e9401598cd5bb2c078ea7f87766d3039dbf8f618a07b137d6f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ5NzEwNTIxMGYyYWM2MTIwMmZkMWJjODMwYzBkMWI3YjhmZTg1MDE2ZWE2MmNkNTFhYzIzNzgyNTFjY2UyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGQ4OGIzZTllOWNiNjVlZDhkNGZhMjQ2ZjAxODkzYWMwMTJjYmJjYTJlMTRlOGYzMzFkOGM0NjViOGRiZGI5YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjBmZjM0ZmEyMGE0NjBjNDc0YTBmNGI5MmExM2JiODk3NzJjNmNjNjcyMWU3YTFiMGZiOGYyYTFlZTBmMTIyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2NlZTJlYzExZWNjNzg2OTE1ZGQ0MjEyYzc2MTg1ZWUwMzFkOGI0NmFkM2NhMDYzODRiMzdmYWQ0ZGUyNGJiYSJ9"
+        },
+        {
+          "resource": "repo://app/services/transfer_service.py#L82-L94",
+          "version": "repo-lines-v1:sha256:b120b7f47186817d1209b96078afa3a1c220a86443be3c857fe40aa9ddf6bb7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMTE1YjI5NzMxMDE1YjM3NTE3NjFmMDZlZGU3YjBhODI2NWNhZGE3MzA1MmE4NTk2N2VkZjRiNjZhMWM0YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTFmZWUyYjAwZjgwNzJjZTM4MmI0ZTBiMTkzMGE3M2ZmNjBkZmUyZjYwODVmODFlMjBmZjY1YWQwNWUyN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNzNjMzRjNTg5NjI0MzNmYTc5MDFiZDcwZDQ4NmE3M2M2NmRjZjUzOTkwMTAwNjJkZTg2MzMxYzJiYmQ1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZDNiNjM0NjgzZGFkYzI5ODQ3YzZjZjZkMTFmZGNkYjQ1YjlmZjUzZTEzNTFmZDY4YzM4NjE4ZDhjYmZkYmQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-02T12:47:09.626Z"
   }
 }

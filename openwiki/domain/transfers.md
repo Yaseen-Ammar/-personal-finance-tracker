@@ -1,11 +1,11 @@
 ---
 type: domain
 title: Transfers Between Accounts
-description: How Ledgerly moves money between a user's own accounts. Each transfer is a single row outside the transactions table, so it is never half-applied and never counted as income or expense. Creation locks both accounts in id order, archived accounts are blocked, transfers can be deleted but not edited, and database constraints back up the rules.
+description: How Ledgerly moves money between a user's own accounts. Each transfer is a single row outside the transactions table, so it is never half-applied and never counted as income or expense. Creating and deleting a transfer both lock the two accounts in id order and re-read their archived state under the lock, transfers can be deleted but not edited, and database constraints back up the rules.
 tags: [transfers, accounts, locking, concurrency, domain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:10:24.700Z
+    at: 2026-12-02T12:47:09.626Z
 sources:
   - id: openwiki-source-c6bda3e537abd65962f806d8
     resource: repo://app/models/transfer.py
@@ -23,7 +23,7 @@ sources:
     resource: repo://tests/test_balances.py
   - id: openwiki-source-38499cf88f4803fa3d994d8c
     resource: repo://tests/test_transfers.py
-generated: { by: "claude-code", at: "2026-12-02T12:10:24.700Z" }
+generated: { by: "claude-code", at: "2026-12-02T12:47:09.626Z" }
 ---
 
 # Transfers Between Accounts
@@ -48,24 +48,48 @@ A transfer is a **single row** in its own `transfers` table, with `from_account_
 
 `tests/test_transfers.py` bypasses the service and inserts rows directly to prove that the database alone rejects a same-account transfer and a cross-user transfer. See [Data Model and Schema](../architecture/data-model.md).
 
+## Locking the two accounts
+
+Both write operations start by calling the private helper `_lock_accounts(user_id, account_ids)`. It runs one statement:
+
+```
+SELECT … FROM accounts
+WHERE id IN (a, b) AND user_id = :me
+ORDER BY id
+FOR UPDATE
+```
+
+and returns the rows it finds as a dict keyed by account id. Three details matter:
+
+- **Id order.** The ids are sorted and the rows are locked in id order, so two concurrent requests on the same pair of accounts take the locks in the same order and can't deadlock.
+- **Owner filter.** The `user_id` condition means an id the user doesn't own simply doesn't come back. The helper never returns another user's account.
+- **Fresh values (`populate_existing`).** The statement uses the `populate_existing` execution option, so SQLAlchemy overwrites any `Account` already loaded in this session with the values read under the lock. Without it, an account loaded earlier in the request (for example through `transfer.from_account`) would keep a stale `is_archived` from before the lock, and the archived check could pass even though another request had just archived the account.
+
+`FOR UPDATE` takes effect on MySQL/InnoDB. On the SQLite test database it compiles but does not lock, so the blocking itself is only exercised against MySQL. The tests check the SQL that MySQL would receive instead (see [Tests](#tests)).
+
 ## Creating a transfer
 
 `create_transfer(user_id, TransferInput)` runs these steps:
 
 1. Reject `from == to` ("Choose two different accounts for a transfer.").
 2. Validate the amount (`validate_amount`, error label "Transfer amount"), the date and the description (at most 255 characters). See [Money, Validation and Currency Display](../concepts/money-and-validation.md).
-3. **Lock both account rows**: `SELECT … FROM accounts WHERE id IN (a, b) AND user_id = :me ORDER BY id FOR UPDATE`. The accounts are locked in id order so two concurrent transfers between the same pair can't deadlock. The lock also stops a concurrent request from archiving either account between the checks and the commit.
+3. **Lock both account rows** with `_lock_accounts`. The lock stops a concurrent request from archiving either account between the checks and the commit.
 4. If fewer than two rows come back, roll back and raise "Please choose valid accounts." A missing id means the account doesn't exist **or** belongs to someone else, and the message doesn't say which.
 5. If either account is archived, roll back and raise "'X' is archived. Restore it first."
 6. Insert the row and `commit("creating a transfer")`. On a database error, `commit()` rolls back, logs only the exception class, and raises a generic `ServiceError`. Tests check that a failed commit leaves no partial transfer and that the logs contain no amounts or descriptions.
-
-`FOR UPDATE` takes effect on MySQL/InnoDB. On the SQLite test database it compiles but does not lock, so the concurrency guarantee is only exercised against MySQL.
 
 ## Deleting, not editing
 
 Transfers have **no edit operation**. To correct one, delete it and record it again. The README lists this as a known limitation.
 
-`delete_transfer(user_id, transfer_id)` loads the row with `get_owned_or_404`, so another user's transfer returns 404. It refuses to delete if **either** account is archived ("Restore the archived account before deleting this transfer."), which keeps archived accounts read-only. Otherwise it deletes the row and commits. Both balances revert at once because they are derived.
+`delete_transfer(user_id, transfer_id)` runs these steps:
+
+1. Load the row with `get_owned_or_404`, so another user's transfer returns 404.
+2. **Lock both account rows** with `_lock_accounts`, exactly as creation does.
+3. If **either** locked account is archived, roll back (releasing the locks) and raise "Restore the archived account before deleting this transfer." This keeps archived accounts read-only.
+4. Otherwise delete the row and `commit("deleting a transfer")`. Both balances revert at once because they are derived.
+
+The archived check reads the rows returned under the lock, not the `transfer.from_account` / `transfer.to_account` relationships. An earlier version checked the relationships without a lock, so a concurrent archive could slip in between the check and the commit, and a cached `Account` could hide an archive that had already happened. Locking first, with `populate_existing`, closes both gaps.
 
 ## Routes and form
 
@@ -88,6 +112,8 @@ Transfers have **no edit operation**. To correct one, delete it and record it ag
 - archived accounts on either side;
 - atomicity when a commit fails, and log redaction;
 - the database-level checks with the app bypassed;
-- pagination order, and owner-only deletion.
+- pagination order, and owner-only deletion;
+- **delete versus a concurrent archive** (`test_delete_rechecks_archived_state_under_the_lock`, run once for each side). The test loads the transfer's accounts into the session, then archives one with a raw `UPDATE accounts SET is_archived = 1`. That changes the row without touching the cached `Account` objects, which is what a concurrent request looks like to the ORM. `delete_transfer` must still refuse, so the check has to use the row read under the lock;
+- **the lock statement itself** (`test_delete_locks_both_accounts_in_id_order`). Because SQLite drops `FOR UPDATE`, the test spies on `db.session.execute`, compiles each captured statement with the MySQL dialect, and asserts there is exactly one `FOR UPDATE` select on `accounts` that covers both account ids and orders by `accounts.id`.
 
 `tests/test_balances.py` checks that transfers never appear as income or expense and that the total across accounts stays the same.

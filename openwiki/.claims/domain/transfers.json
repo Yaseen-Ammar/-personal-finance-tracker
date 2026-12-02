@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d83a98a00edc9fa4e8561c55dc051960f7f6d57e6e5cfe9cf315253f6cea3287",
+  "pageVersion": "sha256:13e2cf813470bca9edd1db00d487c64f02900212a643eb5fb3f3d73438cc5aaf",
   "claims": [
     {
       "id": "claim_5d02210752c546459feafa5d9e65533e",
@@ -25,12 +25,12 @@
       "statement": "create_transfer locks both account rows with SELECT ... FOR UPDATE ordered by id, rejects the transfer if either id is not the user's or either account is archived, and then inserts and commits the single row.",
       "evidence": [
         {
-          "resource": "repo://app/services/transfer_service.py#L28-L70",
-          "version": "repo-lines-v1:sha256:23a4dbf8086386fcb96a0b8a9e825315d33ea7563f1368c42bf001fee96e9ec2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NWJhNjU2MGM2NmU1ODUwYzRjNWNhNTA5ZDIxNzdmNjFjY2MxOGVlYzUzMTE0ZTk1NWY3MGJmYTJkMDZmMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4OWM1YzA3ZGQxODlmYjE1MDlhNGI5YjNkNzY4MTMyM2VhNDhjOTJjOTNlY2M1MmZkYWM5Y2JlNjZlNDc2ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYzY5Nzg1MDkwOTQ4NWRlODRhYjMwY2ZhMTE4MDRkNmU5MTdkZTIwZjU0MjQ4NzZlMjUxNzdlZGNhYjhjYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzYjMxYWJhZDMzNmY5ZTI1YzU2NDZhZDJjZWQ5NjU4Y2I4NmY5YzEyYWIwNDU4MGUxNjBjNzFiNTQ3MjE1NjYifQ"
+          "resource": "repo://app/services/transfer_service.py#L28-L79",
+          "version": "repo-lines-v1:sha256:b856fb2c919a2c6d79a5f2f72f8074c844d2b142e5c68d2459a2bb40413c8a19:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzM0NGFlN2FlZmZmMjQxMDIyZWYyNDJiYjIxOGU4NTc3ZjZkOTMwNWZlN2U2OWZiZTYxZWEyMDdiOTdlZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4OWM1YzA3ZGQxODlmYjE1MDlhNGI5YjNkNzY4MTMyM2VhNDhjOTJjOTNlY2M1MmZkYWM5Y2JlNjZlNDc2ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYzY5Nzg1MDkwOTQ4NWRlODRhYjMwY2ZhMTE4MDRkNmU5MTdkZTIwZjU0MjQ4NzZlMjUxNzdlZGNhYjhjYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzYjMxYWJhZDMzNmY5ZTI1YzU2NDZhZDJjZWQ5NjU4Y2I4NmY5YzEyYWIwNDU4MGUxNjBjNzFiNTQ3MjE1NjYifQ"
         },
         {
-          "resource": "repo://tests/test_transfers.py#L126-L136",
-          "version": "repo-lines-v1:sha256:fedd6891d4c33d37784a1d6184b91e2d0575fae8501518c2ad4c2c19679d0aaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MWIzZjU0M2M2N2M2NGMxMzAzYzMzZGUzYjdhMTc1Y2VhYjkyMGUxYjZlYzY4MzAyMGMxZmI0ZjVhOWU5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MWZmMTA5NWEwYjM5Y2U5M2I0ODM4YTUwOTBhOTFmZjg1MDUxOTFjNGFjOTQxZjY2YTllNTMwZDQ2MTBiOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNGIxN2Q2NTdjZjU2YTNkYzM2MjM0Y2FhZTU3NTNhNWU0MzU4NmY3Njg4ZWQxMTNjYzY2NWM4N2JhMTVkNDEifQ"
+          "resource": "repo://tests/test_transfers.py#L127-L135",
+          "version": "repo-lines-v1:sha256:e9ff0832b7e77621f9e07d0b8f408f393699b96e57d5a47085e016394e43e60d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQxYjNmNTQzYzY3YzY0YzEzMDNjMzNkZTNiN2ExNzVjZWFiOTIwZTFiNmVjNjgzMDIwYzFmYjRmNWE5ZTkyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTcyY2ZkZjJmYjhkMjNiNjc3Y2Y0MmZlMDU0ZDBjMTU5YjQyMWU2ZWNlMzJmYzUzNDFiODExNGUxZjYxNWU1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDkxZmYxMDk1YTBiMzljZTkzYjQ4MzhhNTA5MGE5MWZmODUwNTE5MWM0YWM5NDFmNjZhOWU1MzBkNDYxMGI4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmM3Njc4MGMyMzk0OWY2YzJlYWMzYTYwYzU2ZmYwZDc3ZTM4ZjQ5NmZlMWM2NzRlNGIzZTNhNWY0MGE0MmRjZiJ9"
         }
       ]
     },
@@ -43,7 +43,7 @@
           "version": "repo-lines-v1:sha256:aa44b3647a89a0bb0a9fa9642ffd5cc24e615518e6d95f85a38703f674a49323:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OGEyMWFkY2IxZmFiNmZiYjU5NWY1OTE0Mjk0NWJmMzg0NGQ5ZjliOGY1NWZhYzA0NGQzNWNkOWYwMmNhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYTQzODk5MTMxMGZkOGNjOWVkYTc2MmUzYTM4Y2QwYWUyN2VkY2NiY2YwMTFjN2EwNzIwZDViYzNkOWQ0N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YmNkZGUwMjk2MjM5OGUyOTdjNDU4ODRhNDIxOGY3ZGI2Njk4NGQwYWEzNmVmZTBjMzYwNTYwNDI4NWExNGYifQ"
         },
         {
-          "resource": "repo://tests/test_transfers.py#L163-L178",
+          "resource": "repo://tests/test_transfers.py#L164-L179",
           "version": "repo-lines-v1:sha256:d238824dd07d7d0a2acd652a45f8a566f5688231e438276283f4ef645400fae7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNGI1YmE2ZTI0NTMyMTliNDJlZWViNmNlYzI1ZTAyZTJkNTMyMzUzYzdjNzRmMjkwOTg3Nzc2YTUyZjk5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYjk1NjBhMzdkMjljYzhiYjRiNmQzM2NiNWFmYWRmNGU5Mjk5NzdkZjY4YTVkNWEzZmRjOTFmMzk5YjZmZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczYTlkYjQwMjg0YzNmYjUyNDBlY2IzMzNhZGNiZTg1MTg0Y2NlYjA5NjI5OGY0YmU0MjJlM2JjOTE3ZmFiOGUifQ"
         }
       ]
@@ -57,18 +57,18 @@
           "version": "repo-lines-v1:sha256:7013cb1f9e4e94cc08aa14d5da8d362d62199e99aab663ef8ab7c3fb6b068d36:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MmMwNmYwNTU1MGNlYzI4OGJhZTk4ZGZkZDUzNWQ4YjgxNTJlYjliNDQzMWZjOTE4MzM1Y2MwNjU0NzQ1MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNjU3ZmFhOTA3MWRhMGZjNWZjOTE1N2EyMWI1NDYyZmEwNTNmY2FhYjM4NjRjMTAwZThlMmRkN2FlZWQ1NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MjUzYmI3M2ZjMDdkNWVjMGU0YjBiYTVjNTI1YTlmNjNlMWY5MjM4ZDA3MjcyZmZlMzM0MjlmMmJlMjQwODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://tests/test_transfers.py#L138-L160",
+          "resource": "repo://tests/test_transfers.py#L139-L161",
           "version": "repo-lines-v1:sha256:35e8a5820ca2836a7ee7dfeeeb84d421cd34bbba6bae204224ecc92a91082d16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4M2EyZTgwOTNlMWE5ZmQ0OTExNmEyMzFhZjc5ZmQwMjcwYjc0MDk2MGFiZTRkOGRiMDBmZjkwOTA2OWFjMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMjA5MmJkMzA5Njk3MzlhMmU4MzFjZDljMWIxNDlhNDkzZDQyN2M2YmIzN2ZhNWMxOTRiNTUzMzA0ODA5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNzY3ODBjMjM5NDlmNmMyZWFjM2E2MGM1NmZmMGQ3N2UzOGY0OTZmZTFjNjc0ZTRiM2UzYTVmNDBhNDJkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ZWViMjcwN2JiM2VmNjIxZmMzZTg2ZjRmMzNiZTc5MzdlNTI2MTlhNzE3NmVjMDExNDA0YjY4MjQ0OGU4YmQifQ"
         }
       ]
     },
     {
       "id": "claim_205a4686f9ed47939f5fcae468b7da53",
-      "statement": "Transfers can be deleted but not edited; delete_transfer is owner-only via get_owned_or_404 and refuses when either account is archived.",
+      "statement": "Transfers can be deleted but not edited; delete_transfer is owner-only via get_owned_or_404, locks both accounts before checking them, and rolls back and refuses when either locked account is archived.",
       "evidence": [
         {
-          "resource": "repo://app/services/transfer_service.py#L73-L78",
-          "version": "repo-lines-v1:sha256:8a3e1de1b34f9f93c47cdf873c2fb78384cdd11578b429e3db44ad0542578269:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTExMTViMjk3MzEwMTViMzc1MTc2MWYwNmVkZTdiMGE4MjY1Y2FkYTczMDUyYTg1OTY3ZWRmNGI2NmExYzRhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc5MWZlZTJiMDBmODA3MmNlMzgyYjRlMGIxOTMwYTczZmY2MGRmZTJmNjA4NWY4MWUyMGZmNjVhZDA1ZTI3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA3M2MzNGM1ODk2MjQzM2ZhNzkwMWJkNzBkNDg2YTczYzY2ZGNmNTM5OTAxMDA2MmRlODYzMzFjMmJiZDVjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNkM2I2MzQ2ODNkYWRjMjk4NDdjNmNmNmQxMWZkY2RiNDViOWZmNTNlMTM1MWZkNjhjMzg2MThkOGNiZmRiZCJ9"
+          "resource": "repo://app/services/transfer_service.py#L82-L94",
+          "version": "repo-lines-v1:sha256:b120b7f47186817d1209b96078afa3a1c220a86443be3c857fe40aa9ddf6bb7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMTE1YjI5NzMxMDE1YjM3NTE3NjFmMDZlZGU3YjBhODI2NWNhZGE3MzA1MmE4NTk2N2VkZjRiNjZhMWM0YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTFmZWUyYjAwZjgwNzJjZTM4MmI0ZTBiMTkzMGE3M2ZmNjBkZmUyZjYwODVmODFlMjBmZjY1YWQwNWUyN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNzNjMzRjNTg5NjI0MzNmYTc5MDFiZDcwZDQ4NmE3M2M2NmRjZjUzOTkwMTAwNjJkZTg2MzMxYzJiYmQ1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZDNiNjM0NjgzZGFkYzI5ODQ3YzZjZjZkMTFmZGNkYjQ1YjlmZjUzZTEzNTFmZDY4YzM4NjE4ZDhjYmZkYmQifQ"
         },
         {
           "resource": "repo://app/transfers/routes.py#L16-L58",
@@ -89,10 +89,34 @@
           "version": "repo-lines-v1:sha256:e73d3dcaaf33267f3ca5cc1823600dd4fccfdad050a0b8336a49bfcf6140cb57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NGY3NzZjY2FkZjVkMmI1NzlmNzBmY2FiNzk4M2ZhNzExMDc2YzAwOGZlMzFiNjVjOWVjOTdkNjExYmI1ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZTgxMGIyMjExNzI0N2Q3YzlhZWZmZDZhYThkYzFkOWFiY2JkZjk0ZTY1ZWQ2MzI3MmFjZDkyMTE0ZWQ4ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiYzJkYzRiNzM1NjNhMWM5NGIzOTBmZTZlNjUwYzQxYWJhMjMzYmNlYjc5ODVjZTRiMjM4YWMwNjQ0OWIyMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNGQwNDRjMjU2YWEyZGYzODQ4ZDgzNzQ1ZjhjNGI2NmU5NDQxNDE1ZDFmNWU3YjQ1Y2YxMGQ2MjQxOGRhYzkifQ"
         }
       ]
+    },
+    {
+      "id": "claim_963442f92d574fc793e43064852f54a0",
+      "statement": "The shared _lock_accounts helper filters by user_id, locks the rows in sorted id order to avoid deadlocks, and uses populate_existing so Account objects already cached in the session are refreshed with values read under the lock, which keeps the archived check from using a stale is_archived.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transfer_service.py#L28-L43",
+          "version": "repo-lines-v1:sha256:33079649f8088a178f336f0a9b7ee29361186ac613c950e5ccfb72e0e8e966b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzM0NGFlN2FlZmZmMjQxMDIyZWYyNDJiYjIxOGU4NTc3ZjZkOTMwNWZlN2U2OWZiZTYxZWEyMDdiOTdlZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNjJkNzdiMDgzOGM3MWU0NDJhN2JhNWMwMjM3NmYyNGYzYWNjMGE5NmZjNThlNzBmYzcwNjAxMWI5Zjg0MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYzY5Nzg1MDkwOTQ4NWRlODRhYjMwY2ZhMTE4MDRkNmU5MTdkZTIwZjU0MjQ4NzZlMjUxNzdlZGNhYjhjYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MmYxYjE0YTVmZmI2MWFmMDIzMmMwN2E4NmI1OTJiYTllMDNiZjg4OGJjOGJiZjE5Zjg4OWE2OTc2NjRlNDAifQ"
+        },
+        {
+          "resource": "repo://tests/test_transfers.py#L200-L217",
+          "version": "repo-lines-v1:sha256:6f9cfc49254d3272fad8d9ddf746d466536e3ebf5930c9d9a09907ea460863d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjZjNzVhZmQ2MGQ2ZGZmMTJiNDYwNWU3NzI2NTRiNjllYTcwN2JhYTU3NWE0YWE1N2I1ZTUxYzc2MTRiNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmNmZGYyZmI4ZDIzYjY3N2NmNDJmZTA1NGQwYzE1OWI0MjFlNmVjZTMyZmM1MzQxYjgxMTRlMWY2MTVlNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZGE3YWQ3ZmNhZGNiYWQ3ZWRkMDM2NDJjZWZmNzk2YzlmYzM1OTllYzczNDljYzcwZDczZTk2NGJlMmZhNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YWI1Y2Q4NDcyNDE4M2JlZjk2MTYzMGNmMzQzMDM3NjVjNTc0YTExZWQ0YWZlOGU0ZDQzYmVkZDA3ZThhZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_12d536f8d25f467bbf8a6b97b318725d",
+      "statement": "Because SQLite ignores FOR UPDATE, the delete-lock test captures the statements delete_transfer executes, compiles them with the MySQL dialect, and asserts a single FOR UPDATE select on accounts covering both ids ordered by accounts.id.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_transfers.py#L220-L243",
+          "version": "repo-lines-v1:sha256:9a6623ca8ac0d6cb4f728cbbc4ba900acaff1088fb10091fedca540f96bf4a51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNjEyNGM4ZDhiNmQ5NDBhYjkwMWY0OWYzMTZlZTU2YjU5MWJlM2FiNDAwYTZlMzVjY2Y2MzlmYTdlZjhlYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NGIwNzUxZDBlYWQ0Y2U0YTM0OGU1ODU4NDk3OThmYjM1ZWU4YTU4ODQ3OWU2YWEzNWMyNjgzNzhlNmJjYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjODI1NTA3MTZlNWQyYzllZWRlNDViNzc2YWYxMmQ3OTM5ZDJmNzY2MGZmOWE0MjdkMTk1OGY5ZTBhMDQyMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-02T12:47:09.626Z"
   }
 }

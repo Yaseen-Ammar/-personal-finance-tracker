@@ -5,8 +5,10 @@ description: How the Ledgerly pytest suite runs and how to extend it. Covers the
 tags: [testing, pytest, fixtures, sqlite, coverage, tdd]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:10:24.700Z
+    at: 2026-12-02T12:47:09.626Z
 sources:
+  - id: openwiki-source-dbadad37769c11d8e417d567
+    resource: repo://app/services/transfer_service.py
   - id: openwiki-source-bbbb757758dc109f3a4477fc
     resource: repo://config.py
   - id: openwiki-source-e44eab9a26f9187df819fc2a
@@ -15,12 +17,14 @@ sources:
     resource: repo://tests/conftest.py
   - id: openwiki-source-964f2b3bd867779c1c959041
     resource: repo://tests/test_authz.py
-generated: { by: "claude-code", at: "2026-12-02T12:10:24.700Z" }
+  - id: openwiki-source-38499cf88f4803fa3d994d8c
+    resource: repo://tests/test_transfers.py
+generated: { by: "claude-code", at: "2026-12-02T12:47:09.626Z" }
 ---
 
 # Test Suite and Testing Procedures
 
-The suite is plain **pytest** under `tests/`. `pytest.ini` sets `testpaths = tests` and `pythonpath = .`, so `app` and `config` import without installing the package. In this checkout `pytest --collect-only` reports **551 collected tests**; the README states 450+ and about 98% coverage. The suite needs no MySQL server and no `.env` file.
+The suite is plain **pytest** under `tests/`. `pytest.ini` sets `testpaths = tests` and `pythonpath = .`, so `app` and `config` import without installing the package. In this checkout `pytest --collect-only` reports **554 collected tests**; the README states 450+ and about 98% coverage. The suite needs no MySQL server and no `.env` file.
 
 ## Running
 
@@ -80,7 +84,7 @@ The `add_*` helpers go through the services, so test data passes the same valida
 | `test_validation.py`, `test_currency.py` | Money, date and text rules; currency formatting; UI and accessibility regression guards | [Money, Validation and Currency Display](../concepts/money-and-validation.md), [Templates, UI and Client Scripts](../frontend/templates-and-ui.md) |
 | `test_balances.py`, `test_accounts_categories.py` | Derived balances, archiving, account and category rules | [Accounts and Derived Balances](../domain/accounts-and-balances.md), [Transactions and Categories](../domain/transactions-and-categories.md) |
 | `test_transactions.py` | Transaction CRUD, search, filters, sorting, pagination | [Transactions and Categories](../domain/transactions-and-categories.md) |
-| `test_transfers.py` | Transfers, atomicity, log redaction, database checks | [Transfers Between Accounts](../domain/transfers.md) |
+| `test_transfers.py` | Transfers, atomicity, log redaction, database checks, delete-time locking | [Transfers Between Accounts](../domain/transfers.md) |
 | `test_budget_service.py`, `test_budget_pages.py` | Budget maths, status boundaries, copying, pages, dashboard card | [Monthly Category Budgets](../domain/budgets.md) |
 | `test_periods.py`, `test_analytics_service.py`, `test_dashboard.py`, `test_analytics_page.py` | Calendar helpers, aggregates, dashboard, year analytics, chart payloads | [Dashboard and Analytics](../reporting/analytics-and-dashboard.md) |
 | `test_reports.py` | Report filters, CSV export, formula injection | [Reports and CSV Export](../reporting/reports-and-csv-export.md) |
@@ -91,6 +95,8 @@ The `add_*` helpers go through the services, so test data passes the same valida
 - **The `world` fixture** in `test_authz.py` gives Alice one of everything (accounts, a transaction, a transfer, a custom category) with secret descriptions. Bob then tries every GET and POST against those ids and must get 404s, and no secret string may appear in his pages.
 - **Database-level checks with the app bypassed.** These tests insert invalid rows directly and expect `IntegrityError`: cross-user references, same-account transfers, non-positive amounts and duplicate budgets.
 - **Failure injection.** Tests monkeypatch `db.session.commit` to raise and assert that nothing was half-written and that `caplog` contains no sensitive values (`test_transfers.py`).
+- **Simulating a concurrent writer.** To mimic another request changing a row, a test can load the object into the session and then run a raw `text("UPDATE …")`. The row changes but the cached ORM object does not, which is what a concurrent request looks like to this session. `test_delete_rechecks_archived_state_under_the_lock` uses this to prove that `delete_transfer` reads the archived flag under its lock rather than from the cached `Account`.
+- **Checking SQL that SQLite would drop.** When behaviour depends on a MySQL-only clause, spy on `db.session.execute` with `monkeypatch`, compile each captured statement with `sqlalchemy.dialects.mysql.dialect()` and `literal_binds`, and assert on the SQL text. `test_delete_locks_both_accounts_in_id_order` does this to check the `FOR UPDATE` select's ids and `ORDER BY`.
 - **Exact boundaries.** Decimal edge cases are parametrised, for example budget status at 79.99, 80.00, 100.00 and 100.01, or amounts like `1.005` and `NaN`.
 - **Regression guards that scan source.** `test_currency.py` reads every template and Python file to forbid hard-coded currency symbols, and checks one CSS override directly.
 - **Fixed dates.** Most data uses fixed 2026 dates. Code that depends on "today" takes an optional `today=` argument (`build_dashboard`, `parse_month`, `year_choices`, `recent_transactions`), so tests can pin it.
@@ -99,7 +105,7 @@ The `add_*` helpers go through the services, so test data passes the same valida
 
 The tests run on SQLite, but production runs on MySQL 8. Some behaviour differs:
 
-- **`SELECT … FOR UPDATE`** in `create_transfer` compiles but does not lock on SQLite. Concurrency safety is a MySQL/InnoDB property.
+- **`SELECT … FOR UPDATE`** in `create_transfer` and `delete_transfer` (through `_lock_accounts`) compiles but does not lock on SQLite, so no test can show one request blocking another. Concurrency safety is a MySQL/InnoDB property. The tests cover what they can: the statement MySQL would receive, and that the archived check uses the row re-read under the lock.
 - **Case-insensitive uniqueness** for names and emails is enforced in the services with `lower()`. MySQL's `utf8mb4_0900_ai_ci` collation also makes the unique indexes case-insensitive, while SQLite's are case-sensitive.
 - **`ONLY_FULL_GROUP_BY`** and **MySQL error 1451** on ordered deletes only show up on MySQL.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:42213c5ebe45f18b97ae1475a538e9279845add79f241aae80ad5382d5d48564",
+  "pageVersion": "sha256:a1395c49b9974c90469a87dff05df17e897bd010105d42acc40633e29de9bc0c",
   "claims": [
     {
       "id": "claim_c8e19b4a7a3040a7bc609d0f9b5611bc",
@@ -87,10 +87,38 @@
           "version": "repo-lines-v1:sha256:6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODI1MGQyMGY0MmI0MTlhZjQwNzA2NDkwZWFkNzhhYWJhYjlmZWJhOTNlYWIwOWEzZjYyNmUzZGU1MjU2ZTFmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg3ZGQ3ZjZiZmNkZDRlZjg2ZTQ3Y2RiMmVmYWZmMDVkMTE5MGE5MjUwMWQyYjNjMzMxYzNjN2FiMTIxMmRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_f3560aa0d9434c5d8acf81908ed8a6d3",
+      "statement": "Because SQLite ignores FOR UPDATE, the transfer tests verify row locking by spying on db.session.execute, compiling the captured statements with the MySQL dialect and literal binds, and asserting on the resulting SQL text.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transfer_service.py#L28-L43",
+          "version": "repo-lines-v1:sha256:33079649f8088a178f336f0a9b7ee29361186ac613c950e5ccfb72e0e8e966b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNzM0NGFlN2FlZmZmMjQxMDIyZWYyNDJiYjIxOGU4NTc3ZjZkOTMwNWZlN2U2OWZiZTYxZWEyMDdiOTdlZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNjJkNzdiMDgzOGM3MWU0NDJhN2JhNWMwMjM3NmYyNGYzYWNjMGE5NmZjNThlNzBmYzcwNjAxMWI5Zjg0MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYzY5Nzg1MDkwOTQ4NWRlODRhYjMwY2ZhMTE4MDRkNmU5MTdkZTIwZjU0MjQ4NzZlMjUxNzdlZGNhYjhjYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MmYxYjE0YTVmZmI2MWFmMDIzMmMwN2E4NmI1OTJiYTllMDNiZjg4OGJjOGJiZjE5Zjg4OWE2OTc2NjRlNDAifQ"
+        },
+        {
+          "resource": "repo://tests/test_transfers.py#L220-L243",
+          "version": "repo-lines-v1:sha256:9a6623ca8ac0d6cb4f728cbbc4ba900acaff1088fb10091fedca540f96bf4a51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNjEyNGM4ZDhiNmQ5NDBhYjkwMWY0OWYzMTZlZTU2YjU5MWJlM2FiNDAwYTZlMzVjY2Y2MzlmYTdlZjhlYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NGIwNzUxZDBlYWQ0Y2U0YTM0OGU1ODU4NDk3OThmYjM1ZWU4YTU4ODQ3OWU2YWEzNWMyNjgzNzhlNmJjYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjODI1NTA3MTZlNWQyYzllZWRlNDViNzc2YWYxMmQ3OTM5ZDJmNzY2MGZmOWE0MjdkMTk1OGY5ZTBhMDQyMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a68c9f949f0e490dac919280d5741d18",
+      "statement": "A concurrent writer is simulated by loading ORM objects into the session and then changing the row with a raw SQL UPDATE, which leaves the cached objects stale; the delete-transfer test uses this to prove the archived check reads the row re-fetched under the lock.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transfer_service.py#L82-L94",
+          "version": "repo-lines-v1:sha256:b120b7f47186817d1209b96078afa3a1c220a86443be3c857fe40aa9ddf6bb7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMTE1YjI5NzMxMDE1YjM3NTE3NjFmMDZlZGU3YjBhODI2NWNhZGE3MzA1MmE4NTk2N2VkZjRiNjZhMWM0YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTFmZWUyYjAwZjgwNzJjZTM4MmI0ZTBiMTkzMGE3M2ZmNjBkZmUyZjYwODVmODFlMjBmZjY1YWQwNWUyN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNzNjMzRjNTg5NjI0MzNmYTc5MDFiZDcwZDQ4NmE3M2M2NmRjZjUzOTkwMTAwNjJkZTg2MzMxYzJiYmQ1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZDNiNjM0NjgzZGFkYzI5ODQ3YzZjZjZkMTFmZGNkYjQ1YjlmZjUzZTEzNTFmZDY4YzM4NjE4ZDhjYmZkYmQifQ"
+        },
+        {
+          "resource": "repo://tests/test_transfers.py#L200-L217",
+          "version": "repo-lines-v1:sha256:6f9cfc49254d3272fad8d9ddf746d466536e3ebf5930c9d9a09907ea460863d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjZjNzVhZmQ2MGQ2ZGZmMTJiNDYwNWU3NzI2NTRiNjllYTcwN2JhYTU3NWE0YWE1N2I1ZTUxYzc2MTRiNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmNmZGYyZmI4ZDIzYjY3N2NmNDJmZTA1NGQwYzE1OWI0MjFlNmVjZTMyZmM1MzQxYjgxMTRlMWY2MTVlNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZGE3YWQ3ZmNhZGNiYWQ3ZWRkMDM2NDJjZWZmNzk2YzlmYzM1OTllYzczNDljYzcwZDczZTk2NGJlMmZhNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YWI1Y2Q4NDcyNDE4M2JlZjk2MTYzMGNmMzQzMDM3NjVjNTc0YTExZWQ0YWZlOGU0ZDQzYmVkZDA3ZThhZWIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-02T12:47:09.626Z"
   }
 }

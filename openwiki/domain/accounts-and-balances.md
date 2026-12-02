@@ -5,7 +5,7 @@ description: How Ledgerly accounts work. Balances are computed from the opening 
 tags: [accounts, balances, archiving, account-service, domain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:10:24.700Z
+    at: 2026-12-02T12:47:09.626Z
 sources:
   - id: openwiki-source-99f4749869ce1414147ecc3e
     resource: repo://app/accounts/routes.py
@@ -15,13 +15,15 @@ sources:
     resource: repo://app/services/account_service.py
   - id: openwiki-source-372ec6a457217b2bd3a1d2ea
     resource: repo://app/services/transaction_service.py
+  - id: openwiki-source-dbadad37769c11d8e417d567
+    resource: repo://app/services/transfer_service.py
   - id: openwiki-source-d636f23be0d4d301bd97c7a8
     resource: repo://app/transactions/forms.py
   - id: openwiki-source-293ea0f7fa7f1aed5e03a865
     resource: repo://tests/test_accounts_categories.py
   - id: openwiki-source-6c1e992f86266c5061b1f98c
     resource: repo://tests/test_balances.py
-generated: { by: "claude-code", at: "2026-12-02T12:10:24.700Z" }
+generated: { by: "claude-code", at: "2026-12-02T12:47:09.626Z" }
 ---
 
 # Accounts and Derived Balances
@@ -80,7 +82,7 @@ While an account is archived it is **read-only**:
 | New transaction in the account | Rejected: "'X' is archived. Restore it first." | `get_active_account`, called by `transaction_service._validated` |
 | Edit or delete one of its transactions | Rejected, and the edit route redirects | `transaction_service._require_editable`, `transactions.edit` route |
 | New transfer to or from it | Rejected under a row lock | `transfer_service.create_transfer` |
-| Delete a transfer that touches it | Rejected | `transfer_service.delete_transfer` |
+| Delete a transfer that touches it | Rejected under a row lock | `transfer_service.delete_transfer` |
 | Edit the account itself | Rejected | `update_account`, `accounts.edit` route |
 
 Archived accounts drop out of the total balance and out of the choices for new activity. Their **history stays in period reports and analytics**, so a past month's income and expenses never change because an account was archived later. See [Dashboard and Analytics](../reporting/analytics-and-dashboard.md) and [Reports and CSV Export](../reporting/reports-and-csv-export.md).
