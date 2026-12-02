@@ -4,7 +4,8 @@ from datetime import date
 from decimal import Decimal
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
+from sqlalchemy.dialects import mysql
 from sqlalchemy.exc import IntegrityError, OperationalError
 
 from app.extensions import db
@@ -194,3 +195,49 @@ def test_delete_transfer_service_requires_ownership(seeded_user, seeded_other, t
     with pytest.raises(NotFound):
         delete_transfer(seeded_other.id, t.id)
     assert db.session.execute(select(Transfer)).first() is not None
+
+
+# ---- Delete vs. concurrent archive -------------------------------------------------------
+@pytest.mark.parametrize("archived", [0, 1], ids=["from-account", "to-account"])
+def test_delete_rechecks_archived_state_under_the_lock(seeded_user, two, archived):
+    """Another request archives an account after this session has loaded it.
+
+    The raw UPDATE changes the row without touching this session's cached
+    Account objects, which is what a concurrent request looks like to the ORM.
+    The archived check must use the row as read under the lock.
+    """
+    t = add_transfer(seeded_user, *two, "100.00")
+    assert not (t.from_account.is_archived or t.to_account.is_archived)  # now cached
+    db.session.execute(
+        text("UPDATE accounts SET is_archived = 1 WHERE id = :id"), {"id": two[archived].id}
+    )
+
+    with pytest.raises(ServiceError, match="Restore the archived account"):
+        delete_transfer(seeded_user.id, t.id)
+    assert count_transfers() == 1
+
+
+def test_delete_locks_both_accounts_in_id_order(seeded_user, two, monkeypatch):
+    """SQLite drops FOR UPDATE, so check the SQL that MySQL would receive."""
+    a, b = two
+    t = add_transfer(seeded_user, a, b, "1.00")
+    statements = []
+    execute = db.session.execute
+
+    def spy(stmt, *args, **kwargs):
+        statements.append(stmt)
+        return execute(stmt, *args, **kwargs)
+
+    monkeypatch.setattr(db.session, "execute", spy)
+    delete_transfer(seeded_user.id, t.id)
+    monkeypatch.undo()
+
+    compiled = [
+        str(s.compile(dialect=mysql.dialect(), compile_kwargs={"literal_binds": True}))
+        for s in statements
+    ]
+    locks = [sql for sql in compiled if "FROM accounts" in sql and "FOR UPDATE" in sql]
+    assert len(locks) == 1
+    assert f"accounts.id IN ({a.id}, {b.id})" in locks[0]  # both accounts
+    assert "ORDER BY accounts.id" in locks[0]
+    assert count_transfers() == 0

@@ -25,6 +25,24 @@ class TransferInput:
     description: str = ""
 
 
+def _lock_accounts(user_id: int, account_ids: set[int]) -> dict[int, Account]:
+    """Lock the user's accounts with these ids (SELECT ... FOR UPDATE), keyed by id.
+
+    Rows are locked in id order so two transfers on the same pair can't
+    deadlock. populate_existing re-reads each row under the lock; without it,
+    an Account already loaded in this session would keep values such as
+    is_archived from before the lock was taken.
+    """
+    rows = db.session.execute(
+        select(Account)
+        .where(Account.id.in_(sorted(account_ids)), Account.user_id == user_id)
+        .order_by(Account.id)
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    ).scalars()
+    return {account.id: account for account in rows}
+
+
 def create_transfer(user_id: int, data: TransferInput) -> Transfer:
     """Create a transfer atomically.
 
@@ -39,16 +57,7 @@ def create_transfer(user_id: int, data: TransferInput) -> Transfer:
     when = validate_date(data.transfer_date, field="Date")
     description = clean_text(data.description, field="Description", max_len=DESCRIPTION_MAX)
 
-    ids = sorted({data.from_account_id, data.to_account_id})
-    locked = {
-        a.id: a
-        for a in db.session.execute(
-            select(Account)
-            .where(Account.id.in_(ids), Account.user_id == user_id)
-            .order_by(Account.id)
-            .with_for_update()
-        ).scalars()
-    }
+    locked = _lock_accounts(user_id, {data.from_account_id, data.to_account_id})
     if len(locked) != 2:  # a missing id means "not yours" or "doesn't exist"
         db.session.rollback()
         raise ServiceError("Please choose valid accounts.")
@@ -71,8 +80,15 @@ def create_transfer(user_id: int, data: TransferInput) -> Transfer:
 
 
 def delete_transfer(user_id: int, transfer_id: int) -> None:
+    """Delete a transfer unless either account is archived.
+
+    Both accounts are locked first, as in create_transfer, so neither can be
+    archived by a concurrent request between the check and the commit.
+    """
     transfer = get_owned_or_404(Transfer, transfer_id, user_id)
-    if transfer.from_account.is_archived or transfer.to_account.is_archived:
+    locked = _lock_accounts(user_id, {transfer.from_account_id, transfer.to_account_id})
+    if any(account.is_archived for account in locked.values()):
+        db.session.rollback()
         raise ServiceError("Restore the archived account before deleting this transfer.")
     db.session.delete(transfer)
     commit("deleting a transfer")
