@@ -68,6 +68,7 @@ and understand your finances through a dashboard, analytics and exportable repor
 **AI assistant (optional)**
 - Ask questions about your own finances in plain English, such as "How much did I spend on groceries last month?" or "Am I over budget anywhere this month?"
 - Built with LangChain (`create_agent`) and Google Gemini; switched off and hidden unless configured (see [AI assistant](#ai-assistant-optional))
+- Monthly budget review: the AI suggests a budget for each expense category with a short reason, and you accept, change or reject each one before anything is saved (a LangGraph graph with a human approval step; see [AI budget review](#ai-budget-review-optional))
 
 **Interface**
 - Responsive Bootstrap 5 layout with sidebar navigation (slide-out menu on small screens)
@@ -159,10 +160,11 @@ pytest                                                  # full suite
 pytest --cov=app --cov=config --cov-report=term-missing # with coverage
 ```
 
-The suite (450+ tests, about 98% coverage) runs on in-memory SQLite and covers models,
+The suite (800+ tests, about 98% coverage) runs on in-memory SQLite and covers models,
 authentication, access control, validation, balance calculations, transfers, analytics,
-reports and CSV export. Behaviour that depends on MySQL itself (composite foreign keys,
-`CHECK` constraints, grouped aggregates under `ONLY_FULL_GROUP_BY`) was additionally
+reports, CSV export and the optional AI features (with a scripted fake model). Behaviour
+that depends on MySQL itself (composite foreign keys, `CHECK` constraints, grouped
+aggregates under `ONLY_FULL_GROUP_BY`) was additionally
 verified against a real MySQL 8 server.
 
 ## AI assistant (optional)
@@ -176,12 +178,52 @@ The assistant is off by default. The app runs normally, and the tests pass, with
 How it is kept safe:
 - **Read-only tools over the existing services.** The model can list accounts and categories, summarise a period, break spending down by category, show monthly trends, check budgets and search transactions. There is no SQL and no write access in `app/ai/`.
 - **Your data only.** No tool takes a user id. Each tool reads the signed-in user from the session on the server, so the model cannot ask for anyone else's data.
-- **Privacy.** Your question and the figures needed to answer it are sent to Google Gemini, as the page explains. Questions, answers and amounts are never logged, and LangSmith tracing is forced off for these calls.
+- **Privacy.** Your question and the figures needed to answer it are sent to Google Gemini, as the page explains. Questions, answers and amounts are never logged, and LangSmith tracing is forced off for these calls. Check Google's Gemini API terms for how your key's tier treats prompts: on the free tier Google may use them to improve its products, so consider a paid key for real financial data.
 - **Limits.** Questions are capped at 500 characters. The agent stops after a few rounds of tool calls or 30 seconds, whichever comes first. Rate-limit (429) and other model errors show a friendly message.
 - **Cooldown.** A user must wait 5 seconds between questions. The cooldown is kept in memory for each server process, so with several worker processes a user can ask once per process in that window, and a restart resets it. There is no daily cap yet.
 - **No history is stored.** Each question is answered on its own.
 
 The assistant's tests use a scripted fake chat model, so they need no API key and no network.
+
+## AI budget review (optional)
+
+When the assistant is configured, the Budgets page also shows **Review with AI** for the month on screen.
+It is built as a [LangGraph](https://langchain-ai.github.io/langgraph/) graph (`app/ai/review/graph.py`):
+
+1. **Gather** (plain code): for each expense category with a budget this month, spending this month or spending
+   in the previous 3 months, read this month's budget, what has been spent so far and the average monthly
+   spending, through the existing services. The average divides by the number of those 3 months in which
+   you recorded any income or expense (at least 1), so a newer user's average isn't diluted by months
+   before they started tracking. The page and the model are both told how many months it covers.
+2. **Propose** (AI): Gemini returns structured output, one line per category with an amount and a one-line reason.
+   Every line is checked with the app's own Decimal validators. Lines for another user's category, an income
+   category, an unknown category, a repeated category, or with an invalid amount or reason are dropped.
+3. **Review** (a LangGraph `interrupt`): the graph pauses and you see the suggestions. For each one you
+   choose to accept it, change the amount or reject it; nothing is pre-selected, so pressing Save without
+   choosing approves nothing. **Nothing is written before you approve.**
+4. **Apply** (plain code): the graph resumes and saves only the approved lines through `budget_service`,
+   in one transaction. Each line is checked again first (the category must still be one of your expense
+   categories, the amount must still be valid), because data can change while a review waits.
+
+How it is kept safe:
+- **Your review only.** The paused review is stored by a LangGraph checkpointer under a thread id built on the
+  server from your user id, never from the request. Every load also checks the user and month stored in
+  the review, and the approval form must carry the review's random id. Category ids in the form are ignored:
+  each line is matched to the server's own copy of the suggestions, and a form whose lines are numbered
+  differently from the page is refused.
+- **One at a time.** Each user has at most one review waiting, for up to an hour. Starting a review for
+  another month replaces it; pressing Start again for the same month (a second tab, a double click) shows the
+  waiting one without asking the model again. A user's start, approve and discard requests are handled one
+  at a time, so two tabs can't apply the same review twice.
+- **Same rules as the assistant.** The same per-user cooldown, timeouts and friendly messages for rate limits (429),
+  timeouts and unreadable model output. Prompts, reasons and amounts are never logged, and LangSmith tracing is off.
+  The model's reasons are shown as plain text, with invisible formatting characters removed.
+- **Where reviews are kept.** The checkpointer is LangGraph's `InMemorySaver`, kept in the server process's memory.
+  A waiting review survives between requests but not a restart, and isn't shared between several worker
+  processes. Losing one is safe because nothing was saved yet. A review is deleted once it is applied,
+  discarded, fails or expires. The checkpointer only restores LangGraph's own types and plain data.
+- **The database isn't held during the model call.** The figures are read first and that transaction ends
+  before Gemini is asked, so a slow reply doesn't keep a pooled connection busy.
 
 ## Project structure
 
@@ -192,6 +234,7 @@ app/
   services/          business logic: balances, transactions, transfers, analytics, reports, validation
   auth/ main/        sign-in, sign-up, dashboard
   ai/                optional AI assistant: agent, read-only tools, chat page
+  ai/review/         optional AI budget review: LangGraph graph, approval page
   accounts/ transactions/ transfers/ categories/ analytics/ reports/   blueprints (thin routes, forms)
   templates/ static/ Jinja templates, CSS and JavaScript
 migrations/          Alembic migrations

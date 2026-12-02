@@ -8,6 +8,7 @@
 * Status uses exact Decimal comparisons, never rounded percentages.
 """
 import enum
+from collections.abc import Mapping
 from dataclasses import dataclass
 from decimal import ROUND_DOWN, Decimal
 
@@ -240,3 +241,70 @@ def copy_previous_month(user_id: int, month: Month) -> int:
     if created:
         commit("copying budgets")  # one transaction: all copied, or none
     return created
+
+
+@dataclass(frozen=True)
+class SaveResult:
+    """What save_budget_amounts did with each line it was given."""
+
+    created: int = 0
+    updated: int = 0
+    skipped: int = 0  # failed the checks below, so not saved
+
+    @property
+    def saved(self) -> int:
+        return self.created + self.updated
+
+
+def _expense_category_ids(user_id: int, candidates: set[int]) -> set[int]:
+    if not candidates:
+        return set()
+    return set(
+        db.session.execute(
+            select(Category.id).where(
+                Category.user_id == user_id,
+                Category.type == FlowType.EXPENSE,
+                Category.id.in_(candidates),
+            )
+        ).scalars()
+    )
+
+
+def save_budget_amounts(user_id: int, month: Month, amounts: Mapping[int, object]) -> SaveResult:
+    """Set `month`'s budget for each category in `amounts` (id -> amount), in ONE transaction.
+
+    Used by the AI budget review once the user has approved its lines. Every line
+    is checked again here, because data can change while a review waits: the
+    category must still be one of the user's expense categories and the amount
+    must pass validate_amount. Lines that fail are skipped (and counted), never
+    saved. Existing budgets are updated and missing ones created; everything is
+    committed together, or nothing is.
+    """
+    _check_month(month)
+    allowed = _expense_category_ids(user_id, {key for key in amounts if type(key) is int})
+    existing = {
+        budget.category_id: budget
+        for budget in db.session.execute(
+            select(Budget).where(
+                Budget.user_id == user_id, Budget.month == month.first, Budget.category_id.in_(allowed)
+            )
+        ).scalars()
+    }
+
+    created = updated = 0
+    for category_id, raw_amount in amounts.items():
+        if category_id not in allowed:
+            continue
+        try:
+            limit = validate_amount(raw_amount, field="Budget amount")
+        except ServiceError:
+            continue
+        if category_id in existing:
+            existing[category_id].amount = limit
+            updated += 1
+        else:
+            db.session.add(Budget(user_id=user_id, category_id=category_id, month=month.first, amount=limit))
+            created += 1
+    if created or updated:
+        commit("saving reviewed budgets")  # one transaction: all saved, or none
+    return SaveResult(created=created, updated=updated, skipped=len(amounts) - created - updated)

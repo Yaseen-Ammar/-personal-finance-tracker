@@ -243,3 +243,15 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-body
 .assistant-asked { color: var(--ink-soft); margin: 0 0 .75rem; }
 .assistant-reply { white-space: pre-line; line-height: 1.6; }
 .assistant-note { margin-top: 1.25rem; }
+
+/* AI budget review */
+.review-surface { max-width: 760px; }
+.review-intro { padding: 1rem 1.25rem 0; margin: 0; }
+.review-line { padding: 1rem 1.25rem; border-bottom: 1px solid #ece4d3; display: grid; gap: .5rem; margin: 0; }
+.review-line-title { float: none; font-size: 1.05rem; margin: 0; }
+.review-figures { color: var(--ink-soft); margin: 0; }
+.review-reason { margin: 0; line-height: 1.5; }
+.review-choices .form-check { margin-bottom: .15rem; }
+.review-amount { max-width: 260px; }
+.review-actions { padding: 1rem 1.25rem; }
+.review-footer { padding: 1rem 1.25rem; border-top: 1px solid #ece4d3; display: grid; gap: .75rem; }

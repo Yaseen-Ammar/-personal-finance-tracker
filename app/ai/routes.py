@@ -1,21 +1,14 @@
 """The assistant page: one question in, one answer out. Nothing is stored."""
-from flask import abort, current_app, flash, render_template
+from flask import current_app, flash, render_template
 from flask_login import current_user
 
-from . import COOLDOWN_EXTENSION, bp
+from . import COOLDOWN_EXTENSION, bp, require_enabled
 from .errors import HTTP_TOO_MANY_REQUESTS, AssistantError, cooldown_message, from_exception
 from .forms import AskForm
 from .questions import MAX_QUESTION_LENGTH
 
-
-@bp.before_request
-def _require_enabled():
-    """When the assistant is off (no key, model or packages) the page doesn't exist.
-
-    Runs after the login check, so signed-out visitors are still sent to sign in.
-    """
-    if not current_app.config.get("ASSISTANT_ENABLED"):
-        abort(404)
+# When the assistant is off (no key, model or packages) the page doesn't exist.
+bp.before_request(require_enabled)
 
 
 @bp.route("/", methods=["GET", "POST"])

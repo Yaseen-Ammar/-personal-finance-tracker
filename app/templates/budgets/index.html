@@ -21,6 +21,10 @@
     <button class="btn btn-outline-secondary">Copy budgets from {{ previous.short_label }}</button>
   </form>
   {% endif %}
+  {# Optional AI budget review (see app/ai/review): only when the AI features are on. #}
+  {% if config.ASSISTANT_ENABLED %}
+  <a class="btn btn-outline-secondary" href="{{ url_for('budget_review.index', year=month.year, month=month.number) }}">Review with AI</a>
+  {% endif %}
 </div>
 
 {% if summary.lines %}

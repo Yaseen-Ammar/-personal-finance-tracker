@@ -1,0 +1,129 @@
+{% extends "app_base.html" %}
+{% block title %}Budget review · {{ month.label }}{% endblock %}
+
+{% block content %}
+{% set back_url = url_for('budgets.index', year=month.year, month=month.number) %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Budget review</h1>
+    <p class="page-sub">AI suggestions for your {{ month.label }} budgets. Nothing changes until you approve it.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{{ back_url }}">Back to budgets</a>
+</div>
+
+{% if pending %}
+<section class="surface review-surface" aria-labelledby="review-title">
+  <div class="surface-head">
+    <h2 id="review-title" class="surface-title" tabindex="-1" data-focus-on-load>
+      {{ pending.proposals|length }} suggested budget{{ '' if pending.proposals|length == 1 else 's' }}
+    </h2>
+  </div>
+  <form method="post" novalidate action="{{ url_for('budget_review.apply', year=month.year, month=month.number) }}"
+        data-busy-label="Saving…" data-busy-text="Saving your approved budgets.">
+    {{ form.hidden_tag() }}
+    <p class="review-intro small text-muted">
+      For each category, accept the suggestion, change the amount, or reject it.
+      Approved budgets replace any budget the category already has for {{ month.label }}.
+      {% if pending.dropped %}
+        {{ pending.dropped }} other suggestion{{ ' was' if pending.dropped == 1 else 's were' }} left out because
+        {{ 'it' if pending.dropped == 1 else 'they' }} didn't pass the app's checks.
+      {% endif %}
+    </p>
+    {% for proposal, entry in rows %}
+      {% set line = entry.form %}
+      {% set figures_id = 'lines-' ~ loop.index0 ~ '-figures' %}
+      <fieldset class="review-line" aria-describedby="{{ figures_id }}">
+        <legend class="review-line-title rank-name">{{ proposal.name }}</legend>
+        <p class="review-figures small" id="{{ figures_id }}">
+          Budget now: {{ proposal.budget|currency if proposal.budget is not none else 'none' }}
+          · Spent in {{ month.short_label }}: {{ proposal.spent|currency }}
+          · {{ proposal.average_months }}-month average: {{ proposal.average|currency }}
+        </p>
+        <p class="review-reason"><span class="visually-hidden">Reason: </span>{{ proposal.reason }}</p>
+
+        {% set decision_error = line.decision.id ~ '-error' %}
+        <div class="review-choices">
+          {% for option in line.decision %}
+            <div class="form-check">
+              {% if line.decision.errors %}
+                {{ option(class='form-check-input is-invalid', **{'aria-describedby': decision_error}) }}
+              {% else %}
+                {{ option(class='form-check-input') }}
+              {% endif %}
+              <label class="form-check-label" for="{{ option.id }}">
+                {%- if option.data == 'accept' -%}Accept {{ proposal.amount|currency }}
+                {%- elif option.data == 'edit' -%}Change the amount
+                {%- else -%}Reject{%- endif -%}
+              </label>
+            </div>
+          {% endfor %}
+          {% if line.decision.errors %}
+            <div class="invalid-feedback d-block" id="{{ decision_error }}">{{ line.decision.errors|join(' ') }}</div>
+          {% endif %}
+        </div>
+
+        {% set amount_error = line.amount.id ~ '-error' %}
+        {% set amount_hint = line.amount.id ~ '-hint' %}
+        {% set a11y = {'aria-describedby': ((amount_error ~ ' ') if line.amount.errors else '') ~ amount_hint} %}
+        {% if line.amount.errors %}{% set _ = a11y.update({'aria-invalid': 'true'}) %}{% endif %}
+        <div class="review-amount">
+          <label class="form-label" for="{{ line.amount.id }}">New amount<span class="visually-hidden"> for {{ proposal.name }}</span></label>
+          <div class="input-group has-validation">
+            <span class="input-group-text" aria-hidden="true">{{ currency_symbol() }}</span>
+            {{ line.amount(class='form-control' ~ (' is-invalid' if line.amount.errors else ''), **a11y) }}
+            {% if line.amount.errors %}
+              <div class="invalid-feedback" id="{{ amount_error }}">{{ line.amount.errors|join(' ') }}</div>
+            {% endif %}
+          </div>
+          <div class="form-text" id="{{ amount_hint }}">Used only if you choose “Change the amount”.</div>
+        </div>
+      </fieldset>
+    {% endfor %}
+    <div class="review-actions d-flex align-items-center flex-wrap gap-3">
+      <button type="submit" class="btn btn-brand">{{ form.submit.label.text }}</button>
+      <span class="small text-muted" role="status" aria-live="polite" data-busy-status></span>
+    </div>
+  </form>
+  <div class="review-footer">
+    <form method="post" action="{{ url_for('budget_review.discard', year=month.year, month=month.number) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-outline-secondary">Discard suggestions</button>
+    </form>
+    <p class="small text-muted mb-0">
+      Suggestions are written by AI and can be wrong. Check each one against your spending before you approve it.
+    </p>
+  </div>
+</section>
+
+{% else %}
+<section class="surface form-surface" aria-labelledby="start-title">
+  <h2 id="start-title" class="surface-title mb-3">Get suggestions for {{ month.label }}</h2>
+  <p>
+    The AI looks at each expense category's budget, what you've spent in {{ month.label }} so far, and your
+    average monthly spending over up to {{ average_months }} earlier months (only months you've recorded
+    anything in count), then suggests a budget for each
+    with a short reason. You can accept, change or reject every suggestion. Nothing is saved until you approve.
+  </p>
+  <p class="small text-muted">
+    You can have one review waiting at a time, for up to an hour. Starting this one replaces a review
+    waiting for another month.
+  </p>
+  <form method="post" action="{{ url_for('budget_review.start', year=month.year, month=month.number) }}"
+        data-busy-label="Thinking…" data-busy-text="Getting suggestions. This can take a few seconds.">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="d-flex align-items-center flex-wrap gap-3">
+      <button type="submit" class="btn btn-brand">Suggest budgets</button>
+      <span class="small text-muted" role="status" aria-live="polite" data-busy-status></span>
+    </div>
+  </form>
+  <p class="assistant-note small text-muted mb-0">
+    Your expense category names and these figures are sent to Google Gemini to make the suggestions.
+    The AI can't change anything itself: only the budgets you approve are saved.
+  </p>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

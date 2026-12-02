@@ -1,10 +1,11 @@
-# Optional: the AI assistant (app/ai/). Install on top of requirements.txt:
+# Optional: the AI assistant and budget review (app/ai/). Install on top of requirements.txt:
 #   pip install -r requirements.txt -r requirements-ai.txt
 # Without these packages (or without GOOGLE_API_KEY / AI_MODEL in .env) the app
-# runs normally and the assistant is hidden.
+# runs normally and the AI features are hidden.
 langchain>=1.5,<2
 langchain-google-genai>=4.5,<5
-# Imported directly by app/ai/agent.py and tools.py (also pulled in by langchain).
+# Imported directly by app/ai/ (also pulled in by langchain).
 langchain-core>=1.8,<2
-langgraph>=1.2,<2
+langgraph>=1.2.25,<2  # interrupt(response_schema=) and is_invalid_resume (app/ai/review)
+langgraph-checkpoint>=4.3,<5
 langsmith>=0.16,<1

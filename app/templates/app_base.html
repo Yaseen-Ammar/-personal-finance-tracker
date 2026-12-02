@@ -15,6 +15,8 @@
 ] %}
 {# Shown only when the optional AI assistant is configured (see app/ai). #}
 {% if config.ASSISTANT_ENABLED %}{% set nav = nav + [('assistant.index', 'Assistant', 'assistant')] %}{% endif %}
+{# A page can mark another section as current (e.g. the budget review sits under Budgets). #}
+{% set current_section = active_nav|default(request.blueprint) %}
 <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
 <div class="app-shell">
   <nav class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar"
@@ -29,8 +31,8 @@
       <ul class="nav flex-column sidebar-nav">
         {% for endpoint, label, bp_name in nav %}
           <li class="nav-item">
-            <a class="nav-link {{ 'active' if request.blueprint == bp_name else '' }}"
-               {% if request.blueprint == bp_name %}aria-current="page"{% endif %}
+            <a class="nav-link {{ 'active' if current_section == bp_name else '' }}"
+               {% if current_section == bp_name %}aria-current="page"{% endif %}
                href="{{ url_for(endpoint) }}">{{ label }}</a>
           </li>
         {% endfor %}

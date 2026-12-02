@@ -47,6 +47,7 @@ def create_app(config_name: str | None = None) -> Flask:
 
     from . import ai
     from .accounts import bp as accounts_bp
+    from .ai.review import bp as budget_review_bp
     from .analytics import bp as analytics_bp
     from .auth import bp as auth_bp
     from .budgets import bp as budgets_bp
@@ -58,10 +59,10 @@ def create_app(config_name: str | None = None) -> Flask:
 
     for blueprint in (
         auth_bp, main_bp, accounts_bp, categories_bp, transactions_bp, transfers_bp,
-        analytics_bp, reports_bp, budgets_bp, ai.bp,
+        analytics_bp, reports_bp, budgets_bp, ai.bp, budget_review_bp,
     ):
         app.register_blueprint(blueprint)
-    # Optional assistant: works out whether it is on. Never imports LangChain.
+    # Optional AI features: works out whether they are on. Never imports LangChain.
     ai.init_app(app)
 
     app.jinja_env.filters["currency"] = format_money

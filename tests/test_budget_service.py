@@ -4,18 +4,20 @@ from decimal import Decimal
 
 import pytest
 from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from werkzeug.exceptions import NotFound
 
 from app.extensions import db
 from app.models import Budget, FlowType
 from app.services.account_service import archive_account
 from app.services.budget_service import (
+    SaveResult,
     Status,
     available_categories,
     copy_previous_month,
     create_budget,
     delete_budget,
+    save_budget_amounts,
     summarize,
     update_budget,
 )
@@ -303,3 +305,76 @@ def test_deleting_a_category_removes_its_budgets(seeded_user):
     delete_category(seeded_user.id, cat.id)
     db.session.expire_all()
     assert [b.id for b in db.session.execute(select(Budget)).scalars()] == [keep.id]
+
+
+# ---- Saving reviewed amounts (the AI budget review) -----------------------------------------------------------------
+def limits(user, month=JUNE):
+    db.session.expire_all()
+    return {l.category.name: l.limit for l in summarize(user.id, month).lines}
+
+
+def test_save_budget_amounts_creates_and_updates(seeded_user):
+    groceries = budget(seeded_user, "Groceries", "100")
+    result = save_budget_amounts(
+        seeded_user.id, JUNE, {groceries.category_id: "250.00", category_of(seeded_user, "Transport").id: D("80")}
+    )
+    assert result == SaveResult(created=1, updated=1, skipped=0)
+    assert result.saved == 2
+    assert limits(seeded_user) == {"Groceries": D("250.00"), "Transport": D("80.00")}
+
+
+def test_save_budget_amounts_rechecks_every_line(seeded_user, seeded_other):
+    cat = lambda name: category_of(seeded_user, name).id  # noqa: E731
+    amounts = {
+        cat("Groceries"): "50",
+        category_of(seeded_other, "Groceries").id: "50",   # Bob's category
+        cat("Salary"): "50",                                # an income category
+        999999: "50",                                       # no such category
+        cat("Transport"): "0",
+        cat("Dining Out"): 12.5,                            # floats are never money
+        cat("Health"): "1.234",
+        cat("Shopping"): None,
+        str(cat("Utilities")): "50",                        # ids must be ints
+    }
+    assert save_budget_amounts(seeded_user.id, JUNE, amounts) == SaveResult(created=1, updated=0, skipped=8)
+    assert limits(seeded_user) == {"Groceries": D("50.00")}
+    assert limits(seeded_other) == {}
+
+
+def test_save_budget_amounts_commits_once(seeded_user, monkeypatch):
+    commits = []
+    real_commit = db.session.commit
+    monkeypatch.setattr(db.session, "commit", lambda: commits.append(1) or real_commit())
+    names = ("Groceries", "Transport", "Dining Out")
+    save_budget_amounts(seeded_user.id, JUNE, {category_of(seeded_user, n).id: "10" for n in names})
+    assert len(commits) == 1
+
+
+def test_a_failed_save_changes_nothing(seeded_user, monkeypatch):
+    groceries = budget(seeded_user, "Groceries", "100")
+
+    def failing_commit():
+        raise SQLAlchemyError("disk full")
+
+    monkeypatch.setattr(db.session, "commit", failing_commit)
+    with pytest.raises(ServiceError, match="Something went wrong"):
+        save_budget_amounts(
+            seeded_user.id, JUNE, {groceries.category_id: "300", category_of(seeded_user, "Transport").id: "80"}
+        )
+    monkeypatch.undo()
+    assert limits(seeded_user) == {"Groceries": D("100.00")}
+
+
+def test_nothing_to_save_means_no_commit(seeded_user, monkeypatch):
+    commits = []
+    monkeypatch.setattr(db.session, "commit", lambda: commits.append(1))
+    assert save_budget_amounts(seeded_user.id, JUNE, {}) == SaveResult()
+    assert save_budget_amounts(seeded_user.id, JUNE, {999999: "10"}) == SaveResult(skipped=1)
+    assert commits == []
+
+
+def test_save_budget_amounts_checks_the_month(seeded_user):
+    from app.services.periods import Month
+
+    with pytest.raises(ServiceError, match="between"):
+        save_budget_amounts(seeded_user.id, Month(date(1999, 12, 1)), {category_of(seeded_user, "Groceries").id: "10"})

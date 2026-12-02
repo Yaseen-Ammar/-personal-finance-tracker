@@ -2,7 +2,13 @@
 import pytest
 
 from app.ai.cooldown import Cooldown
-from app.ai.errors import cooldown_message, is_rate_limit
+from app.ai.errors import (
+    RATE_LIMIT_MESSAGE,
+    UNAVAILABLE_MESSAGE,
+    cooldown_message,
+    from_exception,
+    is_rate_limit,
+)
 
 
 # ---- cooldown ----------------------------------------------------------------------------------
@@ -115,3 +121,36 @@ def test_real_google_permission_error_is_not_a_rate_limit():
     errors = pytest.importorskip("google.genai.errors")
     error = errors.ClientError(403, {"error": {"code": 403, "message": "denied", "status": "PERMISSION_DENIED"}})
     assert not is_rate_limit(error)
+
+
+# ---- wording for other AI features (the budget review) -----------------------------------------
+def test_cooldown_message_can_name_the_action():
+    assert cooldown_message(2, action="starting another review") == (
+        "Please wait 2 more seconds before starting another review."
+    )
+
+
+def test_from_exception_uses_the_default_message_unless_given_one():
+    assert from_exception(RuntimeError("secret detail")).message == UNAVAILABLE_MESSAGE
+    custom = from_exception(RuntimeError("secret detail"), unavailable="Suggestions aren't available.")
+    assert (custom.message, custom.status) == ("Suggestions aren't available.", 503)
+
+
+def test_rate_limits_keep_their_own_message_with_a_custom_default():
+    error = from_exception(WithCode(code=429), unavailable="Suggestions aren't available.")
+    assert (error.message, error.status) == (RATE_LIMIT_MESSAGE, 429)
+
+
+def test_failures_are_logged_under_the_features_name_without_details(caplog):
+    import logging
+
+    from .fake_chat_model import FakeAPIError
+
+    with caplog.at_level(logging.DEBUG):
+        from_exception(RuntimeError("secret detail"), feature="Budget review")
+        from_exception(FakeAPIError(429, "secret quota"), feature="Budget review")
+        from_exception(RuntimeError("secret detail"))
+    assert "Budget review request failed" in caplog.text
+    assert "Budget review was rate-limited" in caplog.text
+    assert "Assistant request failed" in caplog.text  # the assistant's default is unchanged
+    assert "secret" not in caplog.text

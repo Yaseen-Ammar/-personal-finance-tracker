@@ -181,6 +181,12 @@ with app.app_context():
     assert b'href="/assistant/"' not in page.data
     assert client.get("/assistant/").status_code == 404
     assert client.post("/assistant/", data={"question": "hi"}).status_code == 404
+    budgets = client.get("/budgets/")
+    assert budgets.status_code == 200, budgets.status_code
+    assert b"/budgets/review/" not in budgets.data
+    assert client.get("/budgets/review/").status_code == 404
+    for path in ("/budgets/review/start", "/budgets/review/apply", "/budgets/review/discard"):
+        assert client.post(path).status_code == 404, path
 assert not [m for m in sys.modules if m.split(".")[0] in BLOCKED]
 print("assistant-off-ok")
 '''

@@ -13,7 +13,7 @@
 {% if answer %}
 <section class="surface assistant-answer" aria-labelledby="answer-title">
   <div class="surface-head">
-    <h2 id="answer-title" class="surface-title" tabindex="-1">Answer</h2>
+    <h2 id="answer-title" class="surface-title" tabindex="-1" data-focus-on-load>Answer</h2>
   </div>
   <div class="assistant-body">
     <p class="assistant-asked"><span class="fw-semibold">You asked:</span> {{ question }}</p>
@@ -24,13 +24,14 @@
 {% endif %}
 
 <div class="surface form-surface">
-  <form method="post" novalidate id="assistant-form">
+  <form method="post" novalidate id="assistant-form"
+        data-busy-label="Thinking…" data-busy-text="Working on your answer. This can take a few seconds.">
     {{ form.hidden_tag() }}
     {{ field(form.question, size=None, autocomplete='off', autofocus=(answer is none),
              hint="Up to " ~ max_length ~ " characters. For example: “How much did I spend on groceries last month?”, “Which account has the highest balance?” or “Am I over budget anywhere this month?”") }}
     <div class="d-flex align-items-center flex-wrap gap-3">
       <button type="submit" class="btn btn-brand" id="assistant-submit">{{ form.submit.label.text }}</button>
-      <span class="small text-muted" id="assistant-status" role="status" aria-live="polite"></span>
+      <span class="small text-muted" id="assistant-status" role="status" aria-live="polite" data-busy-status></span>
     </div>
   </form>
   <p class="assistant-note small text-muted mb-0">
