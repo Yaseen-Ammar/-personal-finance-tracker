@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:42213c5ebe45f18b97ae1475a538e9279845add79f241aae80ad5382d5d48564",
+  "claims": [
+    {
+      "id": "claim_c8e19b4a7a3040a7bc609d0f9b5611bc",
+      "statement": "Tests build the app with create_app('testing'), which uses an in-memory SQLite database created with db.create_all() and dropped after each test rather than running Alembic migrations.",
+      "evidence": [
+        {
+          "resource": "repo://config.py#L82-L91",
+          "version": "repo-lines-v1:sha256:34843e9f3bf91aff31b033d7858297bfc5b694a205488014155162d5752a8ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L37-L45",
+          "version": "repo-lines-v1:sha256:997c7212d3ad906bfb285609818ba07e9bae13041ade0dfd579d05f610f5f518:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNmMzY2YjliZDlhOGQwZjM0MGEyYmMwYmUxZTIyZWVhMjA1NjhkZDc4YTQ1MjgxYjcyMWIzMGYyMmQwODdmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBhZWMyMzQyODBmYjVmOGQ4Y2FkZTlkOTc2Yzg4YTQ3NmQyMzZlOWFjYWE1YjFlMjNiOGMzZGIyMjNjZGM3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNmNDI1NDk4MmFiZjE0MmQ0ZmU4NDA3M2U1NmVkYzg0Njc1N2IyYzc3NDQ1OTZhODFiNzAyOGFhNGQ4Y2I3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFjMTQyNmJlYTdmYWJhMDVhMTJjMWUxYzg2MGRhNjdjNjE3MzhmZmNjY2NhNGY2NzZlNGI5MjZkZWE2NmUwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2ec3c0500ce4b0d9ed247fadc5dde79",
+      "statement": "A global SQLAlchemy connect listener enables PRAGMA foreign_keys=ON for SQLite connections so composite foreign keys and RESTRICT rules are enforced in tests as on MySQL.",
+      "evidence": [
+        {
+          "resource": "repo://tests/conftest.py#L14-L20",
+          "version": "repo-lines-v1:sha256:f37b6689f88b4935d3e24f3c3326431f2995bf5b665b20e4fda82c7d9a6e6c89:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZiMjdiOTU0YTRmZWFkZWY0NDRkNzk3NGZhOGE4YjFmOWVjNmMxZjZhZmEwZDNkMjgyZjEyZjlmMWEzNmUwZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjllNWFiMzQxYzYxZWRjOWI1OWYwZWFjNDdjOGFhMWI1MjFiNTE0OTBkZjIwMmRiZDhmY2RhMDAwNTZkNTBkMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc0ODA2NzE0MGY3MjJjYjdjOTU3ODFkMzA3YjZkZGE5ODY1MGRkODE4YzU5N2U3ODA5YjdlN2I0ODRkN2Y1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzNkMzQ0NmVlMmU4ZjUzOGVlZDExMGI5NWY0ZGUxYmY2YzhkZjIzOGMxNGU2ZmYzMGE3YjQwMGY0OGUzZmUxZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_60f2c041d63242ea8d9a8c58e0ff2be3",
+      "statement": "The test client class IsolatedClient runs every request in its own app context so requests do not share Flask g or the SQLAlchemy session with the test or each other.",
+      "evidence": [
+        {
+          "resource": "repo://tests/conftest.py#L23-L34",
+          "version": "repo-lines-v1:sha256:33598fcc6da8332bd789df0a68322950b11b4e0554883e0d0608c55ec25457db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlYmQ0NWI5YzJhODQ2ZTg5ZmI1ODE5ZmQwYmM5NjA4MGVkOGE0MGUzNWI5NWM2NzBjNTAxMTJiM2RkZDljOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3M2MwMDZmZmMyNTU0MzE1ZTNhZGZlMWI4ZDFjMjFiOTEzYTU1NDViZjk1ZjlmNWYwNjg0NmM2NDhkZjllMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3M2UwYzAxYjcxNTVkY2ViZmM2NmJhMGU4ZWY0YjQ2NTk4YmExNmMyZGU0MTFjZjY4ZTQxZDM1MjZiOWVmNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L39-L40",
+          "version": "repo-lines-v1:sha256:149b3e06345bc202c7df877a94a8c4185e9cf46fcc106902e4021b4a973ad503:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMxNTE4ZjMyMDFlMjA5NDU3NzNjNTMzZWNiZjdmNDU3NTgzMWYxNDEwMTMwNWQ4YzBiOGZlZWYxZWZlNjhhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDViMmU4ZjhjN2NkMzMzMmNmZDJkZGU3YzMxZDZiNDUzNjNhOTRkMDhkN2I0MjZjODZlZmNkZjIxZjFiMjRlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjlhNWJhNDg0N2YzMzMzOTI2YTc2NTdiZDY4ZjRjNjQxZWUzNGY1MWRkMTJlOWJmNzUyZDBmOGQxMDY3NDMwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTkzZDVmYzkxNTU0OWQ3NWFkNmVhNGUyMmNmNWQ4MmI3YjMyNmQ5OThlYjc0NDRiODBlMTRlZGJkN2I4ZDk4MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_11f1367574924cf2bedf679dc758586f",
+      "statement": "The csrf_client fixture re-enables CSRF protection, which the testing config disables by default.",
+      "evidence": [
+        {
+          "resource": "repo://config.py#L84-L84",
+          "version": "repo-lines-v1:sha256:c4366e017f14e835e40ad1ee354282ae373e7d1a3bf0ea7c709361f022b037fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzNjZlMDE3ZjE0ZTgzNWU0MGFkMWVlMzU0MjgyYWUzNzNlN2QxYTNiZjBlYTdjNzA5MzYxZjAyMmIwMzdmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzNjZlMDE3ZjE0ZTgzNWU0MGFkMWVlMzU0MjgyYWUzNzNlN2QxYTNiZjBlYTdjNzA5MzYxZjAyMmIwMzdmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjEwZDMxMWYwZjEyMWY1ZjlmMmM4MGYxODUzNWY3N2Q5MDFmMDA0MWUxZWIxNmIxZjYyNmZlMTRjM2RlNTYzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMzYWZjNTgxYjQ4MGQ5NDg0ODUwMjY1NjNhMDU2ZGQzOTQwMGQ1NzE0MDg0NzA0NWRkMmI1OTZlMzBjYzQ1MSJ9"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L53-L57",
+          "version": "repo-lines-v1:sha256:9b4a5865eeee3e46e9852befe1275a67a872818942fbd69a82860372acf0fd04:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjNmMzY2YjliZDlhOGQwZjM0MGEyYmMwYmUxZTIyZWVhMjA1NjhkZDc4YTQ1MjgxYjcyMWIzMGYyMmQwODdmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg3MWQzZDUzMjM1NzVhZDM3MzAwYWI4NTVkODFkZjBmM2E5MDdiZjY0NjZhYzRkNGFjZGEyZTNhNTNmMTBjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTY4NDQyZTc4MTA3ZjAyYWViMjVjZjE0NzQ3YjdkMTgyMzBkMDMwYWQxZTFmZDAzN2YyNWUwMmFhZjYzMTQ4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE4ZjE2YWJkOWJhNWRlZmY1YTBlOGVhZmUyYjc2ZjY2NzdiODgzMGNmMjUzMjgwNGMwN2I1NjQ1MmZiZGNmNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad422de5f02e4034b0b3a87c8bf66b20",
+      "statement": "Test data helpers add_account, add_txn and add_transfer create records through the service layer, while make_* helpers insert raw ORM rows for constraint tests; alice_client and bob_client are logged-in clients for two seeded users.",
+      "evidence": [
+        {
+          "resource": "repo://tests/conftest.py#L137-L204",
+          "version": "repo-lines-v1:sha256:464d07cb7587b72b5a6073926fd5bdeb2aac7db61a4c027b32a249a2c2ae72c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzYTM2ZTc3MDEzY2IwYzBiMTJlNGQzNTQ0NDUxOTUxMDVjOGJkZDUwMGQ2NGI4NGIzMGY0YWQ5MjdlZjBjY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZDVlYzlmYjNlNWEyMTdjZGNkMGU5NDlhMDkzMzFmY2EyZWIwOWM2ZmM0NDk5NjA2Y2I3ZTY4ZDljYTA3MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMDAxZDc3NDU0MmJhZDI4MmYxZDkwNTA3ZmNkOWM1ZDc5NmRiZmU3NDc4YWIzZmZmNzQxNWM3OTgxNTYwYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L65-L104",
+          "version": "repo-lines-v1:sha256:9a9d5d22b4568ddbb725ba74c73692756af704a1d012d7a261ea4bbe45a5ce3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5M2Q0YmUzYzA2MWNmYmRiMjQxOGY0NzBlMGZjN2E2OTg4NzgwODRkMTIzMmU3ZTUwODk5ODRmYjIzNzU5M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZWMyN2RlM2MzNzZlN2ExN2Q2N2JlZTFkOGRiYTEzZDczZmM4YjA4OGQ1MDYzNzE1ZmM0NGVhZDQzZDY4YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNjNmODEyYzc5YTIzMTFlYzQ5M2RmYjI3YmYzZDllNzhmYjE1NTkzMTNkMzkwMzVjY2NkYTNiZmE5ZmRiNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ffe16bc92ce34609a708ec8a1c085ea6",
+      "statement": "Login enforcement coverage is driven by iterating the application's URL map for the blueprints listed in PROTECTED_BLUEPRINTS, so new routes on those blueprints are automatically tested.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_authz.py#L9-L31",
+          "version": "repo-lines-v1:sha256:1d93ab30f53ea0c71ce920489585651063896bf186b4fa24d019ca01e4555210:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTA4NGI3NjJjYjhjYTg2NGYzNDUxOTdjYjJlMjIyMGZkMTZjMGE2ZWU2NGIwZmE3YTE0NjdmZjJhYzUxY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjMzOThlODcxNWY3NDNhNWRiZDgxYjFkMWZkMGE2M2Y2NDY3Y2E0MjlmZmQwZDIwYTMwNTVlMDMwZmI1MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmUzOTE4NzJlYzc4ZGY4ZDVhMmJkYzc0M2Y5ZDE1OWU0Y2M3ZTZkMTMzN2JhYmU2MzczNjkyM2E5NzY5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7026f7a7e0341409b013dae97014264",
+      "statement": "pytest is configured with testpaths=tests and pythonpath=. so the suite runs from the repository root without installing the package.",
+      "evidence": [
+        {
+          "resource": "repo://pytest.ini#L1-L3",
+          "version": "repo-lines-v1:sha256:6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODI1MGQyMGY0MmI0MTlhZjQwNzA2NDkwZWFkNzhhYWJhYjlmZWJhOTNlYWIwOWEzZjYyNmUzZGU1MjU2ZTFmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg3ZGQ3ZjZiZmNkZDRlZjg2ZTQ3Y2RiMmVmYWZmMDVkMTE5MGE5MjUwMWQyYjNjMzMxYzNjN2FiMTIxMmRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

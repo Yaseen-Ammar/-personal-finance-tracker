@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c9938b11b4c1f883b9f1412caa0b123f4ac0255773655e081c7317ead5633989",
+  "claims": [
+    {
+      "id": "claim_7abcf3e607ec480e91992e2a4c02e030",
+      "statement": "Analytics income and expenses come only from the transactions table, so transfers are never counted, and period flows include archived accounts' history so past months never change when an account is archived.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L1-L11",
+          "version": "repo-lines-v1:sha256:05a66be7135a083d0212212bfb035b53a9f5f928486c4751646f1b42b435b8c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MGE0OTQwNTNmZDAxMzg5ZTRiZDgxY2M3MmQ1MzgxMjExYWY2YWNjODM0NWU4ZWVlMGQ0ZWY0ZjFkMWIyZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZmZjZWM2ZDIzY2ZmNDU1YzVkOTAyMTQ2MzNkNTBlZWQzYWE2YzUxNTk5MzM2MmUyZjhjYzNhM2ZkY2E2MTIifQ"
+        },
+        {
+          "resource": "repo://app/services/analytics_service.py#L107-L134",
+          "version": "repo-lines-v1:sha256:1fe9a02f0b85aadd59d64260c312f32f5e30536b2f54fa9f71a8b00032304357:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MjU2ZjIyZjljMDI5OTdlNDc3MWQxM2YxNGRlMWQ3OGU4MzM5ZTQ1YmE4MDg4NjFhODMyMzg4NjE2MjliNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTQzYWI1ZDA3MTcxZTZkMmNkMWFiNWZmOTJhYTliNzZiMTBiZDcwYzJmYjEyZDhiM2ZiOTIwNzMzMDA2MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYmMwNDI5NTA4Yzc1OTZkNjZmMzE1ZTJmOTRiYWI2ZjdjMWM0NGE0ODAxMmJhMTllNGMwZDVmNzQyMTQ1ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmOGIzZGQxM2NhZmJjMmQxODA1YmViYzdkZTA0YmY4YjExYmEwMTZmMDllODMyNmRmMjI4ODQ5ODFkNmIyMjkifQ"
+        },
+        {
+          "resource": "repo://tests/test_analytics_service.py#L108-L143",
+          "version": "repo-lines-v1:sha256:cd7b7cd210c61fae273e1150b524b854b67ffd70915debebbe5da8f42ecb7469:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NDdmYmE5NWEzNjUzMzk0ZGE2MTEwNTc3OWFiM2YzZTA3YjlkOTYwMjc2OTM2OTIyNWMyYTgzYWZlOGEyMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MzE4OTg5ODc3N2I0Njk2ZTAzZmJhYWYyNGUzZTQzMDMyYWI3NDU2MTU0MTIxNzA2ZThiN2ExMWQ5ZmYwNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMDNjYTBjZDlhNjJlNDM4NTBiZTBkZWMwZTAyYmVlNTVhMDQ0M2ZiYjNmZTc1ZTZmNjBiMmI0YTYzOGQ3MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5377952f8dd54120a8f7407912b26bfc",
+      "statement": "monthly_totals groups transaction sums by extracted year, month and type and returns one zero-filled MonthTotals entry per month in the inclusive range, including ranges that cross years.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L137-L166",
+          "version": "repo-lines-v1:sha256:571a9a59c34387169b70d7a956748ba5a8f394541b70b529a61bc376023a7a6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhOGU0MDVhOGIwOWE0MTQzZTgzZDEwMjViOTAxN2IwY2VkOWM1OWFlNGExOTNlYjkyZDYzOGE0YWIwMGE0YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNzkwNWNhZGQwNDVjNzc0OGVkNGZkZjFmYWFiZDkyN2ExYjdjZjk4M2EzYTM1ZWYxNjc3ZTgzOGUyNzA3OTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkYTg1YjA0MzVlODViNTM4ZGIxZjdlYTY1MWRjNDM4YjdlZDcxYjZlYTlmMGU5YTYxYWU3YzEwZWU2Y2NjM2MifQ"
+        },
+        {
+          "resource": "repo://tests/test_analytics_service.py#L184-L196",
+          "version": "repo-lines-v1:sha256:39727abaf135cb197f4112e9dbb6cce9dc82368a85425994a4ebeab845d20177:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMzdkYTMxNTkyOGExMDJkZmE1MDg5ZDc3NTJjZTczYzlhMmJhYjJkNzUyOTMwM2Y2Yjk2ZDk4NDhkYThiNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NDBkY2VkZmI4OWQ1NzliNTQyM2E1NjljZThiOTEwMTBhMzlmZjYzOTIyM2RkMjlmM2ExZDcwMTZjNjE5Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3NzMyNWUyMDc1YTk4MTNjNDhhNGU5MzllY2Y3NDc5YjAzZWJiYjE2ODMxMTNmNWI5ZjViNWEyZTQwYmM2M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_83c75a354ed64f58bfdcf7f0b89a86d9",
+      "statement": "category_totals returns per-category totals for one flow direction ordered largest first with each category's percentage share, and group_small_categories keeps the seven largest and folds the rest into an 'Other (n categories)' entry.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L169-L200",
+          "version": "repo-lines-v1:sha256:5d4325816bb070c4f0400ab50f7b678468f6f211ee4c18846ef135b1f1e481c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ZTg3ZWRiZDI2ZTdlNGIxM2Y0M2RmOGZjMzMxZjdiNDRmYzJlZTkxZjM4NjRiMGYwMDk1ZTRkMThlZmU1MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YjQ0Mzk3NTZmYjdmMmViYWQ0ZGNlZjA3MGZjNWM2N2Q1YTA1MzQ4MTRmYmU4ZDljZDJkYmRmNDQxODE0MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhODJlYmU5ZWQ0MDdjM2E2YmE0YjAwMzQyOTJiYWE1MmMxMWNlNWFlMjg2MTA3NDAyZGU0NzkyZWVlY2FjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5YjNkM2ZlZGFiNDAxNzg4ZTlkZjllOTcyYzYxMGYyNjRmZTM3NTU1M2RlZTAyYWM5OGVkZjU2NDkzZTRkNDEifQ"
+        },
+        {
+          "resource": "repo://tests/test_analytics_service.py#L198-L221",
+          "version": "repo-lines-v1:sha256:0a7c576260bdce0e3cb15229cd17e8b6e35f4d5c3373f4bee065ee704d8fa99f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYjEwZjg5YzUwYjYyMzhjM2NiYTY4MjYzMGNiZTNkN2I3NDhlOTUzYzkzNzViZDhmYTY1MWY4Nzc3MWJiMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViZjBmMDM0NWUwNTMxOWJmMTc1ZTJkYTA2ZWMyZmVhMmQ4M2EzNDMxMWYzMGE3NGNkMTI5NWM1ZmQ2YTVhYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OGE0ODEwNWExNDZjZDdjZDE4MjBhZTNjNTcxODhjYjkzNmZhMDQ3ZjNjZTI4MjQ5MGNjZGVkN2UzNjk1YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZDNhMDcyMjE5NjlkYjA1ZDk5OGRkOGExYTFjOGE1MTNhZmIxNWE3NjVkMDAzYTM3Yzg5NTNmZWRlN2U1NjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d454a9d0a41b44e3952a54dc9cc89c26",
+      "statement": "savings_rate returns None when income is not positive and pct_change returns None when the previous value is zero, both quantised to one decimal place.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L39-L43",
+          "version": "repo-lines-v1:sha256:cd3dec08d8c4e87c24ffd65fca0bd309055f52353a20f9bebe28bb4d8e52a7b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg1NjJkMzgwZDAxNGMwN2I1NzRlOWZkYmZhYjQxZjgyZTU2MmY4ZTI3ZTgzMjA3YWNjMGRiNTlhN2MzMTQ1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2U0YTU5N2Y3NmE1NjMwNWFkNWU4ZDc5NmE3ZWYwMDhmM2U2NTUyM2M5OTAzODJlOWZlNzcyY2JjOTljNDk3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ4YjJhNmVkOWM4MzI4NWQ1ZThhMjIyY2I3ZWRkOGI1NjMyZGYwMmZjMGIxM2U1MjVhOTZjMjQ1NmM1MjYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        },
+        {
+          "resource": "repo://app/services/analytics_service.py#L84-L88",
+          "version": "repo-lines-v1:sha256:71538429aa7d3840b635c083e13d203cfba925c7274a556d73b57193114a9321:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM2MGRiNTUzOWYzMDYzMTI2ZmMyZmE3MzFjMjU0ZjA3MGRiOTJlYjhmM2JkMzk2NjA5MjZkNjA5ZTc2ZGE3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZkZTU3NGE5MzU5YTNiZDliZGNkODExOGY5ZTQ0M2ZhZDJmMjI2MmZhMGJkMjllODljNzI5ZDhmNWJkOTA2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmEwZTIzN2RmYjUzNjBiYTdjZGQ3MjkxNzdmNzUzOTc2YTRiMzg1NjEyMDhlYTEwMTVlZWEyMTM5NWJjMzRlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDBhZDBlZDc5MGZmNGM2ZDk5MzM2YmU4NjY1YjVlNDlhZWJkZjUyNTkwY2E2NzdhZDcxODNhNjk5NjkyZjk3YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa6f58cbe13a4ea39a819d04786decfb",
+      "statement": "validate_scope rejects account or category ids that do not belong to the user with a ServiceError.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L91-L104",
+          "version": "repo-lines-v1:sha256:7e2edfdc486a9b43e1942fa90bbc511cd4f5168a67644d28c59ebcfd3f5e11d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZWJlYTk3YjM0YmNhYjMxNmNlMTUxODk4ZmNiNDEwNzQ5MDQzMzhjYTUxMDE2NGFjMjkzMGM3ZDZjOTk4ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMmI4OGQ4N2E2YmM5OTY1YzNiZmFiMDY0NjczNzZkNWRmOGRkYTI4ZjAyOWQ1OTYwZjllOWYzNTgxODNiZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMjIwZGI4ZDU2YWJiMTJkOGZkYTU0Y2E4ZjUyY2Q5NGMxNTJmMjg5ZGYxODRlODU4OGM3OGI3MzQ1ZGIyOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5NTlkNjRiYTQ5NzgzYjY4Y2MxYWUyNWZkYzI3NDMzZjIwYmI4YWJlZWI2ODIxM2RmODIzNzAwNDIyNWFlZTcifQ"
+        },
+        {
+          "resource": "repo://tests/test_analytics_service.py#L172-L181",
+          "version": "repo-lines-v1:sha256:706d8fa774546c36eb72d4d00911aed15dc30313ae2df0bc2a1ad12f1a429afa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNjEwNTVhOGYwYWJjMDNkOTAzYjAzOGIxMzUzOWMyOTEwOTlmZTBjZTVhMzJjYWY4YzMwZjY0ZWQyNjg5NDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyMGI1OThjNTYxZjc5OTUyZjNhZDBiOWZlZDU4NjIxMjczNzQyYmM5N2EzNGY4NGNiNGM3YjVhNTcxZGZjMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzYzgxMmY3MGM1NWUyYTc4YWE4MGIyMTFiZGNjM2E2YjgyYWM0YThjNjFiOTc1MmJlOWY2ZWNmZDUxODhmMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e62d838d2c946e5a5f623cc558544a2",
+      "statement": "parse_month and parse_year accept only plain ASCII digits within 2000..next year and otherwise fall back to the current period with a was_valid flag, so crafted URLs produce a warning rather than a server error.",
+      "evidence": [
+        {
+          "resource": "repo://app/main/routes.py#L22-L24",
+          "version": "repo-lines-v1:sha256:cbf233b80161007f91861ff1c469d5805c891ca6ccaed674de46e1ef6519a5c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExMGNhODFmOTY3MjEwMjkyN2JjYjg5M2I4YWRkODgxZWZiYzIwNDA4ZTNkYzc4OGVjMjNjMmI4YTM3NmNmOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdiOTA2OGI2YjY3ZDVhN2I5YWM2NmMxODUwZjQ0NWU5NmM1MzcyMTY2ZTdmM2E4ZTgwOTA4ZDVlZmJjM2RjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzM4NzJmNDM3NDlmZGU4OWY0NmYyMjllNjM0ZTAzYjhlYTY0YTkxODQ4ZTA3OTg4NDBmYmNlNTFkYTIxZTI2ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBiZDg0M2VjZjBiZGVkZTA5YTg5ZjNmMTVlYTEwZDJiMjJhMjYxYWYzMDY2OGFiZWQ1OWYzNTM0ZDJjNWY4NCJ9"
+        },
+        {
+          "resource": "repo://app/services/periods.py#L58-L100",
+          "version": "repo-lines-v1:sha256:e24c9a609a0219d709ee8ea0dadc94fb1ff83709fdc39269e1ff4cb460ef1b57:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzZGJlNDEwODk1YzRhZjI5MGJiNmEzMTQwYzdjZGI1Y2QzZmJjNGRlMDYwOGQwODAzZWZmNmVmZTEwNTNkMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMDAzYjIxZDg4ZmUzNmE1NjEwYWQ1YzZkNjk0Njg2ZDFmZGU2MGVkYmJkNWM4ZWZlNTQwNzBhMGQ5NmUyMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzYjYzOTE2NWFkMmZjMjE2M2Y2NWY1MDkyZjc0M2E2YzZlNzA0Y2EzZmE0MmQ5NjM3NzhiZTA2MmI5OTc5ZTEifQ"
+        },
+        {
+          "resource": "repo://tests/test_periods.py#L47-L75",
+          "version": "repo-lines-v1:sha256:2b2417b28d582521ccfa672f0b239727f4e8f5cba2969cebf7655466abd5a011:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMzQ2MDIyYmZhMzNhZDE2N2VkYzM0YjM0NDE1NjBlZTNmYmFjZmQwM2NiNTU0MDYzZDRjN2VlZDNlZTA1ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5OTgyYmVmZGExYTk5YmYwYTIyZGZhNzJiY2ZiYjdmZThjN2JmMTUyMjA0NTUxNDM0MWEwMWJhM2YzNzA3MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjYmI5OTZmMTAxYzViNjFmZDVhZDk0YmU1NzI5NzFlOGU4ZDMxZDhjYzc0YTA4N2RlM2ZkODNkMGM4ZDQ0MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1M2NiYTQ4MmQwMTI2YTFhOGE2MWUyNDU2MWQ1MmZjZjM1NTMzNGZhMGZhZmVkNjBjMmRjMTA2Y2QwOTQwNjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf69d7e2d6f34e2191ea165657b1ae79",
+      "statement": "build_dashboard compares the selected month with the previous month, builds a six-month trend ending at the selected month, lists expense spending by category, and includes the latest eight transactions dated up to today.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L203-L217",
+          "version": "repo-lines-v1:sha256:9ba42e892f907fb65bda95549abd84e7872bf10f5034c5d451fe3a6ecdffae00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNjg0MzRjYzUzN2JlMGRmNGQ4MzY3YTUyYTI5ZjEwOTlhYTQyMmUwOTNjMmE4M2E5NzFmMmM2MDUxNmYwNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0YmUzZDgxZDJmZDdlODllNTgzZTYzYjVmYjk1MzZjMzJiMDFhOTg1ZjUxNzkyZTIzNGViYThkMmJkYzI4YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzN2U1ZmZjYWU4MmFjYzJlODk4OGY1MjFiMWNhMjRiZTk0ZWQ0ZTc0ZDU0MGM0YmFjZWI1ZmQ2ZDRkZDIwZmMifQ"
+        },
+        {
+          "resource": "repo://app/services/analytics_service.py#L240-L271",
+          "version": "repo-lines-v1:sha256:966ee09cc54f1e82b65c9c1f02474ac88b7e4a3e7147b67e04f3d552d8d1f93f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZmFmMzMxYjExYTcwNTQwOWFlZTNhMTQ5ZDIzMDQyNDhiNzZiYTI1NWRhYTc0NzkxNDAwMGIyYmY0ZGM4NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNGQ2ZGNiOWEyMTQxMTgzOTRhMWJjZGI2ZWZhZDc3ZDYxYmEzNzkwYTlkNTQxMGZhNzUyNTI1OTU2ZjJhNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4N2JlMjNlZDIzM2I5ZGZlZDBiNTQzYmQ1MzAzNjhlNmIxYTM4MTI4YjlkMDhlMjY0YmU2MGE3ZGQ5ZDFmZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b28d09af87649a6aa50947d4c08ea7d",
+      "statement": "build_year_analytics fetches from the previous December so January can be compared, computes a running cumulative net, flags future months without entries as pending (no comparison, shown as gaps), and identifies the busiest spending month.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L275-L327",
+          "version": "repo-lines-v1:sha256:ec570ccebca88aaa1c373e7d3e494f6016ad0d38f808da11f286f99464b361c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4N2JlMjNlZDIzM2I5ZGZlZDBiNTQzYmQ1MzAzNjhlNmIxYTM4MTI4YjlkMDhlMjY0YmU2MGE3ZGQ5ZDFmZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/services/chart_data.py#L49-L61",
+          "version": "repo-lines-v1:sha256:c32e5c5c67b6b344afa0fca6aa6fcde3312b34a902a9476ea3f8b46d3c1908fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MWQzOWQwYzhjMGNiZDRkNTMwZGRlN2FhZjIxZDA5N2VlNGIxNTYzYjYyNWUyNjc2MTIwMjhhODJjM2YzNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMDg1MWFjNWEwNGQ5MDdlNjRjOTA4ZTUyMDQxMDI4YmI4M2ZkMGZlYWE3Y2ZlNTdjYjBjZmM4NjQxNDA2NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_analytics_service.py#L272-L281",
+          "version": "repo-lines-v1:sha256:e4463c39da0100eeb5313123accddf5e716766b554c79dee28e6b52f7cc85856:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNmQ2OTFkNGE0N2E3Nzk3ZDk0ODhiZTk4YTZjODBlMWJkZjI4MWEyNjQzN2VhOWE5OTA3MDQ4NjhjOGM0ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyNzNlZGVmYmU1YTg3MmI2NTU0NmRmM2VhYmM0MjYwMzI0Yzk3Mjc5YzYyNTM4YTQ3M2NjNGNkZjI1NGE2NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3NTk0ZjYxMWZkOTEwMjQ1ZWI3MzRmNzcwZjc5ZTJjMWM2ZWJkZDVjODcwMGMzZmUwYzRiY2Y5MTI1NzIxZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b127fd948494f23b75e727c0a75ba0a",
+      "statement": "The dashboard's total balance is computed by account_service over active accounts for all time rather than scoped to the selected month.",
+      "evidence": [
+        {
+          "resource": "repo://app/main/routes.py#L26-L35",
+          "version": "repo-lines-v1:sha256:258cc5cd22363906de24ba059f3ab9ba02475744f22987b2379d1d2aa3f5867a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MDY4NzQyOWMxNjA4NmIxNTcwZDUwODBjNGUzYTgyNTFiYTJmNmIzOGU0MjBkYTQ3MmI4Nzg2NjViYTRhOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZmFmMDg5MzFjZDUwMTVhMDgzMGIwYTA0YzhiN2NmODE3NzRlMWExOTY5ZjMyMDhkNDhkZWY3YzhmOTNlNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhMzY4MDk2N2E1M2NmMDAxMmVhZWM5YzQ2ZjJhM2M0NjUxYzFmMzhiZjI1MTFjZmFhMmMxMjNiOWJlNzg0MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMifQ"
+        },
+        {
+          "resource": "repo://tests/test_dashboard.py#L81-L85",
+          "version": "repo-lines-v1:sha256:0df8aad1ab318facf4ec05ccd7d6026eccc07eb9bbcf7a97ce8dcf60bf9915d6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk3ZmI2YjI4ZGQzNmQwMzBiNjU3YzAzMzBhMzFhY2NjYTMxNzVlMTlhOTcwNmE5MjU3OWE5ZTc4NTlkZDhlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQwODA2NTM1ZjA1OWQ1ZjY4MGViMzM1ZmNkNmYzZmZhNzVhZTYwZmFiYjUzMmFhYjkyNTI0Y2RhNjEzNjgxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQwOGFmMDVlZjY5OWNmM2NiOWNjZjlhMGExOTcyMDI5YTY5MjAyNmRlMzBhNDhmOWM1NWJmZGE3NzlmNGYzMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6ad1d95ff14645bb9c3a3c1f85cbab30",
+      "statement": "Year selector choices span from the user's first activity year (or the current year) to the later of next year and the last activity year.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/analytics_service.py#L220-L236",
+          "version": "repo-lines-v1:sha256:68794842dfaefe43cb2cab5b204d659740de34262ec5c6fb27d8be75bfccaed5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YzZhZmViNDFmZDljMDY0ZGExMjIzZmFmMjZiMDNiYjc4YmQ4ZjRiM2Y4YWI0MDU0MzgzMmEyNjZmMjU0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYmIxMjkwN2NhMGYwOWNmNTU5ZGUzMGRmMGE1MjVhMGY2MzlkMWE2YjkyNGFlNTUzZmMzZGY4NDRmNTlmMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNGQ2ZGNiOWEyMTQxMTgzOTRhMWJjZGI2ZWZhZDc3ZDYxYmEzNzkwYTlkNTQxMGZhNzUyNTI1OTU2ZjJhNzUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

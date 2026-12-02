@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:77f3da96e75f08fd631400e81c54f2a9e9c6053e646a3bede428074f9e3c6a99",
+  "claims": [
+    {
+      "id": "claim_71b2bbf0f30b4cdfb89ceebe621b02a9",
+      "statement": "Creating or updating a transaction validates amount, date and description, requires an owned non-archived account, and requires an owned category whose type matches the transaction type.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/account_service.py#L85-L94",
+          "version": "repo-lines-v1:sha256:2e476d548e47af9fb21c66b39bbeccb13513c9268b4a32351a008a64fe2f9445:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OWNkYjQzM2RlZWI5ZDM0NGZjZjkxNjZiMzZmM2MxM2I3NGE5NjEyMTFiYWE5ZWNkODNiNjhlODk3NGNlYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZGE0ZWEyYmRjMmIwYzIyZjNjNDBhNDgzZmZlNmFhYjMyNTNhZTI0YjU1YjM3YmJmZTE4ZWVmY2E0MzI5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YTdjZWZhNWEyMWY0MDI1YTBmN2M2MGJkNjAzOTg2Y2I1MzE0YWYzZDAyNDk1MmJmZTNlODdlNTYwNmRkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhMzg0YjkyZDhlYjA5NDNlNDAzMzJkNjUyNzRmYjI2ZTA1MTExZWMzZTgxZGZmZWQyMTY4YmJlODQzOTkwMTQifQ"
+        },
+        {
+          "resource": "repo://app/services/transaction_service.py#L53-L69",
+          "version": "repo-lines-v1:sha256:c490e4b3356aceb7be3c1f18b073ecafbea75e9ed236d236adcd3aa9c2c84f4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYThlNGMwNzQ5MmVkMTM4NzkzMDY0OTdiMzBkMzljN2ViMTJiNTljNTI5ZjNjNGVjZWVlYTA2Nzg4OTdjZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMGRiODExMzQ3MWNiNWNjNGNjMDhkMWRmNjZjNDA0M2EwZTNhNTA4Y2YzZGNjYzlkZDYwN2ZhOWJhMTA3ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMGIwOWE5YzA3ZDY5Y2Q3NzY1MDhjMmVjNjYwMjA5ZTkzOGE3NjVlMjI0MmVjZWZiYWUxODJlZWNkZWUxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjOTc3NTFhZDA1OTBmZjVlM2IyMTcxZjA0MjFiZjQ0Zjk1MzlmMDIxZTA0NmE1OTkwYzQ0NzM0ZmY3NWRlNTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_balances.py#L72-L86",
+          "version": "repo-lines-v1:sha256:e1720d770fec225ce5274c98b7d12437289cc46014ab4b03cabddab099e19317:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NGM4YTJiMjFjOGRlYzIwMTExNTBkMmRjMTkwNDk1NmJmY2ExYjE2Y2EzMGQ3NTM2YTI0N2Y2ZDNkYjkwMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1MTUxOTI5Mzg4ZjVjZTM0YTAwY2U2OGUyZGMxYjc2N2U4ZThiYzVmMjdkODBkMzIyYTRlNzY3NTY2OTM1ZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MWRjMzM5ZjQzZDAzNGI5MDE2Y2JhNWQ5ZjgxMGEzZGI1ZmUzOWRmY2E4ZTg1YTJhODAzYmM3ZGZmNzBkOWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14bfb2be669f4d22ba75b5cfe5cfa09d",
+      "statement": "Transactions whose account is archived cannot be edited or deleted; update and delete first load the row with get_owned_or_404 and then call _require_editable.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transaction_service.py#L88-L113",
+          "version": "repo-lines-v1:sha256:53acc80ca041701399b657440e764a3b95bdbc9828f338975f73aa978adb9cb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0ZjU2MDUwNGI0MzNmYmVhMDJhZGQzYTI3NGQ3OTYzODcwMzc2YTIzY2ZhNDUyZDY1MTZhZDdlZjZmMjAxOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0NzA2MDI0MDcyYzNhNzc2MDg1ZGM5NGUxZWFlYzQ2NzFiMDQ2MjFiOGQzZDYzM2VlZGQ5YjQ4ZTEzNGU3OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhZjRmNzM4M2E1NDRlNTg4YzI3YmU0NzdlOTYzZWM2YzcyMWE1NGQwMDIwODcwMWIyOGMwMmM3Y2EyZjU0MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1ZGExNjNhODU5OTBkNjAzYTljYTIwNTdkOGIxMDI5MmJmNTE3N2Q1MTNkZTAzMDAyZmFkYzlhN2RlZDU4ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1578f0403d32422fba3b9d96bedbc0f3",
+      "statement": "Transaction search escapes backslash, percent and underscore in the user's query and uses ILIKE with an explicit escape character so user input matches literally.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transaction_service.py#L116-L131",
+          "version": "repo-lines-v1:sha256:7c64fb8e7793dcd51ec9975d0e0e0fd778510c0acb9affde8668b71deafe4cf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMzg4ZWU3NmQ5MDcyMjk4YTAwMjBlMTViMzQ2ZmY2M2ZjNGUxMGM4NDQyMDJlNGMxZDUwMzg4ZWI1OWExNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzY2Q5OWU5NTk1NmE1ZWFhNjA0ZWZiZjMyMGI2ZGU0MTkwNmQ2N2RhYjJiNWExM2MwOGU2MjNlZjgwOWMzZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxODkyMzRhYTcxMzBkNzhmOTM2MWZjZTQ3MDljZDYxYWI3NzMyOGU5YjMwY2FmMTNjMWUxZDhlMTA2Y2IyZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMDE1MTY1MmRmNzg2MzU5YWFjY2RjZTRmYzY0NTA2MjVhM2YxM2UyZGQxOGI3YWZkMWIxZDE2ZmY5ODRmZGYifQ"
+        },
+        {
+          "resource": "repo://tests/test_transactions.py#L191-L199",
+          "version": "repo-lines-v1:sha256:d33d6c550012f0041d6194aae76f622b316da9bdb67d35046b782ca7d56ba16b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDRjZGQ3OTRkNTdhYTlhYTAxNGIxMzI3OGI0NTRhNzVjZGFjOGJkNzczMTc5NjgzN2NmYWRhY2Y2ZmY5ZWQzMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjhiNmU2ZGZlMTE5NDI5MDhhMDdhYjg5NjEwNjk4NTM5OWIyZWQyYTdkNzhjM2QyNjkzZTk5YzNmYTdhYjI3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzU0ZDFlZmI1OGY1NGVlNjA4YjI1OTgwODNmNmJiOTUwMDMyNWJmZWYzYzRhZTEyZGM1MWZlZDI5ZTU5NzFlYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1832cdc3885e475ca6d20ef2f20f47ab",
+      "statement": "Transaction sorting uses a whitelist of four keys mapped to fixed ORDER BY clauses with id as a tie-breaker, and unknown sort keys fall back to newest first.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transaction_service.py#L143-L143",
+          "version": "repo-lines-v1:sha256:1a9d847c9957ee27beb650f7930c2349ffe3a82525f9a049aabb57de566e0d80:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE5ZDg0N2M5OTU3ZWUyN2JlYjY1MGY3OTMwYzIzNDlmZmUzYTgyNTI1ZjlhMDQ5YWFiYjU3ZGU1NjZlMGQ4MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE5ZDg0N2M5OTU3ZWUyN2JlYjY1MGY3OTMwYzIzNDlmZmUzYTgyNTI1ZjlhMDQ5YWFiYjU3ZGU1NjZlMGQ4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTZmZjBkNGFhNzJjNDEyODgwNGI2NGQ5YzdlMTdkNzA0OGNlZTg3ZWRiOTE1ZDMzMGE3ZjkzOTg5MjBkNGNkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYxODc1YTk4OTgzY2Y3ZWY1ZWUyMjBlMTdiNzhhNzc1YzBhZDBjNGQ5MGZlNDU1MzJhYzE2MmJjZWYzYjRlZiJ9"
+        },
+        {
+          "resource": "repo://app/services/transaction_service.py#L21-L29",
+          "version": "repo-lines-v1:sha256:3d4bb80d21b32afebcc184132ee86937a6d5ac1d88b1de8fe199c64492e5bb22:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJmODY2ODUzMDcyM2VkNDE1MmY2YzMyMTg4NzhjNDMwNTQzZjkxMTA0NzZjMTczZTY1NDI5ODAyYTNhZmY5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk4MDhmMTZjOWE2NTQ2YTIwMzg1N2Q3NTdlNDdkZmY5MDI5ZjM4MDAwMTA5Y2NjYzhlNzBhYTYzOGE3ZDIzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRhNDFlZDM4NDE0YjFjYmMxNzQ3MWJiYzk3YzdkYWRlMTFkN2Y0NmQ2ZTc5Yjk5N2M5M2RlMzc5ZGE3NTZhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5603bf6738854d44a032b55e9df45025",
+      "statement": "Transaction listing paginates with a max of 100 per page and error_out=False so out-of-range pages return empty results rather than errors, and the filter form applies only fields that validated so bad query parameters never cause a 500.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transaction_service.py#L144-L146",
+          "version": "repo-lines-v1:sha256:0f1875a98983cf7ef5ee220e17b78a775c0ad0c4d90fe45532ac162bcef3b4ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQyMDA3MDA3MDgxOTBkMWRjZWUwZWMyODEyNTE4MThjOTdkMjVmNTkxZWRmMjM0NTI0ZWViOWI4ZjMyMDE5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzlmMTI5NTI2Y2M5MzcwMjZmMjY4NTFlMTRjZGEzMzBkMjVhMzBhNmEzYWVkMjRjOWUwNmM5OGJlZmZhYzUwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/transactions/forms.py#L117-L131",
+          "version": "repo-lines-v1:sha256:4c4562f8684b6888af6cd06425dac3d3e49c046eb4adcc107a7c50858a668138:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NjQxN2E2NzA4M2MyNjIyZWFkMjU1MWQ1MDRkZDQ5ZjYzNDliYTJiMzM5ZGRiNmY1ZWFkYzZlNTJiN2YyYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhYmVlZDU2MDk3YWQ4MTAyYjM4MGVlNzFmNjQ2MWFmMzM2NTNjMmIxODhmMzRjZjUyYWQ3MWZkNmE0Y2M2ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_transactions.py#L220-L225",
+          "version": "repo-lines-v1:sha256:16c423df292dbebf582711fcce3fb67b29356bbcdb7134c2451b775aea2e7b43:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYzYjk3NjFiYjFlYzUzZTk3M2U4MTJjYjAzMzNkNmI5OTk2YmQ5ZDgzMGRiZjFiZTA4ODVhZTZlZDIyZGZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E0NTY3Mjg5NWU2NDA4ZjVlMzBlYWJmNTE2Mjc5N2JkZGM0MGJhYzI2Y2Y4MjE2MmZkZGQ5YzM2YWM1MTZkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTRlZGU0OWRiNTM5YjM0N2ZjYTM1NWM5NGYwZjdhZGRjZjY4OTQ1MjRlMmM0ZDRkZWVhZjQ0NzNhNmY1MDVjOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1699fe46210b43ab9f25b696b1e44516",
+      "statement": "After deleting a transaction the route redirects to the submitted next path only if is_safe_redirect accepts it, otherwise to the transactions index.",
+      "evidence": [
+        {
+          "resource": "repo://app/auth/utils.py#L4-L15",
+          "version": "repo-lines-v1:sha256:4b1e7dc91c5c31b9cf937936e0f8fc0c8c6b8e49da98dd8d83af26d2460b3362:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZGZiMzVmMjk5NDM1YTE3OGMxMjA3MWMxZGYxY2Q3MmVmMGM5ODg1OTRmYWQ2OWU5NDUyZjg5NThmZDhhNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMzUwMDQyYmFhY2Y1ZjMxZjFkNjlmNjMxZjBlZjYxZThkNjgwNzVmNmViNWI1NjY5ODM1ZjRiOThkNzkyZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1OWU3NGE0YzJhMjk2ZDVkNzBjOTllY2FjZjY1NDFmNzQ2MDlkZjUwMDdmYTJhZDlmZDViNWEwN2E5NGQ2NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/transactions/routes.py#L94-L104",
+          "version": "repo-lines-v1:sha256:103b3ada305de9ef2513b36401aa306e51a8c8867d6470c4adec75d78c4a9b57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NWJiMjEzYTdlNDU1ZjhmMTQyZTVkZDVhZGViMzNkMTQxYzEzMWMzNmI3YTI2MzBlMDk4MWI0OThlMmJlNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYmEzNjI5N2VmYjMwYTRhOTU4MjM0NmY3YWMyYWQ5NTg1MmI5ZjAxZmE2OWU2YWE4YTYwZDRjYjkzNTI0YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNWRlZTUxMmU5NmY0MTQ3Zjg4NTIwZDA2Y2YyNGEzZTFlM2RhZTAwOTk2Yzk0NzRmMGU0MDY4NmNjMTA0MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8770cebb4ac247628810fe6f2c6a2766",
+      "statement": "Every new user is seeded with ten default expense and five default income categories marked is_default in the same database transaction as registration, and seeding skips (type, lower(name)) pairs the user already has.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/auth_service.py#L31-L47",
+          "version": "repo-lines-v1:sha256:1016f576dcb1be1ad037114253b2d2bd97665165fdb0eccfde2aa27d394d68c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5ZDQ1YzczNzk2ZWE5NzZmYTY2YmFmNmMzNGY0ZWMwOGE2OWJiZmRmN2NiM2Q1NTY0YjA4NzJmYjQ3ODVmYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYzg4OTE4MzVlNDJmZmJjMWZkOGRkNWU4ZDY4N2FmMWEzZDk3OTZhZTkwY2JlNDMzYjU4NTYyOTRhYThiOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0MjE4OGE0YjUwMTI3YmNlY2M4YTVjM2Y1M2FkOTMxNWNiYThlZTQyMGEzMDg5OTljZTEyNTViMGQyNDQzYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YmZhM2E5MjgyZWFkY2U2ZDM2N2ZhM2E3YWI5ZDBiNTE3YmViMDExZjcxYzczN2Y2MzE5YWJlZjY1YmQ2NzQifQ"
+        },
+        {
+          "resource": "repo://app/services/category_service.py#L20-L52",
+          "version": "repo-lines-v1:sha256:92ac9ac10f69dbf46556a5a98cd58baefa75e1aa3e446ea1276298dde08433fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNzE0YmFhY2U4MDE1NjZlYzUzNWI3NzAwYjQ2ZmU4MTUzZWRhNTAxZGQ3Yjc1YzY0ZDg0OTVjZTc4Zjg0YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmZjUwMDQ3ZTFjMTE4YjdjYjVhMTBkZjU0ODA0Yzg5YmNlNGE2NWY4NmJmZjc1NzA0NzBhNDlmMGVmZTEzOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkN2NlOWJkZjMxMzkzNmE0YTMzZDA4YmIwYjU0MDJlMzBmZjY4NGFmMjBiYWRiNGRkYjgxZWQ2MDc4MTEzZjcifQ"
+        },
+        {
+          "resource": "repo://tests/test_accounts_categories.py#L96-L114",
+          "version": "repo-lines-v1:sha256:bb07c42d8fb92824b8ba65ed165d0fa5005af2e87d7d789d318a040f72cbf5d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTc2ZTlkNjcxYWQyN2E0ZmJmMGNiZWM1YmEwNTFjNWUyZTk5Yzc2OGFjZDExNWVmZTNkYmMzMWEyODkzYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiZWIwNWM3NTZhMzYzYmE2OTVhODU1YjY5NTAwNmQyMGUwZTAxNDAzYmY5OWVmMDA2OGFiZGNlMTE3MDBhOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZjUxMzI0ZmMwZDQ0MThlMjA4ZTFjYTcwNGFhNzg2OTU3ZGMwM2RlMjhiZmQxMzU0OTU1NDNiODcxYzdlNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7e3e9bd999e4d90a2a0cdaa2d42b676",
+      "statement": "Default categories cannot be edited or deleted; custom categories can change type only while they have no transactions and no budgets, and can be deleted only while unused by transactions, with budgets removed by database cascade.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/category_service.py#L104-L141",
+          "version": "repo-lines-v1:sha256:9aec1ed71f3fd48f554e100763a30266c042c5b5a71d59097e4f5e801fc26a88:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZTQxNjJmYTMxYTc3ZTY3Nzk3NTllOTczZmY5YmY2N2Y3ZTA2MmIwMjY4MjA1NzU3NzVkZjAyN2E5NWUzOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwM2E1M2U5ODYwNDliOTk5Mjk1OWExNmViZjIwZTE4YWFmYWUzYTU1NjdmNWI5ODE0NTlhYjYyZjliM2ExY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2NWZmZGM4ZjI3NmJlNGI1Zjk2MWRlZTFmMmZjNWMxMzJhM2EwZTYyN2RjNzlhNmFmNzNmNDUxOTk4OTU2YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_accounts_categories.py#L145-L177",
+          "version": "repo-lines-v1:sha256:f9006abd36aa5c1e6a62a490a9e9995fb61493dbe6787f4921d349aa9b83611d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYmJkZDM1NjlhZDNhMDE2ODQ0ZTE1OTlhODg5NDFkMTMxN2MwY2YyNjExY2E3MGJmOWYzZWE5ZjE0NTIwYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMDlhNDU2YWI3NjM5NTZmYTgxYzVkNmU5NmI1ZDkzYWU0YzUzNzYwMGM3ZjUwMGVmOTRlODNiYTNlMDdlMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NDIzNjQyZmM4YjZkZGRiODg1ODIyZjFjYTEyMTM4OTFmZTc3YjA4MTk3OTI0NmI3MTBiZTBmNTdiN2FmYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97e284c6358643a6b41f0781cb7d71c0",
+      "statement": "Category names are unique per user and type case-insensitively, so the same name may exist once as income and once as expense.",
+      "evidence": [
+        {
+          "resource": "repo://app/models/category.py#L21-L24",
+          "version": "repo-lines-v1:sha256:9b5b2c7d82e0b1edcc0df67bd2a5521c4dc101dcfacea5e1041806200842244b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ1MWVmYTljNjkyMzdhOWNhMjIyOTIyMDZmM2ViN2M5NDg3NzUyMjgwZjc0M2QxY2VlMGUzMGM1N2U0MTc4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDkwYTFiMDVjYTI5NTAzYjA3NjhiNjdmYTc1MTI3ZTNjOGJmMjllOTI2Mjc4MTUxMzI1ODUxYWZhM2M3OWEwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjliY2RkZTAyOTYyMzk4ZTI5N2M0NTg4NGE0MjE4ZjdkYjY2OTg0ZDBhYTM2ZWZlMGMzNjA1NjA0Mjg1YTE0ZiJ9"
+        },
+        {
+          "resource": "repo://app/services/category_service.py#L71-L89",
+          "version": "repo-lines-v1:sha256:897c9ac9f97e099c1d48537350bf516fc043efdcdda7fd62db83b57d979292ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YWU2YmFjN2JjODFlYWNmZWZkNmYyZTRkYTQxZjc1MzdlNjQyZTkyODk4Mzc3OTMzZDI5NDExMTlmNmQ2NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZTQzODYxMDNhYTMyZjZiM2VlMTcyYTkzYjFiZDEwMTg1ZDlhYmE5YzExNDc5NGViMzE1MjliNjQ4MzNiODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4Y2U1YWNmMTQxMDE5NTE5NDgyMmE2MjUyMWQxNzhhYjNlZGQ2MzU0YzE3NWZjYTRkYTBkNjk3MDhhZWMyMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzMDdmOTVlYmY0OGUwMzZlMjYyNTRkY2ViZjY1YzQxYzc1Mzg0ZTQ1YzA5ZWM4NWM0OWYwMmVjNmJhYjQ1ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77cb1a04681744afb6f80148543057a5",
+      "statement": "Transaction form category options carry a data-type attribute that transaction_form.js uses to hide and disable categories not matching the selected type; the server re-validates the type match.",
+      "evidence": [
+        {
+          "resource": "repo://app/static/js/transaction_form.js#L1-L23",
+          "version": "repo-lines-v1:sha256:ca1da421ec2fa406e3609b5edc1d0d4de3fc56237b32835c0bebd57879ac2eea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMjg5NmE1ZGUxOWEyYzFkYjY5N2E0NjI2NzQ1YmRjODk0YWUyMmViYjhkNDZjYWRkNmQ0MzIxODUwYjY1ZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/transactions/forms.py#L43-L62",
+          "version": "repo-lines-v1:sha256:2251ddf82d360ae38c0ff6c9b4ab8b69712cf16ab71f2e9b64754df073b4a9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YWNiYTRiZDlhMjkwODNkMmZmNjViY2Q1NDdlNjM4NjFiMDNjZjAzZDVmMTE0NjYwZTFhMTM1YzU3ODBiYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNTJhODQ3MmE4YzM3OTkxOWZhZDdmNWM0N2Y4Zjk4NmQ1ZWVmNjUwYmMxZTA0NjBjMmE5ZjI2NzA4MGE0MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZWZiYzAyYzkwMGNjODZjZDM0NjA0Zjk4MDU2MGFkYzcyOTNiY2M1NGM2ZjBjNzA5NzFiYjZkY2ViYTRiNDEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

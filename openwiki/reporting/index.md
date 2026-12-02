@@ -1,0 +1,4 @@
+# Files
+
+- [Dashboard and Analytics](analytics-and-dashboard.md) - The read-only analytics layer behind the dashboard, analytics, budgets and reports pages. Covers the definitions of income, expenses and flows (transfers excluded, archived history included), the aggregation queries, savings rate and percent change, the Month and period helpers with safe URL parsing, how the dashboard and year analytics are assembled, and how results become chart JSON.
+- [Reports and CSV Export](reports-and-csv-export.md) - How the Ledgerly reports page and its two CSV exports work. Covers the year-to-date default filters, date-range and ownership validation with a safe fallback, report assembly from the analytics primitives, CSV streaming with a UTF-8 BOM and batched reads, spreadsheet formula-injection protection, filenames built only from validated dates, and the hardened redirect on export errors.

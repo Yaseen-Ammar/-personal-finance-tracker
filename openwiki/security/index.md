@@ -1,0 +1,4 @@
+# Files
+
+- [Access Control, Data Isolation and Hardening](access-control-and-hardening.md) - How Ledgerly keeps each user's financial data private. Login is enforced per blueprint, queries are scoped by user_id, ownership lookups return 404, form choices are limited to the user's own records, services re-check ownership, and composite foreign keys reject cross-user rows. Also covers CSRF, security headers, log redaction, safe SQL patterns, redirect checks, CSV injection protection, and the tests for each.
+- [Authentication and Sessions](authentication.md) - How users register, sign in and sign out of Ledgerly. Covers atomic sign-up with default category seeding, handling of duplicate-email races, identical login failures with equalised timing, password hashing and strength rules, the Flask-Login setup, safe post-login redirects, POST-only logout, cookie flags and CSRF.

@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2a8bbf0a45ac809a5a725444e59743a50ce7a23a8ca32700f1a7a2c9e7bdf2d6",
+  "claims": [
+    {
+      "id": "claim_24f2a36a91b641d6b4862520f39efefb",
+      "statement": "Account balances are never stored; account_balances computes opening_balance plus income minus expenses minus transfers out plus transfers in for every account of the user using grouped SUM queries scoped by user_id.",
+      "evidence": [
+        {
+          "resource": "repo://app/models/account.py#L40-L44",
+          "version": "repo-lines-v1:sha256:9e7fc4c77475f1fa7420f73017690deeabcb420821aa3ce35ba8c3d1777445b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk3OTBhODU2NGIwMzIxY2Q1YTkzYjgyZDQ0ZTBlMTU5ZWNmN2Q2ZTNlNDgwNTQyY2IwMjc1MzM3ZTViY2ZkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDE3YTRmYWNlNmUxMWUyYzkyZTAwNTBmNjNjYWZhZDM0NDcxMjNjZTkyN2U4NjgyNjc5ZGI0YjVjMTU3NzIwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWJhYzA3YmY3NmY2NTQyNjUxMzg0YjIyMDUzNTliZDU0ZjNkMTg1ZDcxMDg4NGY4OWZkYzJjNDRlY2IxZGRhYyJ9"
+        },
+        {
+          "resource": "repo://app/services/account_service.py#L1-L8",
+          "version": "repo-lines-v1:sha256:1ff52085658cdf5b4bf5eeed2f8bc13406aae05c30b3d69cfe599f6bc5402194:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjViYTBjM2ZlN2U2N2NjNzQ5NjRjZGQ3M2U0NWZhZTJhNThmMzcxYTUyNjE5MDY0NjQ2ZDhhMGJjZjNiODNlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA0MTk1ZTAwNGJjMzlkYTZmOGZjMTZjOGQ3MmMzMGJiZWI2ZTc1YTRjNjczMjY4MTFkNTBjMzUzODhiYTEyOSJ9"
+        },
+        {
+          "resource": "repo://app/services/account_service.py#L31-L62",
+          "version": "repo-lines-v1:sha256:b6763d0c2b98a050881643f01caca193076fd38a1c03316a60b8decd98e77845:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZjM1ZWY3ZmU5ZjlhZjhkY2ZiM2RmOWExMTgyMzBiMzU3MGNkMGUyYjNlZGRmZTA3OWFkYTgwMGZkYWVjNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiN2MwYTM0NGVhOTA2OWVlNjM2NGMyMGJmZWYzMWFjZDNiMmQ1Y2FiYTUxMmI3NDYzNWMyYTQxZmY0MWY5Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZjBmYTRhZDJmNjBlMjNjZDc3NmMxODg4ZGRkNjY1MDQ4OTdiZTNjZWNmNDZiMWNiNTc1YWZjZjQxMmVjYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjN2I4MjdjZDU5MzQ4ZjdkYjVhODRiODU0OGZlNjcyNDdhODVhYmFhYWVlMjkzOWQ4ZjFlMDAzZjc3ODNhMTYifQ"
+        },
+        {
+          "resource": "repo://tests/test_balances.py#L29-L35",
+          "version": "repo-lines-v1:sha256:1335fe4aa0bf126d87823606e596c4c9665a15085c1669605a0f97d35401c566:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWE2YTAxNDVhODJjMWVlNDIyNGEzM2IzNDkxNGM5N2Q4NjZjMzE1NjdiZDcwMmJhZWE1NGM3OGMxNmZjOWNmNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAyZmZkYzVmYzYxZmQ0Zjc5NWFmY2JkY2MyY2ViMDM0YmZjNTk2N2Q3NDdhZjM2ZDhkMWZhZjUxMjQ4NWM5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjVjNTg5ZjYwZmFlYzFjZGVhMzhhZmU5ZTQ0NDE4ZDYxYjM3NWRhN2U0ZjhhNjU1NTRiNGYyYWYzZTc5MDZmZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_874cad6bf2cb433aa89a81129812cad0",
+      "statement": "summarize_accounts returns per-account balances and a total that sums only non-archived accounts, even when archived accounts are included in the listing.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/account_service.py#L72-L82",
+          "version": "repo-lines-v1:sha256:93dde2340f36b851efd26a5bf51ede52239f3199858f88b1461c96ee7543a7b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNjhmZThjYzExZDUzNDk2ZmEzMzhjY2Y2M2RmZWNiOGYwNGU2YzU1NmNjN2Y5YmNiNDBlMDhjNzY0YmY1YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMjVjMWY4NDViODU3ZTMyMDYzMzhlM2EyNTQ0MzI0ZmE5ZThkNGRlYTNlZTg2MzExMGQ0MjZlZDllN2FkMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZGU5ZTExNjBmMTI3NWFjM2VkNzkyZTMyOGNiOGUyYTY4OGNkNGRjZTRlNTczNzgzZDU3MmViNTY5OGJiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNGViNmFiZTZhMmMyNjkyZWJhMzUwZDFjMmE4NzYxODc2OGY1YzMyNzg1NjE5NzZlZTkxYjk4ZTYxMDM1NjAifQ"
+        },
+        {
+          "resource": "repo://tests/test_balances.py#L124-L129",
+          "version": "repo-lines-v1:sha256:315f888b46273772caad1d8427cf249cd10973dc1356bdf3aed5e02cd0765654:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMxYTk4MjRjYTMzNDdjOGYwNjEyYWRjMjAyZGE1N2Y5MjM5NWJmM2ZiY2Q3OTE2NWQ4ZmIzN2Y4MzZiNzlkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWQwNTU4M2FjYTAxZTEzMDFlZmViZWMyOTYzYTNlMWQxNTE5YzMzYjM2M2U2YWExNjVhMTUwMWU1M2I5Y2EyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjhjNmQzODhlNTQ3MTc1NTUyMTQyZDE0Mzc5ZDFhNDBjZWY2MTUyZmMyN2RkNzRmNWI1Mjk3NzIwN2E2NmE0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg1YzhiMjc1MGEwMzNhOTI4MWUxYmU3ZjM1YjUzMjA5YjZkMzAwOTE5ODJhZTA1NTE0NzU1ZjI5MDQ0YWI1ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd08136863044809adca9b5aa2efb02a",
+      "statement": "An account can only be archived when its computed balance is exactly zero; otherwise archive_account raises a ServiceError stating the remaining balance.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/account_service.py#L138-L151",
+          "version": "repo-lines-v1:sha256:1fce54beac4264280bb09b6c384a1e82287e9eb8243d996a61c4bb0084e7afb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZmU5NWEwOGU4ZDUwYzYwYTU5ZGM2Yzk2NThlNjU2MzU2OTExNzU2ZDk2ZTMxZTI1OTc5Mzk1NTAwZWNlNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZGE0ZWEyYmRjMmIwYzIyZjNjNDBhNDgzZmZlNmFhYjMyNTNhZTI0YjU1YjM3YmJmZTE4ZWVmY2E0MzI5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NDBlY2ZiMmE5MDZjZTMyOWIzMjZhNTY0NWU2Njg2ZTIzNzBjMjczMGVhYzNjMDNmMWI1MGVkZDNiYjNhZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyM2VhNjJlZjMyYjI1OTg3YTk5Y2I3YWZjOWUwYWZlNDQ3ZWY2M2NjMGY3ZDc2YzlmY2U4N2U5OTdmNzE2YmYifQ"
+        },
+        {
+          "resource": "repo://tests/test_balances.py#L106-L110",
+          "version": "repo-lines-v1:sha256:2e2fcc9c3604563a4486b3aaf0e9fcf4754b54cc9b3bdf427901eb6f52515364:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVhOTEyNjAyYWRhYmNmNDhlNGNmOGNhMjQwNTQ0YmIxZmNjNzQ5N2RjODk4NWNkMDUwZmJkZTMxMmNlNzEzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAzMDE3NjM5ZWE1MzM3OGYxOTFjNDNjMDQ3YmI4NTgwN2RiNGMxZjBkMmFlYmRhOGE1OTE5ZDE5YzA2NjhiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQ1Mjc3OWYxZWQ5ZjZhNzNjN2U5YWVlMjIzYTE5MDM4ZWEyMzNhNGY2NWYxZmRiY2M2MmI1NzJlMjFiODE1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY4NzZlYTg5NmY1YTgxYTRlY2Q2M2JkN2U4OGRiZmViMjU1MjI0NGI1YWQ0NTdjZGI5ZDRjMTAwMWU4NDg5NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4b11f68ffa54688a6b719c57cd570c0",
+      "statement": "Archived accounts are read-only: get_active_account rejects them for new transactions, transaction edits/deletes are refused, update_account refuses edits, and restore_account clears the flag to allow activity again.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/account_service.py#L121-L126",
+          "version": "repo-lines-v1:sha256:226827934e20a27e3abc2fc8b2043304bcb711e8ada1c53bb8d5abe5a9f45634:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZhYTFiNWRmZjRlZWQ4ZTlmZjEwNjU0MGRiODJkYTg4M2IxZTI3NzhiZTU5MmNkMTUxMGZmMGJjYjljMDE1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM0NTU2ODMzZTQwNmE0ZTBkMjMyZjI4NGY0YjQ3ZTFhOTNkMDkzZmFmZjZmZTg5ZDg5OTkyMTczZTFjYWU5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU0MGVjZmIyYTkwNmNlMzI5YjMyNmE1NjQ1ZTY2ODZlMjM3MGMyNzMwZWFjM2MwM2YxYjUwZWRkM2JiM2FmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWJjZDJiZTM0YTdjM2UyMmE3OWU2YmE3ZDk1ZWQ4YTJmYWZkOTYxYjZjZGM5MTIyZmMxNTYwYWJiNGI2ZWMxMCJ9"
+        },
+        {
+          "resource": "repo://app/services/account_service.py#L154-L158",
+          "version": "repo-lines-v1:sha256:88eec6a962f99a61a9bf694c0d9300dcc0a799c9c59b0699c576adbcd67ed5fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmZTdhMTI4YmEwMThkZDc5MWU0NDgzMjRjZGM2MjMxNTc4MGMwM2ZlOTdlMmRkNGMxMTg3MTY1ZjJjYzcxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVkYTRlYTJiZGMyYjBjMjJmM2M0MGE0ODNmZmU2YWFiMzI1M2FlMjRiNTViMzdiYmZlMThlZWZjYTQzMjkxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTU0MGVjZmIyYTkwNmNlMzI5YjMyNmE1NjQ1ZTY2ODZlMjM3MGMyNzMwZWFjM2MwM2YxYjUwZWRkM2JiM2FmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/services/account_service.py#L85-L94",
+          "version": "repo-lines-v1:sha256:2e476d548e47af9fb21c66b39bbeccb13513c9268b4a32351a008a64fe2f9445:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1OWNkYjQzM2RlZWI5ZDM0NGZjZjkxNjZiMzZmM2MxM2I3NGE5NjEyMTFiYWE5ZWNkODNiNjhlODk3NGNlYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZGE0ZWEyYmRjMmIwYzIyZjNjNDBhNDgzZmZlNmFhYjMyNTNhZTI0YjU1YjM3YmJmZTE4ZWVmY2E0MzI5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4YTdjZWZhNWEyMWY0MDI1YTBmN2M2MGJkNjAzOTg2Y2I1MzE0YWYzZDAyNDk1MmJmZTNlODdlNTYwNmRkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhMzg0YjkyZDhlYjA5NDNlNDAzMzJkNjUyNzRmYjI2ZTA1MTExZWMzZTgxZGZmZWQyMTY4YmJlODQzOTkwMTQifQ"
+        },
+        {
+          "resource": "repo://app/services/transaction_service.py#L88-L92",
+          "version": "repo-lines-v1:sha256:0699cea717d9773d36012483ba43e55a57351fb058c48911cf3dbcc92c8c8f28:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRmNTYwNTA0YjQzM2ZiZWEwMmFkZDNhMjc0ZDc5NjM4NzAzNzZhMjNjZmE0NTJkNjUxNmFkN2VmNmYyMDE5YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FmNGY3MzgzYTU0NGU1ODhjMjdiZTQ3N2U5NjNlYzZjNzIxYTU0ZDAwMjA4NzAxYjI4YzAyYzdjYTJmNTQzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGIxMGRjODAzMTcwYTE0ZTg3ZTFhYmFkN2FjNjY1Yzk4ZWQ3NTRhYWJjNDgzZjNjMmNlNzlhNmI0MjFiNjA2NSJ9"
+        },
+        {
+          "resource": "repo://tests/test_balances.py#L113-L134",
+          "version": "repo-lines-v1:sha256:c34b25770385c10b388c783d029d58f7248190c61b594afabed86fdecd9cbcf2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MDk5ZTg5YWU2YTEyMDI0Yjk4NDhmNGFhYmI2ZWQ4ZTY1ZTk1YzE0M2JlYzViMTA5MDQ2OTM0NzBjYWM4NDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0NDk4ZGEzODYzMWEyOWM4NDk4MjM0OGRmY2U2OGE1ZmU1ZjJkMWI4NDYyMGYxYjAwZmM0NzUyMGQxYTliMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwZGQ4MjhlY2E3MGI3NGViYmM1Yzc4NDlmNGY0M2FiYjkwYWVkM2JkZjcyZDAxZjZmNTkzYjFiZjhmMDE4YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_72ef8561d2df4da98fff6020c07469ec",
+      "statement": "Account names are validated with clean_text (max 100 chars) and must be unique per user case-insensitively, while opening balances may be zero or negative via validate_amount(allow_negative=True).",
+      "evidence": [
+        {
+          "resource": "repo://app/services/account_service.py#L97-L118",
+          "version": "repo-lines-v1:sha256:44a8feb6a19ac5de0da22b362a660031318098f9168dda92cdf79f8d90ad9c81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5MmFhZDgxZDlmZDYwYjRkYTE1ZjM2NTU5ZDRlZWVkM2E3MWYxNjYzZDQyNDdiMmYzNzE3ZTJmYmYwMzA1ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZGE0ZWEyYmRjMmIwYzIyZjNjNDBhNDgzZmZlNmFhYjMyNTNhZTI0YjU1YjM3YmJmZTE4ZWVmY2E0MzI5MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NDBlY2ZiMmE5MDZjZTMyOWIzMjZhNTY0NWU2Njg2ZTIzNzBjMjczMGVhYzNjMDNmMWI1MGVkZDNiYjNhZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyM2YzMzczZTc2ZDEwZWI5NTZiMjIzYTk5NTUzNDdjYWMzZDk4YzgzNzRjNWNjNWU3OWQzZGM2NTEyNDEyNzAifQ"
+        },
+        {
+          "resource": "repo://tests/test_accounts_categories.py#L53-L63",
+          "version": "repo-lines-v1:sha256:8f777dc9fd34fb9b37b772b61479c23138679a7a65a0ad2bc3cc6f0b7a1dd573:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMGMxNzcyMTc0OTc3ODAxMWYwNTExZGQ5NDU0NmJiOGZiMTAyYjdmZDcyNzUzYzVkZjJhMmJiMGZiNWEzMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZGZjMTY5ZTQxN2FiZThjYTQzODNlYzc5NWI4YjliMzdmNjVkNjc4YTA1OTQ5NjJiMWFkYzliZTJkNzNhN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYWM3Y2EzMDBiYjk0MTAyODBhOWM1OGY3ZmI0NWY1ODcwNjczY2VhYTZjYTMzMTNmZDA0NjM1ODM4ZDA0OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e863edf82504e4dbd22e748426500cb",
+      "statement": "There is no account delete route; the accounts blueprint offers list, create, edit, archive and restore, with archive and restore as POST-only actions.",
+      "evidence": [
+        {
+          "resource": "repo://app/accounts/routes.py#L18-L92",
+          "version": "repo-lines-v1:sha256:f6c9efad43caf688865a39c0b499c554c454c993083362605e9faaec7917fe66:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZjUwMmMxMDY4Y2U5ZWM1YmU4OTBlNjJjZmRhMzY1N2JiODNjZGZlNmE2Mzk0ODUxNTBhNzE0OGJiZmYzYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYTg5OTNkNzNjMDA3OGVmNTViYzE3N2E2MTk5MDFmZjU2OGQ4Zjg4NGFiZjMyZGY3OGYzYjQwZDBkMDk3NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZWFjZDZiNmM4NzQzNWI3NTAyNjc1Y2RjOTBiNzY1ODg2M2Q4NDVjMDliYjA2MGVkNjRmOTVlMTVlZDg3Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a5fec585c0a4e66bf32bb6db1b96f0f",
+      "statement": "list_accounts excludes archived accounts by default and orders by lower-cased name; filter forms pass include_archived=True so archived history remains selectable.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/account_service.py#L65-L69",
+          "version": "repo-lines-v1:sha256:0425a8341f272b3a73c991250e043c4bc35e41128ea86e8ef0c1803ddf4682d7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTAzMGQ4ODhmNjE5MDczODQ3YjMzYTFiNDcwNjY4MzViZjRkZDE2ODZiZGU5NzVkY2U2NDAxZWY0MzdhYjQ1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTlkMmM3MGNmMGUyMTU3ZmRhNGM0OWJlNGM5ZjVkMmViMzMyYzY1MzM3Mzk3MmEzNmZjMDQ3OWJhY2I1NDRlOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2E1NTNlYzQ2MjQ2YTI5NGIyZTc1NmJjYTQ0ZWRiOTE1Zjc2Mzc4MjA2NjA0OTNlNTk3NWJhNjQyMzhkOTI5ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk0NjNiMDdmMmNmMDI2MGFkY2M2Zjk3MjAyYjU1NTlhNTFhZDFkYTBhYzAzN2RkODMzOTllMDY0YTFlY2Q5NiJ9"
+        },
+        {
+          "resource": "repo://app/transactions/forms.py#L100-L111",
+          "version": "repo-lines-v1:sha256:6034b8cc5f973f06d3cd400bf5c874ae8e37098ac3b82de5af97a4e58d066752:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YWNiYTRiZDlhMjkwODNkMmZmNjViY2Q1NDdlNjM4NjFiMDNjZjAzZDVmMTE0NjYwZTFhMTM1YzU3ODBiYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZDQ3ZGM4MDBlOWI5NTk5NmI0ZWQwNDA0YTdjOTI0YThiZmY1NjhlOTMxNjVhMWE5OGJiYjM5OGMxYTJkOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ODQ1NWQ2NjZjNzc1NGJhZWM5MjE4MWE5YzNiMGNlNDJjODI5ZDc0YzY2ZmI0OTNmYzFiNzk3M2NiMTIwMDcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

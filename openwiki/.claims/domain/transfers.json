@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d83a98a00edc9fa4e8561c55dc051960f7f6d57e6e5cfe9cf315253f6cea3287",
+  "claims": [
+    {
+      "id": "claim_5d02210752c546459feafa5d9e65533e",
+      "statement": "A transfer is stored as a single row in its own transfers table that debits from_account and credits to_account when balances are computed, so it cannot be half-applied and is never counted as income or expense.",
+      "evidence": [
+        {
+          "resource": "repo://app/models/transfer.py#L28-L35",
+          "version": "repo-lines-v1:sha256:9663968c100a1a8a5255b8136f392ac0854edb1815d55422d78db790735bf38c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDI5YTgyZTk5OTU5N2RiYzIxMTc4NTNmMTc3N2IxZTk2NGRiYjgzZjhkMjM2YjFkZGI3MTg0ZGY2ODkxY2MzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFlNDI1YzhlZTQ2MjBlMWVmMjg0YmI2NDg3Njg5N2UwODJjNGQwN2JhYzU3YWMyMjViM2NkOWQ2MzgwZDdmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDE0NDg2NjMwYjFmYmQzNWZiNjcwNmFlMjNjMWJiMjM1Nzg0MzQ3Y2JjOWJlNjc1NTA0MDQ1MTlhYTIwMzlmZSJ9"
+        },
+        {
+          "resource": "repo://app/services/account_service.py#L48-L60",
+          "version": "repo-lines-v1:sha256:75b2d3b7f7c250028b68609f3caaca91898f13288f8d10d1bf23584b4275a194:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzMzA0ZjJhYTU2MTZhMDAxODJiMzZkZjQ1YTVmMzRhOTU3ZGQyNjIxNjY1NDY4MDk5MDVlYTE3NmU4OGMxODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmNDgwZmNkYWJkZTJiYTBlMTgzYzMxNmU0ZTAyZTc4ODI0MmE2NTdjYzEzZWRkOTY1ZDM1ZDY1ZDU3NjgyZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZWQ1ZGIzZDE0NzdmZWQ1MTA2NTFlMzU3MzdkODQ5MDViNDMyZjhlYjQwNTFmOTA5ZjUwNWE1MzkxYThjZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0YWVkNTlmODExMjhlN2E2YmFkYmU3YzgwN2VjODRmY2VkNzBlMWJiYWMwYWMwMDEyZjk3NjRlYmI3NjkzM2UifQ"
+        },
+        {
+          "resource": "repo://tests/test_balances.py#L54-L70",
+          "version": "repo-lines-v1:sha256:5ee7b80140ebcf244f0b00e450d32e411d16e67df6677241477a8a94577109aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNGE3NDMzNzYyMzI0NzYwYjk4NzY5YTA3MTg3Y2FlNmNiZGY5ZmNmMWQ0ZGI3ZTRmYjZkMjZiMjZiMmZjMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiMmE4OWE3MDM2MDIxZTI5NTAzOTMwNDVhYTVlZTI4N2YzOWM5ZmMzY2M0OGFjNWFlODdkYmExYzM0NmRkZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyY2MxOGU2OTBiMjVkYTUzNzFmYzVjNDk3YzI1NmM5MTM1MGE0NjM5NDQyYzdlM2E3ODJjMTEzNDE3ZGIwYmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60c15dfc25b747508bb5bf400a19850e",
+      "statement": "create_transfer locks both account rows with SELECT ... FOR UPDATE ordered by id, rejects the transfer if either id is not the user's or either account is archived, and then inserts and commits the single row.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transfer_service.py#L28-L70",
+          "version": "repo-lines-v1:sha256:23a4dbf8086386fcb96a0b8a9e825315d33ea7563f1368c42bf001fee96e9ec2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NWJhNjU2MGM2NmU1ODUwYzRjNWNhNTA5ZDIxNzdmNjFjY2MxOGVlYzUzMTE0ZTk1NWY3MGJmYTJkMDZmMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4OWM1YzA3ZGQxODlmYjE1MDlhNGI5YjNkNzY4MTMyM2VhNDhjOTJjOTNlY2M1MmZkYWM5Y2JlNjZlNDc2ZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjYzY5Nzg1MDkwOTQ4NWRlODRhYjMwY2ZhMTE4MDRkNmU5MTdkZTIwZjU0MjQ4NzZlMjUxNzdlZGNhYjhjYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzYjMxYWJhZDMzNmY5ZTI1YzU2NDZhZDJjZWQ5NjU4Y2I4NmY5YzEyYWIwNDU4MGUxNjBjNzFiNTQ3MjE1NjYifQ"
+        },
+        {
+          "resource": "repo://tests/test_transfers.py#L126-L136",
+          "version": "repo-lines-v1:sha256:fedd6891d4c33d37784a1d6184b91e2d0575fae8501518c2ad4c2c19679d0aaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MWIzZjU0M2M2N2M2NGMxMzAzYzMzZGUzYjdhMTc1Y2VhYjkyMGUxYjZlYzY4MzAyMGMxZmI0ZjVhOWU5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MWZmMTA5NWEwYjM5Y2U5M2I0ODM4YTUwOTBhOTFmZjg1MDUxOTFjNGFjOTQxZjY2YTllNTMwZDQ2MTBiOGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNGIxN2Q2NTdjZjU2YTNkYzM2MjM0Y2FhZTU3NTNhNWU0MzU4NmY3Njg4ZWQxMTNjYzY2NWM4N2JhMTVkNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfe41d2f38444f04b1e81116804d844e",
+      "statement": "The database rejects same-account and cross-user transfers even when application logic is bypassed, via CHECK (from_account_id <> to_account_id) and composite (user_id, account_id) foreign keys.",
+      "evidence": [
+        {
+          "resource": "repo://app/models/transfer.py#L37-L58",
+          "version": "repo-lines-v1:sha256:aa44b3647a89a0bb0a9fa9642ffd5cc24e615518e6d95f85a38703f674a49323:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OGEyMWFkY2IxZmFiNmZiYjU5NWY1OTE0Mjk0NWJmMzg0NGQ5ZjliOGY1NWZhYzA0NGQzNWNkOWYwMmNhNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYTQzODk5MTMxMGZkOGNjOWVkYTc2MmUzYTM4Y2QwYWUyN2VkY2NiY2YwMTFjN2EwNzIwZDViYzNkOWQ0N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YmNkZGUwMjk2MjM5OGUyOTdjNDU4ODRhNDIxOGY3ZGI2Njk4NGQwYWEzNmVmZTBjMzYwNTYwNDI4NWExNGYifQ"
+        },
+        {
+          "resource": "repo://tests/test_transfers.py#L163-L178",
+          "version": "repo-lines-v1:sha256:d238824dd07d7d0a2acd652a45f8a566f5688231e438276283f4ef645400fae7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNGI1YmE2ZTI0NTMyMTliNDJlZWViNmNlYzI1ZTAyZTJkNTMyMzUzYzdjNzRmMjkwOTg3Nzc2YTUyZjk5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxYjk1NjBhMzdkMjljYzhiYjRiNmQzM2NiNWFmYWRmNGU5Mjk5NzdkZjY4YTVkNWEzZmRjOTFmMzk5YjZmZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczYTlkYjQwMjg0YzNmYjUyNDBlY2IzMzNhZGNiZTg1MTg0Y2NlYjA5NjI5OGY0YmU0MjJlM2JjOTE3ZmFiOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_15fa01b8fe114bd7b563266b5b209a01",
+      "statement": "A failed commit while creating a transfer leaves no partial transfer and logs only the exception class, without descriptions or other sensitive values.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/common.py#L34-L47",
+          "version": "repo-lines-v1:sha256:7013cb1f9e4e94cc08aa14d5da8d362d62199e99aab663ef8ab7c3fb6b068d36:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MmMwNmYwNTU1MGNlYzI4OGJhZTk4ZGZkZDUzNWQ4YjgxNTJlYjliNDQzMWZjOTE4MzM1Y2MwNjU0NzQ1MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNjU3ZmFhOTA3MWRhMGZjNWZjOTE1N2EyMWI1NDYyZmEwNTNmY2FhYjM4NjRjMTAwZThlMmRkN2FlZWQ1NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MjUzYmI3M2ZjMDdkNWVjMGU0YjBiYTVjNTI1YTlmNjNlMWY5MjM4ZDA3MjcyZmZlMzM0MjlmMmJlMjQwODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_transfers.py#L138-L160",
+          "version": "repo-lines-v1:sha256:35e8a5820ca2836a7ee7dfeeeb84d421cd34bbba6bae204224ecc92a91082d16:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4M2EyZTgwOTNlMWE5ZmQ0OTExNmEyMzFhZjc5ZmQwMjcwYjc0MDk2MGFiZTRkOGRiMDBmZjkwOTA2OWFjMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMjA5MmJkMzA5Njk3MzlhMmU4MzFjZDljMWIxNDlhNDkzZDQyN2M2YmIzN2ZhNWMxOTRiNTUzMzA0ODA5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNzY3ODBjMjM5NDlmNmMyZWFjM2E2MGM1NmZmMGQ3N2UzOGY0OTZmZTFjNjc0ZTRiM2UzYTVmNDBhNDJkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY0ZWViMjcwN2JiM2VmNjIxZmMzZTg2ZjRmMzNiZTc5MzdlNTI2MTlhNzE3NmVjMDExNDA0YjY4MjQ0OGU4YmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_205a4686f9ed47939f5fcae468b7da53",
+      "statement": "Transfers can be deleted but not edited; delete_transfer is owner-only via get_owned_or_404 and refuses when either account is archived.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transfer_service.py#L73-L78",
+          "version": "repo-lines-v1:sha256:8a3e1de1b34f9f93c47cdf873c2fb78384cdd11578b429e3db44ad0542578269:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTExMTViMjk3MzEwMTViMzc1MTc2MWYwNmVkZTdiMGE4MjY1Y2FkYTczMDUyYTg1OTY3ZWRmNGI2NmExYzRhOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc5MWZlZTJiMDBmODA3MmNlMzgyYjRlMGIxOTMwYTczZmY2MGRmZTJmNjA4NWY4MWUyMGZmNjVhZDA1ZTI3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA3M2MzNGM1ODk2MjQzM2ZhNzkwMWJkNzBkNDg2YTczYzY2ZGNmNTM5OTAxMDA2MmRlODYzMzFjMmJiZDVjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmNkM2I2MzQ2ODNkYWRjMjk4NDdjNmNmNmQxMWZkY2RiNDViOWZmNTNlMTM1MWZkNjhjMzg2MThkOGNiZmRiZCJ9"
+        },
+        {
+          "resource": "repo://app/transfers/routes.py#L16-L58",
+          "version": "repo-lines-v1:sha256:ff2300a8866047ae4f08839ee84d11bf6c94f0635768b4a53e900c6715a2de2a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZjUwMmMxMDY4Y2U5ZWM1YmU4OTBlNjJjZmRhMzY1N2JiODNjZGZlNmE2Mzk0ODUxNTBhNzE0OGJiZmYzYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYjJjMzY0ZDE0ZTE3YTY1Y2EzZjhkZmQ0MGFmODIzNDYzYjhhZWNlNzcyOTNlYTcwYzVkMWYzNGRmYWFmZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4NzdjNTkxMTQ2OWZjYmRmNTBkZGQ0OTA2MDU4ZTExZmUyMDVkMzYxOWQ1YjlmODgxZDA4MTVhODEyYmFjMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0311153e107b4e9d91efb26b337e897a",
+      "statement": "The new-transfer route requires at least two active accounts and preselects two different accounts and today's date, while the form validates that from and to differ.",
+      "evidence": [
+        {
+          "resource": "repo://app/transfers/forms.py#L25-L35",
+          "version": "repo-lines-v1:sha256:1324bba708afbde7156d177aa342a23bd46868989075fac6674f20107a95cba6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMDIwMGNhZmUwZWZkZDI5ZTA5ZGFiNzEzYThlY2QxNTc5YzRlYjA1NjYxYzNmMzY4N2FhM2NhNDgzZWZkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1MzZmY2M5YzY2YWU4NDNlYzlmMGEyNTg3NzQyOWVkZGZmZDU1ZTRiZmJhYTI1ZjFmMWI2ZTA3NmQxM2RiNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MDU1MmMxZjNlYmY5NTVmYWM1ZDJlNjI3NzA4ODBhN2NmNWNhYTMxY2JiNTgzODk0MjJlYWFjNTllNGY1ODgifQ"
+        },
+        {
+          "resource": "repo://app/transfers/routes.py#L23-L47",
+          "version": "repo-lines-v1:sha256:e73d3dcaaf33267f3ca5cc1823600dd4fccfdad050a0b8336a49bfcf6140cb57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NGY3NzZjY2FkZjVkMmI1NzlmNzBmY2FiNzk4M2ZhNzExMDc2YzAwOGZlMzFiNjVjOWVjOTdkNjExYmI1ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZTgxMGIyMjExNzI0N2Q3YzlhZWZmZDZhYThkYzFkOWFiY2JkZjk0ZTY1ZWQ2MzI3MmFjZDkyMTE0ZWQ4ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiYzJkYzRiNzM1NjNhMWM5NGIzOTBmZTZlNjUwYzQxYWJhMjMzYmNlYjc5ODVjZTRiMjM4YWMwNjQ0OWIyMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNGQwNDRjMjU2YWEyZGYzODQ4ZDgzNzQ1ZjhjNGI2NmU5NDQxNDE1ZDFmNWU3YjQ1Y2YxMGQ2MjQxOGRhYzkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:db5e442fec33948b3923317380c0e4cc6b9bfdd40193098d0ec830bb0f9a1679",
+  "claims": [
+    {
+      "id": "claim_c37aab27fc4945c180f077076a2caff4",
+      "statement": "create_app selects the config class from its argument or FLASK_ENV (default development), resolves SECRET_KEY and the MySQL URL at runtime for every non-testing config, validates currency settings, binds extensions, imports models before Flask-Migrate init, and registers nine blueprints.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L14-L71",
+          "version": "repo-lines-v1:sha256:9e8f5cd70ab0e60a597482a11cb4219c4cd3af3333aaf9380d92a4f8ddd3bb89:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NDFhM2NlMmU3OGI5OGU0YWE0NTdiZjRkZjFlNTk2NmFhNWNhMmE2ZWFlM2Y1MGMzYzMwYmYwY2Y1NGNkMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNjdiNDY2Mzc4NzVjM2JiN2Y5MDNiMWRiODczNGI0YTI5NjY4NWRmNGRiZTY2YTRmNmNlZjdmZGM0MTE2M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYzI5MmJmNThjMGFiZTA5ZmU4M2EyMDIxNjA1ODhjMDZhMmY3NWZjMjZkMWEwNDA3NzQ0OWJhY2JjNDljOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhNzRlMjFlZDhhZmE1NzU0ZDkzOGJkOGRlMzdlYTUyNDY4ODExYWEwNDQ0MjAzZTQyYzk5YWY5ZjEyZGEwM2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc5dc9c7c4104b5ea799f660d99165a7",
+      "statement": "Extension instances (db, migrate, login_manager, csrf) are created unbound in app/extensions.py and attached in create_app to avoid circular imports.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L38-L46",
+          "version": "repo-lines-v1:sha256:707e60d42d67fe8d008f1be72aad0fda6967c47f6379728801b4e936175dd91c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU0NGZlMmJlYjYwZTM1ZTU0YmE5MTFkN2NiM2E5YWQ1MDU3MzQwMDhjMGY0ZWNjNDBmZTQ4OTUwZTA3ZDYzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDIzZjM4ZjdlOTkyZTFkNWU3OGZjZTMxMzIyNTdmNmY5MDlhOWE5ODIxZGFiMDZkNzFhZWNkNTUyNDc5NTI2ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTRhYTU1ZTJjZDI5ZTk5MDIzZjFhODIxYmMwNTE0ODNlMmJkY2QzNjA4MGRiODMzODkxZjJhM2ZhZjNjNGVlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2Y2MzgxMWMyOTVkZGI5ZDFhZGE2MTkxNTczZDA3MTJhODhkZjc2MmUzNjY3MTY0OGU1MTIwNzg1YjE3OThlMCJ9"
+        },
+        {
+          "resource": "repo://app/extensions.py#L1-L25",
+          "version": "repo-lines-v1:sha256:a185abbbe41020f8b098d627c8a4efb68206159ba3ad74d11d7f10686892d4ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTI0OGY5MDA1NTk2ZGJjMTIyYTQ5OTM1ZDQ3NzRiMWE4OWE0Yjc2ZTgxZjI1ZTJmNzgwNTA0NjgwMTMyOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5NjEwZWNhYzY2ZTFkMjczNWVhNjRhOWFlYjU3NmNhMmQ3ODk5YzNkNWJlYmMzYjNkNDhmMjBlYWY0MmY3YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_91586c99649146f79202133b8102c4fc",
+      "statement": "protected_blueprint creates a Blueprint whose before_request hook is wrapped in login_required, so every route on accounts, categories, transactions, transfers, budgets, analytics and reports requires a signed-in user without per-route decorators.",
+      "evidence": [
+        {
+          "resource": "repo://app/accounts/__init__.py#L1-L5",
+          "version": "repo-lines-v1:sha256:948e05db494d191b802bf0381efac7ee525bceee4f8fba5a25313f796182a6a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU3OTY1MTFjMWYzYTk2ODQwM2U4ZGI2NDEyMzQyMjE4NTlmNmE1NDEzOWViOWI3N2U4YzVlZjg0MzVhM2RmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlZjc3MzJjZDk3N2I5NzdmY2E3NWI1YjAwZGQwZTk1ZGU1ZjMwYzhjMTExMzE1ZjhiYjQ0ZTgyMDVhY2JmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/forms_common.py#L11-L24",
+          "version": "repo-lines-v1:sha256:3dccf22669cd4d84cb4fd8435931dff093361abf2ef83ad6daf9d32f220df5a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZjQ1NTdjMTUzNzIyZGQ2NTFiOTczNzllYzQ2OTdmOTczM2U5N2EwNmFhMjY0NTczZjIzMzNlNTE2OWIzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMjMzY2Q3NDc3NWY1YzlmYTMwNjlmMmQyMjU0ZWYxNjUyODAxMmFlNDE5ZWM5MDJiOTVkMTUwYWU4MWIyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczM2Q5NDgzZDAzMzA4ZmNjM2QyZWM3MmQzODViYWExZjQ5OWRhZTJmNjAwZTliZWY5MzVjY2FkYTcyNzhkMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzNzZmMDQ0M2Q0MmE1MzYxNjgzYjI5ZWU0ZTVlNWY1ZTE0NTE1OTY3M2QwM2E3ZjA3MTAzODcxMGZiODJjNzkifQ"
+        },
+        {
+          "resource": "repo://tests/test_authz.py#L9-L31",
+          "version": "repo-lines-v1:sha256:1d93ab30f53ea0c71ce920489585651063896bf186b4fa24d019ca01e4555210:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTA4NGI3NjJjYjhjYTg2NGYzNDUxOTdjYjJlMjIyMGZkMTZjMGE2ZWU2NGIwZmE3YTE0NjdmZjJhYzUxY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjMzOThlODcxNWY3NDNhNWRiZDgxYjFkMWZkMGE2M2Y2NDY3Y2E0MjlmZmQwZDIwYTMwNTVlMDMwZmI1MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmUzOTE4NzJlYzc4ZGY4ZDVhMmJkYzc0M2Y5ZDE1OWU0Y2M3ZTZkMTMzN2JhYmU2MzczNjkyM2E5NzY5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4787d78a68f401ab948ecb5bacbeae6",
+      "statement": "get_owned_or_404 selects a record by id and user_id and aborts with 404 when it does not belong to the user, so responses never reveal that another user's record exists.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/common.py#L20-L31",
+          "version": "repo-lines-v1:sha256:e4bab201f36c61c5b3dca61b4089e79d9e5ebe8b698a4486753ccf24e9d480ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMjU4ODAwNjQ4NmI3MzgzMGVkZGNmZjU5Mjc1ZGJmYTY4ODJkN2E1NWU1ZDQyNDIyOGZhYTRkMWViOGNhYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjBjM2NjOGY4MzIzYTM4YjM4MTI5OGYwNGI3ODE3N2U0ZTA1ZDVjMjllMmU3MmQwZDBhYWRjZDJjMjdkNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3Yzc4MGEyZDAzNmVkMGE3NjQ1YTU0MjM3NDJiOWNkMWViZWM2MDJjYjQ3ZGMxMjFlYTk4MDRjNTZiNTljOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NzJmM2RiNjdiMzc1NmE4YTBkM2FiZjY0NDk4MDJhZWM0NGIyZmRjNWI1OTM3Nzc5ODVmMmE3ZmUwZDRlNTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_534694ce15ef441eba4e6d619db6e04b",
+      "statement": "commit() rolls back on SQLAlchemyError, logs only the exception class name and action, and raises a generic user-safe ServiceError so SQL and bound parameters never reach logs.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/common.py#L34-L47",
+          "version": "repo-lines-v1:sha256:7013cb1f9e4e94cc08aa14d5da8d362d62199e99aab663ef8ab7c3fb6b068d36:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MmMwNmYwNTU1MGNlYzI4OGJhZTk4ZGZkZDUzNWQ4YjgxNTJlYjliNDQzMWZjOTE4MzM1Y2MwNjU0NzQ1MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNjU3ZmFhOTA3MWRhMGZjNWZjOTE1N2EyMWI1NDYyZmEwNTNmY2FhYjM4NjRjMTAwZThlMmRkN2FlZWQ1NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4MjUzYmI3M2ZjMDdkNWVjMGU0YjBiYTVjNTI1YTlmNjNlMWY5MjM4ZDA3MjcyZmZlMzM0MjlmMmJlMjQwODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32ef692b9cc443b4b94c783383fe46f0",
+      "statement": "Routes catch ServiceError from services and surface it with flash(str(exc), 'danger') before redirecting or re-rendering the form.",
+      "evidence": [
+        {
+          "resource": "repo://app/accounts/routes.py#L27-L43",
+          "version": "repo-lines-v1:sha256:33085c622ebc2ca71aac8840601ca041cb7b89173b2a3674436bb4cb77c15078:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NGY3NzZjY2FkZjVkMmI1NzlmNzBmY2FiNzk4M2ZhNzExMDc2YzAwOGZlMzFiNjVjOWVjOTdkNjExYmI1ZmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1Y2E5NDljMjNmNjkxNWU4MmM5YTFlZGM1NzRiMDcxMWEzMmI0NDM2ODA4OWQwNjRhNzM2OWE2ZTFiYmVlYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNjMxZGUzMmYxNjgxNjU2MGQ4MDE1NzgxMWJjYjY1YWE4NTZjY2U1ZGQ4YjM1YzYyODE4NzVhYzg2Y2U1ZjQifQ"
+        },
+        {
+          "resource": "repo://app/transactions/routes.py#L54-L62",
+          "version": "repo-lines-v1:sha256:7258c72cc7fdea1ced1640bb77ff5b49f057d085c9f80df2d12f8bb036d8ba73:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmRlOGNmZTQxY2Y4Yjk3YjkyMjNiNTVmOWMwNTczMzRmNjBhNWYzOTQyNmYwYTI3MDY3Y2IzZDljNzFiM2YwZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI0NGM4NGQ1YjFjZTRlYWQzNWNjMmQwZjRhOTYwZjYyNDZhOTExNzgzODZhOWQxMzA3YTA4N2FhNjNlY2E3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTA2MzA4NTg3ZjM5NmI5YzQzYmVmOTEyZjIwZjI1MTNiMjA2Mjc1MWZjZWEwNjljZTNjNGNhNTg5YzNiZTBlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzVhMjFmMjJkMTU1NzY0NTMxM2E4ZTNkNGJmZWY3ZGE5MGUxOTY4MDg5MTc2MmM1OWQ2M2Q2MmI3NDAxNGRiOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7924e4882cbd4f4fbf08c83cb3a95ae6",
+      "statement": "The app registers a currency Jinja filter, currency_symbol/currency_code/page_url/month_names globals, a 404 error handler, and an after_request hook that sets nosniff, X-Frame-Options DENY, a strict Referrer-Policy, and Cache-Control no-store for authenticated users.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L64-L93",
+          "version": "repo-lines-v1:sha256:bf4adf07602d9ccf49448513a07f247559990a077356c5cd9a0a68df2cf9268f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYjM0MTg1YTljMmUzMmM3ZjUzOWE3NmRhNmE0NDk3ZTU0MGQ1OTUwNDM0YzBmNzlkNDY1YTUyOGM0M2RlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMDg1MzI5MTBjZmNlZmU1ODcwM2Q0MzQ0NWE5YzIwMmIxMjQ4NzcyZjE2ZWY1YTE2MzBlNjJmMjVkZjAyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2OGU1ODQyNDM3Y2RlM2JjOWFjNmY4ODllNjFlOWRhMmRjNmVmNDc0ZDYzM2ZmYmU0ZDRlNmNkY2JhNGY0MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2fbec57c36f64600be81e678e2728a3b",
+      "statement": "The main blueprint's root route redirects to the dashboard or login depending on authentication, and the dashboard route is individually protected with login_required.",
+      "evidence": [
+        {
+          "resource": "repo://app/main/__init__.py#L1-L5",
+          "version": "repo-lines-v1:sha256:43d9e1653bfadd3839285c581307f148f1e52c07218e22d9d5f560131d427ef3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgwZGUxZWFkMDZlYjkzYTAyMzk4MzNhN2VjMTAyYWMxODg1ZWQ1M2M5NjQ5Y2QyYTM5NjA1NzEyMDJjZWZkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlZjc3MzJjZDk3N2I5NzdmY2E3NWI1YjAwZGQwZTk1ZGU1ZjMwYzhjMTExMzE1ZjhiYjQ0ZTgyMDVhY2JmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/main/routes.py#L13-L21",
+          "version": "repo-lines-v1:sha256:a74645e8b9e374432ab9c232f8c4420434594af2828cd4cb57c5ecc84d0695f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmNTAyYzEwNjhjZTllYzViZTg5MGU2MmNmZGEzNjU3YmI4M2NkZmU2YTYzOTQ4NTE1MGE3MTQ4YmJmZjNhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVlNmNkYTI4MTQ0YzNmNGFhOTI2ZWE2ZmY0NThjNWVlOGY0MzExNzk1M2E2OTFlMjYyMGRiNzM5M2E3N2MzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRmNGRkMzQyOTRkZjY0NTY1ZjAwYTcxMDhhNTAwNzQ5M2Y1YmExYjZjZjc4N2I4MjYwNmNlNDU1OTA5MzkwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JmMjMzYjgwMTYxMDA3ZjkxODYxZmYxYzQ2OWQ1ODA1Yzg5MWNhNmNjYWVkNjc0ZGU0NmUxZWY2NTE5YTVjNSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

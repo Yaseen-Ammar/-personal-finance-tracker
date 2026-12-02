@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e41b614b3d4b40a257a4b2b437882f86e158bb694029549d266f53490e1926ba",
+  "claims": [
+    {
+      "id": "claim_2f81eec42b444e428fd4ae819b3b5793",
+      "statement": "validate_amount rejects Python floats, unparseable values, NaN/Infinity, more than two decimal places, non-positive values unless allow_negative is set, and absolute values above 999999999999.99, and returns the amount quantized to cents.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/validation.py#L8-L36",
+          "version": "repo-lines-v1:sha256:48458259e16a05770695dfd88a014e617a48b947cda8ca45796f4449cf029a67:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNGI2NjQ2NDQ3NDMxOWY4ODk2NjEwNDk3MDA0NWRjZjA4ZGU1ZDI5YjRjNDQ5MGFkNmM5ODljMjZkOWM2ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMmNhZjU0NTc0MTdjNWJmYzI1YWUzNjU1MzlkNTU1MjFiNTY5YjVlMmMwZTQ5YWExNDUyNTMzM2NkZWI4ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4OWNkNDZiNjZlN2U5MWFmZGQ0MzgyNWUzZjYzZDhkN2ZiODIzMDU3YTk1YTc5OTM4MmFlN2Q2YzM5MDNlYzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMDQ4NTJiMDI4MDI4ZDdlOThkY2YzOWNlYWI3M2FjNWVmYWM0MzRlNWVhYjA5OTYyY2I5ZGNjZDY4ZmIwYjgifQ"
+        },
+        {
+          "resource": "repo://tests/test_validation.py#L10-L39",
+          "version": "repo-lines-v1:sha256:5a55f7a62578484742e10e8bcda25035007f10a48f8bebe3277974732dc2158a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmMzQ1ODNhNTk4NzY3YmY1NmFlZmViNjVlMjAzM2ExNjUxY2M0YzhkN2U2ZjBhZjNlNWNmZDMyOTNmOTMzYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZGQxNWNjM2FlYmY4OGIwNTQ3MDBkMzgwMzA4NzdmNTUxMGI2MGM5N2JkZWZjZTEwYWZjZGUxNTEzZjIwMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiNDJkZmIzMjk4MDcxNTQ2NDg4NzE2NTc1ZDQxMjEwNjM5NjI1ODBhZmZkYzZjMTZmM2UwMTA2OWZkNDg4MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3ZGU1YzQ5MDU4OTI5MmI0NTBlYWE0YmIwZjQ1NDYwODJiZDkzZDhjOTA5OThjODI5ODEyMzVmOTU2MzUzMzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68b27676d89746edbd60eea988650858",
+      "statement": "validate_date accepts only datetime.date values between 2000-01-01 and 366 days after today.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/validation.py#L10-L11",
+          "version": "repo-lines-v1:sha256:9afd49db962fbdfb52a53e4e5e60ba3e7969c69ddb37ad698478481ed854f34b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0YzMxZGI5YWQ2OTUzY2Y0ZjBlNDExZTlkZjZkZGUxNmZlZmNlMzM4YWRjODRlMDc0NzIwZDJhOWZmMzIxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVlYTVmZTM3MDExZjdkYzg1ZWZiOWE3MjkzNjM1ODg4YTY5NzMwZjk1NTE2OGM2MWRjNmQxNTQwZTg3ZWE4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzcwNjllZDA3YmYyMzA3NDA2M2UwNWQ1MGViMjA1Y2ViN2ZhZjgzMWQ1NjE0NWVkZDY0MDFkOGFlNGRkMGJlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmE1NTBhMzE3Y2QxMTFmN2Y0YWUyMTM5ODYxNWQ1NzAzYTRjZDFiMGI3MzQzMDgyNDFjNDJmNDRmNTMwZTc0OSJ9"
+        },
+        {
+          "resource": "repo://app/services/validation.py#L39-L47",
+          "version": "repo-lines-v1:sha256:82d1e8c3c0c8251556997dcf2b045b97c7e18c3a509252700555a226c027b155:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2ZmMmFlM2ZiZjgwOTNhZjFmMGY0YWRlNWE5YmJhMGIzZTdlYjZiMmVmY2Y2NGFiZDY1ZTE1ZjJjZjk4MTgxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTkzYTEzMDYyZjEwZWU0ZjEyMThkOTNlMzdhNmY4MWQzNDZmZjExZWM3ZTU1ZGQ1NDJlMmQyZDJlZjA3MTFmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIxZjE3Y2RhOTk3OTYyZThlZjZiZjdjZGYwNTdkN2U2YzAxMjY2MmY1OTQ1MWVlMmZiODdhZmM4MGNjZmVjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTMzZWFlZjQyYWI1NWQ5OGMzMWRjNWIwZmVmMjJlYTdlNDU1ZWJjMmIxMjlmMWJiNmFlYmMxYzFiOWEzMmM3MiJ9"
+        },
+        {
+          "resource": "repo://tests/test_validation.py#L42-L51",
+          "version": "repo-lines-v1:sha256:f8a8f8909e6f5597f862b869295612380279ace624a9bb625c51cc4938105dfb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTU0MjRlNWJmOGFiNGUxMTAwM2ZhMjc5MjgxNmZlNjM1MTM3MThjYzcwNjZmYjMwZTgyY2I0M2FhOWUwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxMTRlYTk3MDczYWNiMDFiMjExNDgwMDdiNzczZmRhOTgzNjA1ODBiN2NhMTRmZTJmMDE1M2UyZWQwNTIwOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhNjBjZDc2MjAyZjZmNmE4ZjU5OTNkOGM3MTU4YjMwMGRlZDYxMmVjY2Q0NmUxMGIwYTIzNGZkNTNkYjIzZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwYzM5YzE3MGE3YmExNTEyZGFlM2I5YTA4ZGRkYmI4N2YzMDkzMzAzMjc4OTYzZTQ4YThmZTczM2ZlNzJmZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7be8d81d9684dfaa626499058087a46",
+      "statement": "clean_text strips whitespace, enforces required and maximum length, and rejects any control character with code point below 32.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/validation.py#L50-L58",
+          "version": "repo-lines-v1:sha256:a2a78788acf0d18866dedc287500e15103e9d16898f301b9971dadbbddcbcb43:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM3YzU0ODE2NzdjZWMyMGY3YmJlMTFlMWE2MWJiYzhiZTJhMzI1ZmY2ZDQ2YjE2YTcxZmNmNjI3OTY2OWMxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFiOGY0ZjQxMzU5ZjZjMGJmN2FiYzA0N2Q0YzU3NzQ1NzIyMzM0ZjVkMmQ2ZTcyZTE2NmE1NWIzYTA5NzQ3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjllZTE5MzI4NGU4MmZiNzZhZjRmNGY1ODNlNDNmMDUwN2I1ZjEzMmIxNjRlNmQzNTIzYmFmYjk0YzBjN2IxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/test_validation.py#L54-L62",
+          "version": "repo-lines-v1:sha256:4ce48799c7cccdfc8019bf6f2118cb43ee022417578588d539307a11ba2395a2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQyNWM4OWQyMmMyMzVkYmJkMzdmNzUwOWE4YWQxYzBiMzdhMzFkNjllYzE3NzhmM2FhMzg1Nzg1ZmI4NDM0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODA0NzIyMjE1M2U2Yzg5NjU3NDQ1OGU5MDgwMTYwZWQxYTAyZGM0NzU3NzU4NmJjMTQxOTQyMWQwYWVkMzhhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODg3YTY5ZDg1ODFkYmM5ZTdjMzJmNWFkM2ZiMjhhMWFkOGExOWEzNGYwODY2NzQzMDM2MzRmMzBhYzU4NTQ2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_298c9f276e5045069bddd01e20e50714",
+      "statement": "WTForms amount_validator and date_validator delegate to the service-layer validate_amount/validate_date and convert ServiceError into ValidationError, so form and service validation share one rule set.",
+      "evidence": [
+        {
+          "resource": "repo://app/forms_common.py#L36-L57",
+          "version": "repo-lines-v1:sha256:a9a24b035b6e4a8c30c1caecb2767c70205da71b57cdee6c470a4c8b26086122:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0NDg5ODBjNTc5ODNlMDBiOThjMzU2YTNhMWI4NjcyNjU1MmI5ZTRiNDZmMzQ1MTU1MGJhNGFiYzlhN2RlOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZDViNTUwN2U1YTFkMTZlNDUzMzYwNGU2YmYzMzFhMjdlYWNkZWZhYWRhZTQ5MDk1ZDBlZDNkYjhhMDhlYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNTNlMmE2OGMwMDdjM2VjNjlhMTk3Y2RiMjNhZmUwMDdmZjVkYTA4ZWYxZWFiZTMzZjE3YjM1NmQ3MmU5OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/services/validation.py#L1-L2",
+          "version": "repo-lines-v1:sha256:4740e051a53295a53c8d087ad9d7b12ec7499367b043514e0fdc73a0f060c6e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY0YjU0ZjY2YzdhYjkyZDQxYjBjNDczZTg5NmZmMWViOTFmZDgwYjliZDA1MjY0ZmI1YzZjMWI4ZWNjYThlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzczYTdlMGNiNmZlNjgyMjFkZTBhODc3NzA4OWU5NGQ0MThiYzI0ODU5NjkwMTQ1NzE5MTBkNjU4YTllMDYzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGZiNjMyZTEyNWE2YmE5MjQ0ZmFmZDI3YzRjZDU5OGYyNmJkMDgxY2I0MmJmOTU2MzUwNWQ5NDU1NzNlM2RjMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_62714ef0d7714dc7b18a5773fcd18e3c",
+      "statement": "Currency is presentation-only: create_app validates CURRENCY_CODE against Babel's ISO 4217 list and CURRENCY_LOCALE via Locale.parse, normalising the code to upper case and refusing to start with a ConfigError on invalid values.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L33-L36",
+          "version": "repo-lines-v1:sha256:60685fc312f879b5fb299681ce72983bfc0b1e604c49b94385d0e06dba3b8019:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzliZjY1ZWRiOTI0ZDEwNDhiNjcwZDhlODFjODE0YTU5MWFkYjg0NWY3MzcxMDQ5NzdiYjMxMmFjMDc1NzkwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M5OWM5NGY0ODkyMWM2MGI3YzU5YmRkODIzYzZkYTA4MzhmYmUzYTE1ZTBkMjkxYTkwZDg4NDliZDU4ZmQxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmI3NzZmZGYxOTZmYWEyNzY5YmI4MDY4NDE3OGJhMzkxNTJiZDlkMzc4MWFiMTBiNDJkOGY3YzM5NzQ0M2M5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjgzMjE2N2YzZTA4NTlkNGQxYmMyM2I2MzNkZjVhZGJjZDMwMDUxM2EyYWRlMTA4ZDhhMmFlY2MzYWQ5YWViYSJ9"
+        },
+        {
+          "resource": "repo://app/currency.py#L20-L33",
+          "version": "repo-lines-v1:sha256:6fc590f4e66297537503cd4fc64943f7d27eb059b35f6b5db74a0871ac438d3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNmIyOTAxNjU0YWU5ODZkYzU0YzFlMzZhZGU5NTJiYWQ2NTcyOTMwMjc4ZmRhOWFlNTkzZjYzMTQ5YWYxYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhZWNjMmFhNmQxNDQyM2JlMmY0MmZkYzE5YWFkNGQ3OTgwZmY0OWFjNDFhZjJjMzU5ODM1ZmZmN2NlNGI2NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNGNkM2FlMTNjOGQ1Y2IyNWVjYzU2MzYxMzk5MWFjYmNhZDM4ODU3MjEzZjZlNzI2ZGJmNWYwNmU5ZGU1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1NzRlZTFlNmZmMDdlMDc5MGI3Y2M3YTM1YWM4MDc5OWUwYzM5OGFkNmZlNWZkNGE4NGRmYmJkN2VkYTcxYjkifQ"
+        },
+        {
+          "resource": "repo://tests/test_currency.py#L66-L74",
+          "version": "repo-lines-v1:sha256:cece9cf1d82dd3870fccd1c4b557bc78c977b19f5a92f982190e018e04543fe7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjI4ZjYzMmFmY2IwZmJlNTAxNmM3ZDk3NTQ5OGUxMDI0MzFhYzZjNTVjZjNmMWVlM2Q0ZTFiZTZiYTYxMzRhZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI4NGQ1NjYwZDg1NGM2ZTM5ZTczY2M1YmQ3ZGU2MzNkNjc1MDcwYzcxOGQxMDFhNTE4ZTM5Njk3MmI4YWEzMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAxZWVhMmUwMzhjZDZiZjUxOGE2YmNmMWU4NzU4NDQ1ZTA2YmFkMDhkMmVjNzhlOGE3YWY5ZDUxNWFmZTFmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTIwNTAxNmUxOTk3MTc3ZGJmMzkxOTdmYThkOGQ4ZWY5ZjZjODM1M2JjMDI4NjkyYTUxN2Q2YzZlNGM2MzY0MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb1d90d9329b45709e43f3bb5b9382ed",
+      "statement": "format_money formats Decimal amounts with Babel using currency_digits=False so the two stored decimal places are always shown, even for zero-decimal currencies like JPY.",
+      "evidence": [
+        {
+          "resource": "repo://app/currency.py#L40-L45",
+          "version": "repo-lines-v1:sha256:22811ad2722c8d26d4bd25b44f1d35ce5bc5ec695c925f1665d3ed9c28300965:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQ1NDQyYmNjZWRmZDg3YWE5NTc1YzZmNTQyODY4MTFiYTBmM2JkYTdjYTQ4ZDllYzBhMjkxYmIzYTBjODEyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDlmNjdhYzU0YzRhZDlhN2VmMjJjOWRhODljMWIyMDBjZDI0YjYwMzZmZmIyOWYwNGJhNTZmYjI2ZGVmZGI2MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDJlOTUyZDhmNTI3OTdjM2VjZjAxZTM3NjgzMGY0MDQ3MWM5Mjg2ZmVmNzU4OGZkOWI0MzdhMzAwZmQwMzhlNCJ9"
+        },
+        {
+          "resource": "repo://tests/test_currency.py#L48-L50",
+          "version": "repo-lines-v1:sha256:8988b881ae01ea349b50d0ba15792d7c39ae49ceccb8a8d031b98a7d742739d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI0YjlmNDBiMmU2NDlmYjlmM2NjMWJlNWQ0NjZkNTBjNDU0YzU5NWU3NDgyNzVkZDkzZDFlZjY3NWY1OWJjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ1MTUxZjE5NjRkOGU1NmIwNzAyZjlhNGVlMWM4NDFkNGFlNzM2OTY4NmY5YzA0YWY0ZDNlYjU3ZTZiZjBlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ZiMDQ0OWIzMTNlM2E2MDRiNDg3M2E0YzVjODM0NWIwOTZjZjBhNmVhYjUwODUwNTE3NGVhYTNkZDMxYjQ2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZlMmNkNWVjMGM0YzE4ZGM3NDc2ODNjMTRlMGMxN2Y2Yzg3NDRjZmUwZTNjMTgzNDEwZDVmN2YxZDM4MTQzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aef4387c7942466b877f904dc5b38a7b",
+      "statement": "Chart payloads send amounts as fixed-point decimal strings rather than JSON numbers, with currency code and a hyphenated locale for client-side Intl formatting.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/chart_data.py#L1-L20",
+          "version": "repo-lines-v1:sha256:b08817c1ec310a4015b246bf5456acf272859eb7e2a86e563f98e99018a3dcc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNDYwNWJmMjQ2NWM2NmZlY2IzYTQ2OWI5NmU1YmVhNmZjNWRkNjY0MDNiOTcyY2U2YWRkMDgxNTc3NTBlODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NjRmNjgyNjQ2MjFmNDUwODkxMjdmMWU0OGU2NjdkNjc2MTIxOWNmY2ZlMGY0NmMzM2U1ZGU1MmE3NDBhODIifQ"
+        },
+        {
+          "resource": "repo://app/static/js/charts.js#L1-L12",
+          "version": "repo-lines-v1:sha256:f27b29b1b2975856951d98b8328e9729a58b41e1600ddb9434e0070806f8402a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyODExNmUyN2YwMDEyMDc3MzVkY2MzYWM0MTlkZDYwY2NmYzY2NjhmMWY1MTlkODFiYWE5Njc5MjhmNGE0MTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMGU4MzQxNDUwYWNkNGYwYjJkMTIyNGZkZWMwMWE4YWFjYzE1NGEzZDRlOTZlMzVhYzhjYTc5NTNkM2FmODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_136c775d52514fc1bc0ca1430963e2a5",
+      "statement": "A test guard scans all app .html and .py files except currency.py and fails if a hard-coded currency symbol appears, forcing money display through the configured currency helpers.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_currency.py#L117-L127",
+          "version": "repo-lines-v1:sha256:abeab3ca1649b3aac1ee3039d5297af2dcebe1f34958cd1d1b882742b52c7934:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZTIwMGRmOGU1MzEwZjA3YjgyNjFjNDBhZjRlYzg0NWI3YzYyYmRiYzM5NjJiMmFkYWM3NGY5YjA5ZTJjYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3MWVlZGVmNjg2OWZhZDk4ZDM4ZmI5MWNlYjE5MWNjNGJlNWFiMzM3YzdjYjI5MDI1MDM3Y2Q0NzQ0ZTJkNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMDU5ZjNiZWExNzFjODhmMzUzMjQ2ZjZlYjc0Y2QzZTQ0MmU4NzI5NWEzOGUxOWRmMzg1MGRhNTk5NzUxY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa1d029ad3944c6a98ae524fc979549e",
+      "statement": "Money input fields on account, budget, transaction and transfer forms display the configured currency symbol as an input prefix via currency_symbol().",
+      "evidence": [
+        {
+          "resource": "repo://app/templates/accounts/form.html#L14-L14",
+          "version": "repo-lines-v1:sha256:9f5d966a44ec74613a913478d4ef6f5181a8c776571d8e519b15903c149b789f:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY1ZDk2NmE0NGVjNzQ2MTNhOTEzNDc4ZDRlZjZmNTE4MWE4Yzc3NjU3MWQ4ZTUxOWIxNTkwM2MxNDliNzg5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY1ZDk2NmE0NGVjNzQ2MTNhOTEzNDc4ZDRlZjZmNTE4MWE4Yzc3NjU3MWQ4ZTUxOWIxNTkwM2MxNDliNzg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGQ0Mjk0ZTc5YzcyNTJjMWNlM2IxNWZkOTdiOGMxOGYwZmU3MDQ5MjE5N2Y3MWEzNzQ5NGRiNGJlYTVjZTgxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGYxZjdmNTlmZTY3NWYyYTg3YmY1ZjYzNjE2OGU3YzAyMGNhM2NiMjViNTE4Mzc0OWZkMGY0MDE3ZmZmY2ViMyJ9"
+        },
+        {
+          "resource": "repo://app/templates/transactions/form.html#L16-L16",
+          "version": "repo-lines-v1:sha256:16a01dd286dbd442a7cc360cff8a7648f730c651bafe090a7a849ac40e001c90:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhMDFkZDI4NmRiZDQ0MmE3Y2MzNjBjZmY4YTc2NDhmNzMwYzY1MWJhZmUwOTBhN2E4NDlhYzQwZTAwMWM5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhMDFkZDI4NmRiZDQ0MmE3Y2MzNjBjZmY4YTc2NDhmNzMwYzY1MWJhZmUwOTBhN2E4NDlhYzQwZTAwMWM5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmIzN2U2NWQ5OGIwMDFkMmVlOGYyYzNkN2NmMDZhYTBiMTlhYTgzMDI2ZGQ1YzlkMjMyZmU3MWVjYWYyZjI3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFmZGJlYzc1YzIzOWJjYzhhNWI2MzA1YmZlMjdiMTRjNWMxOWU1Yjc2OGM2ZTFkN2Q2YWVkMmZkOGFhMDE4MyJ9"
+        },
+        {
+          "resource": "repo://tests/test_currency.py#L102-L107",
+          "version": "repo-lines-v1:sha256:6706c8d15a7a3ed6d546d337ecdff3c5598ed7efecaa70c933f2b7d598b5e3a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDI0ZTY4M2I1YWM4ZmYyNzE5MmFjZDY4YjJjYWJlNjBhNTcwYzlmZTlmZjE1MDlmODgyOWI3MWUzZjI3MWE2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTFiMmQ5ZTFlNjIwMDNlOGYyZDVmNDAzZTBhNjc1MTgwZTFhMzMwZjFhZjQwYTM1MTdlNzVkY2JhYjY0M2I0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTRmMGRlZTViY2JmMWNkYzc0OGMzMzRlMWMzZDY0NGRkYTRmNDY3NDE0OTI5NDM4MzZlZDIzZmU3YWQzNTAwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmIwZTA1ODRlNzI2YTQ4YmEzNjI5OGIxNDg0NmUyNzhmYTQ5OTQxYjA2OTdjZjY0MmIxNjM1Y2YyZTljMGYwYyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

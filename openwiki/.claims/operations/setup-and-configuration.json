@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:15de0e235c47ce5e8a33007f4d01c134998a024625e324407a879443b99ab3d8",
+  "claims": [
+    {
+      "id": "claim_200add46adb74ab087105faad8032dec",
+      "statement": "Configuration loads a local .env via python-dotenv, and SECRET_KEY, MYSQL_USER, MYSQL_PASSWORD and MYSQL_DATABASE are required: missing or blank values raise ConfigError when a non-testing app is created.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L28-L31",
+          "version": "repo-lines-v1:sha256:67fc5e34759ae990123471c485e138f04638e7025b70b356a7e987ca154aaa43:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VkYTYzNTUyMDEyOWZlZjM4MDJjZDY4MGZkZjQwM2FhNWJmOWFiMTE3ZTRjYTM4NWRmMWQwY2RkY2QzMzJmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTQzZDU2MmQ4NDU3MGI4MDM0OWFjYzIyMDU3MDQ1ZGZmM2MwMWU2ODM4NWFlZjQzMzNiNzhlMTIwYmFjMDI0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM3MzE1YTU2ZWY4ZTg4NzM1NzBlNjA0NjkyMzEwN2EwMjIxNzE0ZTFmZWIwZDRmMWVjNGJlZGM4OGY0Y2U2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQwNzUwOTEyMjdjM2FiNzYwMzRmZTQ2ZWRlZTZkY2Q3MzlmYjYwMDIxMzhjZjY0ZDRmOTU3YWQzMmFkY2U2YiJ9"
+        },
+        {
+          "resource": "repo://config.py#L12-L45",
+          "version": "repo-lines-v1:sha256:f8c95e28a4352427770fbb4312b6ebf17cb0a0bd5c5acdbf57b473b129d3ea74:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzODI3Yjk4MmJhN2I0MWFiYmFjNjY1ZGFjNzdkYmFlYzRlZWZiYmQ4ZDU1YmNlY2ZhOTcwOTM0MWMwNjQ0MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4MWQ1OTE3YTkyYmNkZTY0NTZjMjljYzJkYjZmM2M3YWMxMDI1YzY1NzVkMjliMmRlMTA0Yzg2ZWNmOGFiNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMTk0YjU5NWE0MDA1NmM1YWZiYTA0ZDAwZjQ0NmNjYjNiMGRkMzJiMWY4OTMxODVjMTg0ODM0YTNmZTc0NTkifQ"
+        },
+        {
+          "resource": "repo://config.py#L67-L69",
+          "version": "repo-lines-v1:sha256:9319be6e837209060c8dd9a4b0ff4aeaa2854d36da762d28ff3f7e0aee11561e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFhYmNkMGNjNjkxM2Q0ZjUxZWIyMWU0ZjVhZmMyZTkwZjg2ZDM2YTQ1MGJiNDJjYjA1YzZmM2UwZDcwNmY4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU3NWQ3NTY5MjJlMWIyOGFhYmJmOTRkOTY4N2EzOWNhYjE3OTVmOTRlOTMxMmU2MWQ0Yjk2Zjc5Y2NmZmFmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFmZTE2MDk4YzViMzMxOTlhN2Y1MjBmMjgxYTFkNjFlMjJiOWU5ZjM2NzZmZWYxMWNmOWVmNzAwNTQzZmFlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNhYWUwMzhlMzg3OGMzYmZkYTJlNzI2MDZlMzc5YThiMGU4NTVkYjcwNjkzNTczZjliNzJhNWRlYzU5ZDk2MSJ9"
+        },
+        {
+          "resource": "repo://tests/test_config.py#L35-L38",
+          "version": "repo-lines-v1:sha256:45e15b557e19bf747f636c072797d893289e48f88722377a30a81d7d83f81464:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmFjYTc2MDJjODI4NGEyMDAwNzVkN2IxNGM4ZDg4MzViZjU4N2Q4Nzg0NjQ1ODhhMzc0MDg3N2Y3OTFlNWU5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I1ZDU3Y2Q5ZjMzYzc0M2Y1MWFhNzdjMmNmNTg1ZDA5OWMxYmYyMWE4MjU3NGYyN2MyZjMzZTEyNzk5ZDUxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFjMWUzZjM3YmQ3YjY0MzY5NTA3NzdjYmY3NjczMDVhNzNmNDE0OWRjMDIwZTAzMjM4MTA4OWJlODI3MzMzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTJiNDlhNWRiYWMyNjU3NjI1OTQ1MzgyODQyNzMzODVjOTYzNjg3Yjg0MzE0NGNlNDE0MjE2M2ZiYmFjY2E5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_50e18b623b9b4e1ea5c2e4f450e5d2fe",
+      "statement": "build_database_url constructs a sqlalchemy URL object for mysql+pymysql with utf8mb4 charset, which escapes special characters in the password and masks it in its repr.",
+      "evidence": [
+        {
+          "resource": "repo://config.py#L30-L45",
+          "version": "repo-lines-v1:sha256:57bae4a113374db91e1a20ee473fdc3d4a909984b3d10867ec5dd8b300a854ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZGZlOWQ2ZTdkMDFhMjgxOWIzZTY3NDBiYjExYWQ2YzM2ZTAxOWI0YzllYjkzMzBmNjBhYmQ5MjU3NWFiMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZWUxOTMyODRlODJmYjc2YWY0ZjRmNTgzZTQzZjA1MDdiNWYxMzJiMTY0ZTZkMzUyM2JhZmI5NGMwYzdiMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMTk0YjU5NWE0MDA1NmM1YWZiYTA0ZDAwZjQ0NmNjYjNiMGRkMzJiMWY4OTMxODVjMTg0ODM0YTNmZTc0NTkifQ"
+        },
+        {
+          "resource": "repo://tests/test_config.py#L23-L32",
+          "version": "repo-lines-v1:sha256:900e712eea16c7172a99b8ece5a682c88f981a96806dc426160af63e71b6cbdf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxMDk2ZDEwY2U4NDM0MjA0MmFlODY2ODQzNjc2ZDUyMWYxZDBjZWIwMDM5NzE1NTNjN2YzMTNjN2NjMmYxMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNWMxNmM4ZWQ2Y2VkMWU0YmVmYmJmZWIyMDQzYTU3MGNlMGMxYjQ5MzYzMDNhMTNiOWM1NzYxNDcyOGE0NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYTI0ZjIwOTQyMjQ0M2I3YmNlNTgxOWFjZTcyYzc3MGE1M2EyZTY4ZDUwOGI5YjNjZjk1YTkyY2QzYmQ1ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3ZTljODQ5ODU1ZjY2YTQ4NjgxYWE2NjFjNzMyOGU4NjhmZTc0ZTQ4YTJlMGUzOGUzN2QwOWU0YzI1M2Q5YjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9ae8e939d684452eaa9296a8904646ce",
+      "statement": "ProductionConfig sets DEBUG False and secure session and remember cookies (requiring HTTPS); the base config uses HttpOnly, SameSite=Lax cookies, CSRF on, scrypt hashing and MySQL pool pre-ping with 280-second recycling.",
+      "evidence": [
+        {
+          "resource": "repo://config.py#L48-L79",
+          "version": "repo-lines-v1:sha256:12c670e669484ab905b1398f387cc32a6e23f25468131f5126ac14d840f972e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYzZiMDFlMmNkMDU2OTQ5ODEzYTg0ZGY2NWVjZTIzNTU5Y2ZlNWRiNDdiNjY2ZDA2ZWUxMzc1ZDIxY2IwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3Nzk3OWZjMjgxODFmMTExNDcxZDAxYzEzZDUyZjljNmZjOTRhOWFlYmRlN2UyNDc1NDM3ZDQ5YzBiOTc5NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YTNjOTJjNmRlZmViOWI0NjY5ZmY4NzQyNjcyMzczZTdiNTg4YjZjNjBlZjQ4N2M0NDgzMjM3NjY3YTQ4NTgifQ"
+        },
+        {
+          "resource": "repo://tests/test_config.py#L55-L59",
+          "version": "repo-lines-v1:sha256:10485859ed4051d20ec4bc026aa7c41c591d255476df132d92759c4d8f9acf33:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk3Zjg4YzliZmRhNTc3NDIzYmYyNDEyN2VlNjVkNGE3NzNmZmYyM2IwNGZkNjZiMTA1MTIyNTIxNWUxMDNhNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjhlZjQ3N2E0ZjVkMjEyM2ZlOGJmMGZlNWYyMGY2MjRhMWQ0MDQyNmJjYmQxNjdmMTE3YmE1MjkxN2VhYmZjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTMwZWY0MmU0MjhhYTNkYzk2NjJmMmJiYzhlOThmNDY2MDc4NGRhM2U3N2UwNzkyYzgxOTI0OGE0MjA0ZGYzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e0dd86c601549b0bee6a3258f8ef673",
+      "statement": "TestingConfig disables CSRF, uses a cheap pbkdf2 hash, fixes currency to USD/en_US and uses an in-memory SQLite database.",
+      "evidence": [
+        {
+          "resource": "repo://config.py#L82-L91",
+          "version": "repo-lines-v1:sha256:34843e9f3bf91aff31b033d7858297bfc5b694a205488014155162d5752a8ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
+        },
+        {
+          "resource": "repo://tests/test_config.py#L46-L52",
+          "version": "repo-lines-v1:sha256:6046983d01566c770b140e0882292b24a7e8af5361d2a1a117b7163c626aa65a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM3YjRiMzg3MjI1MWZiZTExNGI3YWQzOTk1N2I4ZDZlNjVlZDg2MmY3MDA5YjAxOGE2ZWVjNTY4ZTRiNWU5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY3MmEwNzY4ZDYzNjJjZDY2YjY4OTA3YzE1MWNiMjVjZDhmZDNkZDU0YmUwNWQ4ZWI2ZTczMjRmMzg3ZTY1YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODgzODk5MmQ4ZTA1NTM3ZjIzMTYwMTg1YzVmN2E1NzVlMDY2NTg5ODQ1MjJmMzdmMDljYTllNjYwNTkxMDI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzZiYTU0ZTMwMzMwNDY1MWUwNTI0ZWQ2ZGM0MDJhY2FhZTY5ZjM4MGEzMmJkNGM0YWY1N2FjN2YwZDZjN2IxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0a6702be0374a24998a97848ced1237",
+      "statement": "create_app falls back to FLASK_ENV and then 'development', so deployments must set FLASK_ENV=production to get the production config; unknown names raise ValueError.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L20-L23",
+          "version": "repo-lines-v1:sha256:219d64549d35b4751e68ad03e3d305cbf45e8234786417e26410012f9969a0c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg4OGViN2VmYWE5OWE5MTQyYmE2OWQ0MGQ2YWU3NzU5MDZmMDlhOTJiNmQ3NjljMTI2YmJiYjcyOTBiNmM3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzMWFjZjJiYTI3ZGIxMjhmMGM3MzUzNmFlYWM4MWM2NDdjODBiYmRlNGM5OGVlMDA1ODk3YmIxMTI4NDJkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ1ZWQ1NDRkZTBhYWVmMWQ2M2MwYmQ4ZDg5OTcxNmQ4NWNmMDhjNDMwMzU2MGQ2N2UzNjkyZTExYzQwYmZmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYzMzVkZDBkMmZmZWU2YjRmNmQwZmJjZjVhYTFmOTcyZGI5MzkzYmE0OTgzNmU2NWI1MWY1ZjQxZWEwMjNmMiJ9"
+        },
+        {
+          "resource": "repo://config.py#L94-L98",
+          "version": "repo-lines-v1:sha256:4c83e30a0d888bb084448444dfaff9018f6f115de0650894ea07acaa822d10da:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMwYTA0ODMzOGVkYTU3MDVkZTRhNWU5MTBlNDZiM2FkNTBhYWM4NjZkZDg5ZjI2M2I4MTZlODY3OWNmOWU2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE2ODI2MDVlZjZlNjlkZDlmYTFhMWJhZjk2OWQ3OTlkMTBiNmM3OWE2MDJlZTQxNGE0NjBiNzNiYzFlNDJkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/test_config.py#L41-L43",
+          "version": "repo-lines-v1:sha256:de718ef5aebfb1fb78425b402dce5e43de868c36b175ad21a21c8516b8b832d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhlNjFmZDdiZGJjNDIzY2FlNWYwOWE1Yzk4N2RhZjZmMDkzYWVhYmFjOTQ4YzdiYzY4NjY1ODljYjgzYzhkYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY3ZTFjYjQ5YjcxODBkZDBlMWQzYmZmNmJhZmUyOWM0MjU4MzQ4Nzc1OWU2ZWQ5MmJmOTQ2MzRiZjA2MGY4MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjY0MjdmMTllNmQ2MmZiNTFkNWQyNzg0NWM3YmNkOTRhODA0ZDFjYjg3NmJkYjhlNDc5MGZjY2Y1ZDQ4YmYxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI0NGUxNzVmY2NjN2JiMzc4NGQ1NWUzNDZlMjJhZTdjNTczMmY1MzAwZjFiYTU4NWFlNGE3ODJmMzA5ZmFiYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b493e243fe3241499d0e9ed9174a7b4e",
+      "statement": "scripts/check_db.py builds the development app, queries MySQL version, database and charset, and exits 0 on success, 2 on ConfigError and 1 on connection failure without printing credentials.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check_db.py#L15-L39",
+          "version": "repo-lines-v1:sha256:87912bd2170b54cc93706276b5b43129059f2fb9d102695037b9f082133ae371:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMzk3OTMzYTI0YTgwMWVlOTIzMzI3YmQ2OWEwMTA0OWMwNzc5MTUwMjFjZjJlYzM5ZGRhNGY4MWFhODM3ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MzcyNmIwNWQzODllYjA5NzM5NTBhMDk0OWMzZTA4YjA5YWNmZjRiNjg4NzExYzA1YzIyMjMyMDg0YjJjNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNGNkM2FlMTNjOGQ1Y2IyNWVjYzU2MzYxMzk5MWFjYmNhZDM4ODU3MjEzZjZlNzI2ZGJmNWYwNmU5ZGU1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6ae58910de942fa849b812c1c550474",
+      "statement": "Database schema changes are managed with Flask-Migrate/Alembic, whose env.py takes the engine and metadata from the running Flask app and skips empty autogenerated revisions.",
+      "evidence": [
+        {
+          "resource": "repo://migrations/env.py#L18-L51",
+          "version": "repo-lines-v1:sha256:44257f036e381282872f71109e72e68a6a4b88b44d9e2697e0ed1a5b96c9d402:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiNTZlMWNmNzk1ZDM4MjFiYzA3NGM4NDFiMDY3ODFkNDRiMWYwMzA3N2E0MWRjNmIxMzY5ZWE0YTQwMDE3NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNWUyOGFhZGRkNjFhYzM1NDcyNTI2MDgxY2ZmODJjMGM1YjQ3NzEyOGY2ZDcwMGJlOWQ5MjcyZGIwZTc1OWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMmZjZGYyZGE5NGQwYWVmMWI3NWE1NzdkODYyNmY2Mzc1NDIxNmM4YjI1ZWVkYTU5MzEyNWI2NjZlNjEzOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5Yzk4ZGFmOWMwMWZhY2FiYWE0ZTdhYWMyMzQ2ZTAzMjE5YzZlM2E0NWY3NzI5OGFkZTE2MjBhODcyYzc5YjUifQ"
+        },
+        {
+          "resource": "repo://migrations/env.py#L75-L107",
+          "version": "repo-lines-v1:sha256:83d62404490c2ef06565b432a6796bbaf12d6628bb49c6447292ec3b225c1834:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNGU0YTYwZDY3NTMzODhlNmYwNDhmZDk3NDhhMWUyYTYzMzlhMDMzZjMzOTMxMWQ0NDBmMTllMWYyOTA5MDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhOGQ3ZTRmY2FmN2VlODk4MGIxOGVkOTM0YWE4YzU2NGMzMTljYmY5YTkzMmNmZGVhNTFhN2UzMDAwZGM2YzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiYTg1OWU3OTcxM2FkYTBhMzdlYzU0Nzc1YTJjMGQwYjcyNDFhYTNlYTJhMTRhOGM2NzZlOGYwZjZhMGU1MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZmNjZDhhN2UwNGE4NGUyNjRjZWViYTBlZjUyZDI2ZWQ1Y2UwNDY1YjYyZWUxNGIxZDg4MzM0MDdiZDk0ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9aedc32de6a470b8d407a8fa253ea8d",
+      "statement": "The .gitignore excludes .env files (except .env.example), key/certificate files and database dumps because they may contain secrets or real financial data.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L1-L20",
+          "version": "repo-lines-v1:sha256:cd8d15d0bc134d618383995f6df143c827a65ad1f995c0b1d6c9a4f8ffc07ca2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmN2ZjN2FjMDI5NWNjMmMzOWJmYmQxNTMyZTdmYzBlNDJjZWE4Njk4Njk1MGE2NDFlYTViMWIyZmI4MzIxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MjM5YWFkZWJmOWE5YjEwNWUyZWZlY2NhMzEyOWY5MTk4MDY3OTkzNDE4NTI5ZGRjODExN2Q0MTk5N2I3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0YWE5MTVkYTFmOTM3YzQ1MDBmNGM3Y2ZlNzc4NzZlMjlhMDdlZTRhZjViODQ4ODVhYmM5NDUzYzg0NjgyY2UifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e86375a68ab2c4d516648172ab8f51bd0ecaa932fe2fcf83996c517782d8798e",
+  "claims": [
+    {
+      "id": "claim_d7b0ea8bbcb4420e83a6ae3530e59441",
+      "statement": "Report filters default to year to date, and validate_filters requires valid dates, date_to on or after date_from, a range of at most 3660 days, and account/category ids owned by the user.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/report_service.py#L29-L29",
+          "version": "repo-lines-v1:sha256:cb0c9311abfd1160e0387fb8cf187d7ec32cf030f8edabd8dc19a54c45821a64:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IwYzkzMTFhYmZkMTE2MGUwMzg3ZmI4Y2YxODdkN2VjMzJjZjAzMGY4ZWRhYmQ4ZGMxOWE1NGM0NTgyMWE2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IwYzkzMTFhYmZkMTE2MGUwMzg3ZmI4Y2YxODdkN2VjMzJjZjAzMGY4ZWRhYmQ4ZGMxOWE1NGM0NTgyMWE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzNlZDlkNGNlMTU4Njg1YThmYjY1Y2IwNDVmZjgyYzA4MjJmNzg2NTBmYTRjNTk5MjUzZWU1Y2Y0M2ZmODE1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk2ZTZmY2VhZGQ0MjQyZWFlYTQ0NGJkYWFhMmQ5YWMxYThjNWU4MzM4OTBmYmU3MGQwNDQwNTc0ZmJkZTY1MyJ9"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L56-L70",
+          "version": "repo-lines-v1:sha256:04018c86a559a374fc6363cfe26e855a8ab1efe4574ca9e054be8664eec69ce8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZTAyMThmMTJhYTk4YTdkMzAwMTE1MzU5ZDQ1NGIwYmQwOTE3NjM4MmNlMjJkYmNmNWRiNjdlNjZhMTZhOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZjNiNWYzOWMyYjM5NzJlZTc4MGUzZDk4ZTA3YjI1OTlkZDg0NGVjZGM2MWE5YjU5MDg5NGZjYWJmZDEzOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkNDNiZDZmYjFiNGYzYzQ3MmQ1MmE2OTFlMzA2NDFhOTIxM2M0MzhhN2Q0YzU2NDJhZTI2NDhmYTJkYjcxODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1ZDVmNWNjYjI3YjQ2NWQ5MjYxYzdiMmE0MjEzMjJhYmM5OTI0OGJkMTE1OTAxNmYxOThlY2RmZTY4MTkxYWIifQ"
+        },
+        {
+          "resource": "repo://tests/test_reports.py#L161-L183",
+          "version": "repo-lines-v1:sha256:59b1e47947844f689fa104ea2e3ec8f91b0a33f7d421d50245ec8a61ef9312f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNjBjMzkzNmE5ZDdmNjAwNDQ4OWQ1Zjg5OTgwMjc3YTY3YzkwMGJmY2M0N2EzMTJhMzI4NGM5MDBhNGMyMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxYTYyNmIwMmE4OWQ0OGY2Y2U3YjAyMTI3NTZmZjNhNTdlMWJiOWM1YTZmZTBjOTUzODY1OWQ5MTQxYTFjNTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ZTI1YzU0YTU1MTk3YzhiMWVjOGFjMTY3Y2RmZTYwYmRkYmFkMTJhMzkwOTdjNTM1MWIyYmMxYWI1ZThmYjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_afb9afdfb886401e92426a810a52b95b",
+      "statement": "When report filters fail service validation, the reports page falls back to year-to-date filters and flashes the reason instead of erroring.",
+      "evidence": [
+        {
+          "resource": "repo://app/reports/routes.py#L22-L57",
+          "version": "repo-lines-v1:sha256:9a38c51f11589a72202fd2d070540c47d968b33dddce343f701d643844b0158f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkY2Q4N2E5ZjFiN2QyOGQ1MGE1ZWU4Yjc2OGU4MzBiYzhkMGRkMzJkZjNhMGFmYTBlYWE2MjRjYmQyNzA1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZDQ4ZWRhY2RiNzJmNDYwZGIzNmI2ZDgwMDQ0NTRjYjU4YWQ0MGY2MDIzYmI4MjM4ZDcyODkzYjQxY2Q3MjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5Yjc3MzY1YWZkNmEyNzQ1YjgxMjA4MDRlOTBmMGJhMzRiNzIxNzM4OTM3YzY3Yzc4YzMzNzc4OWJiNGM2MWMifQ"
+        },
+        {
+          "resource": "repo://tests/test_reports.py#L152-L155",
+          "version": "repo-lines-v1:sha256:3ca529f1f57f5855ee1291dd7cb78600417bcacdb1bf604591649a3ca94198bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM4YWU4ZjcyNTM1ZDhjOTIwMWRmMjZhNWRiN2QwODc4OTBlYjgwMjA3MzA5NjQxZTEzMzFhNmQwYzNmMThlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzNiZGFjMDkxZmMzNTcwOTcxYjk3YWNhNzE5YWZjNmEwYmVkYmY3YjNmYjg3YWFhNDEwNjkxNGNlNDZmNzViMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTY1NDEwNGVlMWYxMDA2NWRlMzY0OGNiOWM2MDlmOWJlODk5MWJhZGE3YmNmNDkxNjE1NjhiZThiNmZhMzkxMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_909bf0047fdb445bb59d9e012ca67c8b",
+      "statement": "Reports are assembled from the analytics primitives period_totals, monthly_totals and category_totals, so transfers are excluded and archived accounts' history is included.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/report_service.py#L73-L88",
+          "version": "repo-lines-v1:sha256:03b078f898133584edbf425ed1dc992a752c4ff018ea2c9deb21a16eca14c710:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDM5N2FjOTc0ZGEzYzA1OTIxMGMxZDQ4MzNhM2E0OWNhNDBmNDRmMmE5MGE1ZGY3ZDMzMWViOTJiYmNhNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzOGE1MDA2ZmU1NTQwYzFkODYxMjU3N2I2Y2I5NmNlNWE3Y2ZmMTExNjUzYzFkZWMxNTRhM2U5OWVlNGRkMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2NDljMzk3Mjc0ZjQ2NTk5MGQ3ZjE1ZjE1MTQyNWNlZjI0NmE0M2U4OGUzNTUyMGMzNWJiZjhmM2IxYjVlZTAifQ"
+        },
+        {
+          "resource": "repo://tests/test_reports.py#L130-L150",
+          "version": "repo-lines-v1:sha256:581ce1dee4aec7eb8aa844a2286e31995959c36bc04fbd3aa989a90954f7a2b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ODQ3YWQwZDM2NzM3ZTRiNGJmNGE4NTYzMTc3YjVlODcxMjJhZWQwMzU4NjVlNjYwODE4OWY4MWQzOTMyYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MzY4MDhlMTk4Njc5NzQ1NDk5YjE0ZWVmZTU0MTk3YmI4NzY5ZjFkY2M0ZGJlZjRjZDEzMDBjYjY4OGY5YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYzA0MzQ4MmJmOGFkNWQ0ZmI5ZTkwYWIyMDY1MTA4ZTE2NmNmOGE5NjYzNDBjOTJiNjNmMTM4MzQ3OGVkNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MTRiZWM2NWEwNTVhOTY0ODUwMDdhMTk3NWMyYzUyNzM2YTljYTdlNmM5NGMxNDFkZGY3OWVkMDFiM2I5MGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_322b2f36c3e6409ca112dc389a103abf",
+      "statement": "CSV exports stream rows through csv_stream, which starts with a UTF-8 BOM, and transaction export queries use yield_per batches of 500.",
+      "evidence": [
+        {
+          "resource": "repo://app/reports/routes.py#L60-L77",
+          "version": "repo-lines-v1:sha256:26cf7322296e1feb79dc209d22be9152a4fed8225377059c52c0712b59083d54:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjMGZkN2ZiNmE0NDdmNjAyMTc1MjViMTE2ZWFlZTBjYjUxMTQ0YTE1Y2NkOTRkMjViZDA1Mjc4MmI2NzkyMDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMDg1MzI5MTBjZmNlZmU1ODcwM2Q0MzQ0NWE5YzIwMmIxMjQ4NzcyZjE2ZWY1YTE2MzBlNjJmMjVkZjAyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2OGRjNTRmYjY1MzhhZGRlYWJjNTk5YzU2OGIxM2RjNWVhZTZhMmU3YjViMjZhN2Q4NjQwNWZlNzE1Mjk3NDEifQ"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L106-L115",
+          "version": "repo-lines-v1:sha256:35e1bbe5ca3577333acbdacc347a6fee1a9c45596dda92dcdc2111b3761e8a30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyZjJhMmE1Y2Y1MWIyOTVkMTlhYzkwZDY2YWFjZmY4MTkxYzY0MThmZjU2MTdmYTg3ZWViOTdlMDcyOWJjYjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MzE2ODRlZjUxOThiNjc0MWU4NjY3NTM1YWM0OWIxYjAxOWRhMjI5OTQ2YThmYzViYzU3ZGQwYWM2NTAwOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhZDNkMjIxZmIyMWUzYjQ2NDllZjBkMjY3ZjAwOTU3NjNiNGYxYjFhMzI2YjkzNTE1NDNlZTEyOTMyZGM0MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMTQ3NTFmZGMwMzEzODZlYmFhNmE5NDQ1NjM3MDA0OWYxNzhlODlkOGE1MjNiNzkzYTY1NDFiMzFjODU1YjYifQ"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L121-L150",
+          "version": "repo-lines-v1:sha256:81e4a2e9ca6661a526c279755c448cc7bb2aafd5b5d2a54deb02e391192415f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNjc2NTJlMmU1YWMyNjhlMmViZWQ4YjZkMWI0MjFjZWUwNzBjZmFiMzAwNzA3Njg4MzJhODhhZmFhMDgxMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MzI0ODcxZmZjMjc2YWQ3M2EyZDcyYjg3MjkwOTE1NzY2ZDgwZjg0OTQ5MTliM2I2YmE5NTBmOWRmYTc0YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZWI4MjQ5ZjljNTc0NjA0MTQxYTgxN2MwMzA1ODZjMDk1NDY5MWU2MzNiYTQ3MmQ0MDc5YmU1NzhmZDdhNmMifQ"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L30-L30",
+          "version": "repo-lines-v1:sha256:31b045cefa0f5e5edce7076a8aa49f1f06962b4c7ece27d6357026a7e3ac4887:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFiMDQ1Y2VmYTBmNWU1ZWRjZTcwNzZhOGFhNDlmMWYwNjk2MmI0YzdlY2UyN2Q2MzU3MDI2YTdlM2FjNDg4NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFiMDQ1Y2VmYTBmNWU1ZWRjZTcwNzZhOGFhNDlmMWYwNjk2MmI0YzdlY2UyN2Q2MzU3MDI2YTdlM2FjNDg4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmNjQ1YjllODRlMWNkNjlmM2MzMWUzMDFmMzVlMDQ2YzlmNGY5ZWM5MzczY2EwNDMyMjg1ODI4NWY4ZWRiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNThiNTI1ZGJhZWJhYzg3ZjVjYzExMTI3OTkxMDg1ODBlN2UwOWU2YzAwY2IxZWNjZGEzZDVjNDljZTUwYWU1MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d026c74f774b45dbbe2fc922c591c4e1",
+      "statement": "safe_cell prefixes an apostrophe to text beginning with =, +, -, @, tab or carriage return, and is applied to account names, category names and descriptions in the transaction export to neutralise spreadsheet formula injection.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/report_service.py#L139-L150",
+          "version": "repo-lines-v1:sha256:45500a320c07e46f7f013302a94f6d68e4af89f131f798f606e1598c3f6781c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYTY0ODE3YWU1MTc1MjUxNWRmZDliNGM1ZjRkMDA3N2NiNTY3NTBlNzA1NmFmYmQyZTUyOTY0ZTRmMWE4MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ODQ4OTIxNzFlZjM2NWViZGY4NTAxY2VjZjNlZWVmZWRjODQ4ZmQyZDRhNWU0NDA3YmNiYmI1NjRhNjEzM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZWI4MjQ5ZjljNTc0NjA0MTQxYTgxN2MwMzA1ODZjMDk1NDY5MWU2MzNiYTQ3MmQ0MDc5YmU1NzhmZDdhNmMifQ"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L31-L32",
+          "version": "repo-lines-v1:sha256:7b4d86263adf748585a8452248415b588f2342834c51f064b9b23656010199ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRjNTM0OWQ3YjE1MmQ0YmQ4MDI4N2ZjNjRlZGExNGZjYzg0MGEwMjFkYmQ0NDFlMWRhZTEzOWZmMzgzMjBiMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc2NTU3MjNiZTI0Njc0Mjc3MjI1NmU4NDlkZjcyNTRjZmY3ZWY3OWQyNDYzNDllYzcyNTM5Y2E2M2VmNzdmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U1NjQ0MzJkNjk4OTQ4NTliYzI3ZjU0OGViNjhkZGMwY2M5MDlkZjgyNTVmZGNiNWZmZDdjNWEyMDMyNzc4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L92-L98",
+          "version": "repo-lines-v1:sha256:a112c4e34382c6f9ff2e2c3c5f0b7119a60e2cfd7768f5206c45b7fa666ebe51:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzAwNmRhYTNjYTg5NzU4YTI0NDA1N2NhNTY4ZDJlNmE4MjY3NDE2ZjkxZDQ4NTZhYjY4NTJjODcwNWUwMjI0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRlYTkwMzAzNWY5Mzg2ODg3NTZjMjE3NmI2MDA5ZmUyNGVjYzY4ZmNhMjlmZGM0YzYwYzNlODJhYjE0ZWQ0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY0OWMzOTcyNzRmNDY1OTkwZDdmMTVmMTUxNDI1Y2VmMjQ2YTQzZTg4ZTM1NTIwYzM1YmJmOGYzYjFiNWVlMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzk0YTU0MTZlODgwODZjNzBjNDQ5NWY1MzExZjZjYzFiNmVkYjA4OWU3YzdhMTA5NjhhN2Y4MmNkOWE2NjhmZCJ9"
+        },
+        {
+          "resource": "repo://tests/test_reports.py#L288-L292",
+          "version": "repo-lines-v1:sha256:3d622c60ebfb851a65716fa5bf26d951832b2bc2796532976f058e9e12f0102e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM1NzQzNGU1YTE4MGFmYTBlMjg1MTY2Yjc1OTZlNjZlODI4MzI0NzhlOWI3YTQwMWUwNTA0YzUyMWE0MTg5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjU4NDRlMjBmODRkZGU1NGE5MmI1MjQ3NDA2NWYyOTRmZDhiYjlkMzIxZWY4MWJlZGJhYmYyZjk3ZGNhOWM2YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmY4NjBhODEwODRjZTgyMTE1MDIyOTUzYjlhNzg4ZDY2MzVmZjg3MzU0ZDhhNjdlNTI2YTRiNDRkMDhlOWNlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb2c4f283c194747825254f41a16efdd",
+      "statement": "On invalid export filters the route redirects to the reports page passing only the four known filter keys, never raw request args, so url_for special arguments like _external cannot hijack the redirect.",
+      "evidence": [
+        {
+          "resource": "repo://app/reports/routes.py#L19-L19",
+          "version": "repo-lines-v1:sha256:c94e9fecaf7285bbd8c63545642252045fec4d7ed4f76c0b574de7c5900a39c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk0ZTlmZWNhZjcyODViYmQ4YzYzNTQ1NjQyMjUyMDQ1ZmVjNGQ3ZWQ0Zjc2YzBiNTc0ZGU3YzU5MDBhMzljMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk0ZTlmZWNhZjcyODViYmQ4YzYzNTQ1NjQyMjUyMDQ1ZmVjNGQ3ZWQ0Zjc2YzBiNTc0ZGU3YzU5MDBhMzljMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJjM2I3NTU1MzhmYzVhZmE4OGE2MGNjZTFiYjg1Y2VmYTZkOGYzMTgzNTU1N2FjOTZiZGQ2NzZkM2FiMGI4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MzMmI0ZTNkOWNlNTJiZDc2NzMwNTU2ZTFjZjEzNWQ5MDI4NjU5NTcwNjk0ZTFhNWFlZTgwNTkwMDJkMDZjNCJ9"
+        },
+        {
+          "resource": "repo://app/reports/routes.py#L60-L67",
+          "version": "repo-lines-v1:sha256:81760832451a63fcb6c133e3a1610e3a412ca0e5c341edaf3f802e80d5777f7d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGMwZmQ3ZmI2YTQ0N2Y2MDIxNzUyNWIxMTZlYWVlMGNiNTExNDRhMTVjY2Q5NGQyNWJkMDUyNzgyYjY3OTIwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI2YzFmNGE0YWUzNjYwNmNkM2RkYzU5NmM2ZGRkNzgzMjc0MzJlN2ZjNDhhMzIzZTU4Mjc5NWQ4ZDIxNGIxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM3M2FhZDkzMjUyODBjOWVmZjljZWUzZTY2ZmQwNDg4M2NjZmMwNDVjZjE1NTEwOTQ5MGUwODlmYmZkNGEwOCJ9"
+        },
+        {
+          "resource": "repo://tests/test_reports.py#L268-L271",
+          "version": "repo-lines-v1:sha256:983d4416f01f0bce926ac0c9b8a75798be767149f621a713c33516f749d0ca59:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI4ZjUyOTI1ZGQxMjBlZDVlNTRhZjA5Nzg5NmJiYmY1Y2Q3MTE4M2I4MGUxNGE2NmY3OTg3OGY3MzI5NjYzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNkYjQzYjc4MTY4ZTJlMWU2MDBmYTk4OGNjYWViMGMxZjY5YTNlNGUzZmJhY2IwNTE0MjQxYTEyMWNkMGU3ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVhZWQ2N2ExODY1OThlNWY4ZGI1OTU1ODRhMDg0YzI5OTMzMWJhNTY5MjFkODIwOTY1YWM2NWRiNjE0YzFjMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ5OWE0NzI0MzdiNzNmYWVjZmU1MTllN2VjODI1M2Y1ZWY3ZGE2ZGRkZWE1MDljNzMyYTRhZGFhZGU5ZDhjOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_943ef1d39fba4d6c89b84b271b816a5b",
+      "statement": "Export filenames are built only from validated ISO dates and a fixed kind, and export amounts are plain fixed-point decimals with a separate signed-amount column.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/report_service.py#L101-L103",
+          "version": "repo-lines-v1:sha256:151e8e6c6cff13420534387910e413b2eb1480ec56d7db3eb5f0cce066d7b10b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBjNTIxMGYyZjIwYTNiMzJlOTRjMTMzMmZlM2IwMzg3ZTk4Y2Y2YmUyMmM2N2EyNmY2NzYxY2Q4ODRmMWZmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZlNGNmMDIyNTZjNjUzNjE0YzRjNTIwZGE3NjBkYmI5OWY4NDMzMDVlNmE3M2YyNjgzOWU3NzkzZGZhZWE3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUxN2NjZThhOTk2ZjQ2MzM1YmY2NTJmYzllZDUxZDA2MmZlZjcwNTRlZDM0ZGJhMzgwYjg0NDZiYzdiNDc3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2YyYjJjZmMwMTZmOGJhZjdjNmY0NTI2MjkxMjIyYTRiMzc4ZjUyNjEyNWVkMDRjMWMyZWI0NWRlNzAwMzZmNSJ9"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L118-L118",
+          "version": "repo-lines-v1:sha256:114784fe2cee21e6c6e8b94dd3ca289b03fd3e917c9af08f7ecee9dcce5020f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE0Nzg0ZmUyY2VlMjFlNmM2ZThiOTRkZDNjYTI4OWIwM2ZkM2U5MTdjOWFmMDhmN2VjZWU5ZGNjZTUwMjBmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE0Nzg0ZmUyY2VlMjFlNmM2ZThiOTRkZDNjYTI4OWIwM2ZkM2U5MTdjOWFmMDhmN2VjZWU5ZGNjZTUwMjBmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNiZWYwZjgxZDE5MTY4NWJhMzE3NDQ2Y2Q0NDJlYjY5NjFhNGQ0NWE2ZmIwMzlkY2E0M2JjODkyODVjYzkzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzNmYTIyZWYxM2VkZTZiODcyOTUxYjg1Nzc4NGYxMzViY2Q1ODAxNGZmN2JiNGUzMDYwZWI5MTMzMzRkZjQ5YSJ9"
+        },
+        {
+          "resource": "repo://app/services/report_service.py#L178-L180",
+          "version": "repo-lines-v1:sha256:9c669bcf62b52bfd4447af52eebe27dbfc762cff4e0437245e55c381d2c14ccd:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGEyODc5M2RiODRkMGVlYzMxYjU1OWJkMjlmNWRjZGIyYzc1ZTFlNGZhMTFiZGI0OWQyMWFiZWI2NzhiZWY1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTlkMmQ1OTU2MTg3Y2EyMDZlZmM5N2RkYmIxNTUwNWVlMTBiMDJjY2ZiOGI5M2VkNzE0YzZmMGNkOTIzMTVhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE4MmViZTllZDQwN2MzYTZiYTRiMDAzNDI5MmJhYTUyYzExY2U1YWUyODYxMDc0MDJkZTQ3OTJlZWVjYWNmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/test_reports.py#L275-L285",
+          "version": "repo-lines-v1:sha256:2acd5784d969c081b5e6d4f96b60f74770b3531429343a2d46c252350b9bf822:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODA4ODU5NjY0NTJiZjBjYTk0NzUyMjEyOGM0MmQ5NjUyNmM0ZjZlNTg0NzhiMTcyZWU4NDg5Yjc2Njk4ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0OTlhNDcyNDM3YjczZmFlY2ZlNTE5ZTdlYzgyNTNmNWVmN2RhNmRkZGVhNTA5YzczMmE0YWRhYWRlOWQ4YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYjMxYzA3YWVmY2VkYmI2NDYyNTEyOTQ5Y2M5YjQ1MDNlZTFkMDQyNmI2NTgyNDM3NWYwMGM3NDdhNWQ5MjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_99e8566aa63945559a8f1d5bf038f8a2",
+      "statement": "The report filter form keeps archived accounts selectable with an '(archived)' label and show_effective fills blank date inputs with the range actually applied.",
+      "evidence": [
+        {
+          "resource": "repo://app/reports/forms.py#L22-L52",
+          "version": "repo-lines-v1:sha256:bf125a6f380d96fd894b09dbcc5deef1bb2a1f2f41f0011e62940c058c2c5ddb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MTg2NzMyNmI1MjIxZGNlNmFmMDlmOGRmZmI5YWJhMGZmM2VhZWEzYjU0OTFlYzQ3NGZlNjI0MjQ3NTZhMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExY2NiMmU4ZmJmMzE0NmIyMWI2MGE2ZmE1NWE4MThmZjIwNDZjYzc3YTU4MTJiYjlhMjYxNWMwZjI0ODM5N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MmU5MzMxY2NhMjMwZTcwZGI1NDE1MDg0MzAyMTAzNTlkNjI0MWNkMjkwYzQzYTcxYjI5M2YxODg5Nzc0OTIifQ"
+        },
+        {
+          "resource": "repo://tests/test_reports.py#L106-L117",
+          "version": "repo-lines-v1:sha256:f5b9a9b12645066dcf063bf750709d1785fa2a52a73cc37d15e0977d8bfc5195:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MjVjNTk0NzdjMTBkN2M2YmNmYmY3YWQ2ZjdmZDBmNjI0OGJkYjMzYTdmNzE0NDY3YWU5MTM3ODhlYmY5YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkYTg2MDFiNTEyNGQ4NTE2MWY4YzhlNmQ2NzBiYWZmNGQxOTRhODkzYWQ2NDZiMDY4NzFhODNlZTNiYWNhZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MzI2MGMxYzFhMjdmMzJmYjRlM2NkMTQzNjViNjE2NThlZGU3ZTY1MTQ2MGRiYjE4NDU1NWU0NWQ2ZDc0OGYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}

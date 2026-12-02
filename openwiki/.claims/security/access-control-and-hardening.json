@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:08bade1f74a059364174e2d1f8e160920d0dfb2c00f50c44896949bc78b5f068",
+  "claims": [
+    {
+      "id": "claim_1396bca1589f495bb2e7225a7b304a59",
+      "statement": "Every route on the accounts, categories, transactions, transfers, budgets, analytics and reports blueprints requires login, verified by a test that walks the real URL map and asserts anonymous requests redirect to /auth/login.",
+      "evidence": [
+        {
+          "resource": "repo://app/forms_common.py#L11-L24",
+          "version": "repo-lines-v1:sha256:3dccf22669cd4d84cb4fd8435931dff093361abf2ef83ad6daf9d32f220df5a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZjQ1NTdjMTUzNzIyZGQ2NTFiOTczNzllYzQ2OTdmOTczM2U5N2EwNmFhMjY0NTczZjIzMzNlNTE2OWIzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMjMzY2Q3NDc3NWY1YzlmYTMwNjlmMmQyMjU0ZWYxNjUyODAxMmFlNDE5ZWM5MDJiOTVkMTUwYWU4MWIyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczM2Q5NDgzZDAzMzA4ZmNjM2QyZWM3MmQzODViYWExZjQ5OWRhZTJmNjAwZTliZWY5MzVjY2FkYTcyNzhkMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzNzZmMDQ0M2Q0MmE1MzYxNjgzYjI5ZWU0ZTVlNWY1ZTE0NTE1OTY3M2QwM2E3ZjA3MTAzODcxMGZiODJjNzkifQ"
+        },
+        {
+          "resource": "repo://tests/test_authz.py#L9-L31",
+          "version": "repo-lines-v1:sha256:1d93ab30f53ea0c71ce920489585651063896bf186b4fa24d019ca01e4555210:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTA4NGI3NjJjYjhjYTg2NGYzNDUxOTdjYjJlMjIyMGZkMTZjMGE2ZWU2NGIwZmE3YTE0NjdmZjJhYzUxY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjMzOThlODcxNWY3NDNhNWRiZDgxYjFkMWZkMGE2M2Y2NDY3Y2E0MjlmZmQwZDIwYTMwNTVlMDMwZmI1MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmUzOTE4NzJlYzc4ZGY4ZDVhMmJkYzc0M2Y5ZDE1OWU0Y2M3ZTZkMTMzN2JhYmU2MzczNjkyM2E5NzY5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc1d10978bcb48908a1e77c7251f38c4",
+      "statement": "Requests for another user's records by id return 404 and attacker POSTs change nothing, because lookups go through get_owned_or_404 matching both id and user_id.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/common.py#L20-L31",
+          "version": "repo-lines-v1:sha256:e4bab201f36c61c5b3dca61b4089e79d9e5ebe8b698a4486753ccf24e9d480ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMjU4ODAwNjQ4NmI3MzgzMGVkZGNmZjU5Mjc1ZGJmYTY4ODJkN2E1NWU1ZDQyNDIyOGZhYTRkMWViOGNhYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNjBjM2NjOGY4MzIzYTM4YjM4MTI5OGYwNGI3ODE3N2U0ZTA1ZDVjMjllMmU3MmQwZDBhYWRjZDJjMjdkNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3Yzc4MGEyZDAzNmVkMGE3NjQ1YTU0MjM3NDJiOWNkMWViZWM2MDJjYjQ3ZGMxMjFlYTk4MDRjNTZiNTljOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4NzJmM2RiNjdiMzc1NmE4YTBkM2FiZjY0NDk4MDJhZWM0NGIyZmRjNWI1OTM3Nzc5ODVmMmE3ZmUwZDRlNTMifQ"
+        },
+        {
+          "resource": "repo://tests/test_authz.py#L46-L74",
+          "version": "repo-lines-v1:sha256:f5b710c619cb7a267173deca8c5a2b24dd3c58074a4516e2d71c437bf86ce600:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZDdmYjgwZThiZTYzMmVmNTcyYTgwOTIwYjE4OWUxNGU0NjUyMGJlODk5MzExMGRkMDZlNzZjZDRiNDlmNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlOGFiZGVjMzg2ZmI4YmM4ZGM5NGU5ZThkOTM1MDE1ODI5NzU5Mjk3NzZhYjM1ZDllYTY5YzAzZGE0ZThjZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YWJlMjI2NmM3MTE4MjQxNWI3YmEyMWQ1NzYyYWQ2NTgwZTg3NjQ5ZGMyMDIwZWQ0ZjRkZDNlY2Q4YjAzMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7822c9358d74065a23bdce9257ecb6c",
+      "statement": "Form select choices are built per user via for_user classmethods, so ids of another user's accounts or categories fail WTForms choice validation, and services re-check ownership independently.",
+      "evidence": [
+        {
+          "resource": "repo://app/budgets/forms.py#L23-L35",
+          "version": "repo-lines-v1:sha256:a01294d7a002cb53a1a75c1a56c0183d602a6c7f94f06ea684d895150f86b7ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YWNiYTRiZDlhMjkwODNkMmZmNjViY2Q1NDdlNjM4NjFiMDNjZjAzZDVmMTE0NjYwZTFhMTM1YzU3ODBiYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1YmJmNWJjYzJlYjY4Y2RiOTMwMjk2ZWI0YmE5N2IwNmRkNWYzY2VhZWQxZjdiZTJkNjg5MWZjMDlmYmFmMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/transactions/forms.py#L43-L62",
+          "version": "repo-lines-v1:sha256:2251ddf82d360ae38c0ff6c9b4ab8b69712cf16ab71f2e9b64754df073b4a9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YWNiYTRiZDlhMjkwODNkMmZmNjViY2Q1NDdlNjM4NjFiMDNjZjAzZDVmMTE0NjYwZTFhMTM1YzU3ODBiYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNTJhODQ3MmE4YzM3OTkxOWZhZDdmNWM0N2Y4Zjk4NmQ1ZWVmNjUwYmMxZTA0NjBjMmE5ZjI2NzA4MGE0MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ZWZiYzAyYzkwMGNjODZjZDM0NjA0Zjk4MDU2MGFkYzcyOTNiY2M1NGM2ZjBjNzA5NzFiYjZkY2ViYTRiNDEifQ"
+        },
+        {
+          "resource": "repo://tests/test_authz.py#L84-L108",
+          "version": "repo-lines-v1:sha256:ab9866b5d65d54ea4d121c817d34f91a65610ebedf366f3e9950f355ee6b7358:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZTNmMGEyYTg2MjlkOGIwOTJkZjY2NWU3MGI2ZWVjNWMwMDAxOTMzMzJjMWM3Yjk3ZGY1OWQxZjhmMGJhOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlMjUzOGYxNGFjZDNhNGRjMGRlMzBjNTZhNzBhYTI3NDMxOThiOWNmMzhkMDE2MTJmMzU3MTJmZjBhZTNiOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjY2I5Y2Q3NDRmODBjNGQzN2M5YzYxYTY0NzE4MGI2MWIwYzdmNTA5YjI0Yzk1YmI0ZTU0NzljNzZiODc3MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4eb515cc80547678c1a1ba5daf937dd",
+      "statement": "State-changing POSTs without a CSRF token are rejected with 400 and change nothing when CSRF protection is enabled.",
+      "evidence": [
+        {
+          "resource": "repo://app/extensions.py#L25-L25",
+          "version": "repo-lines-v1:sha256:a9610ecac66e1d2735ea64a9aeb576ca2d7899c3d5bebc3b3d48f20eaf42f7c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2MTBlY2FjNjZlMWQyNzM1ZWE2NGE5YWViNTc2Y2EyZDc4OTljM2Q1YmViYzNiM2Q0OGYyMGVhZjQyZjdjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk2MTBlY2FjNjZlMWQyNzM1ZWE2NGE5YWViNTc2Y2EyZDc4OTljM2Q1YmViYzNiM2Q0OGYyMGVhZjQyZjdjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjlmNzMxMWU0NTI0NWE3ODNiMWU1ZjE1ZDY2YmJhOWM5ZGQ2ZmQyYTA0MDhiYmRkYjJhY2YwZGYyODI0ZDEzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://config.py#L60-L60",
+          "version": "repo-lines-v1:sha256:bfc2b5d306ee440e54a71ea91dbd03eedfabfa97eda46eb5b07bd82323c735b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZjMmI1ZDMwNmVlNDQwZTU0YTcxZWE5MWRiZDAzZWVkZmFiZmE5N2VkYTQ2ZWI1YjA3YmQ4MjMyM2M3MzViOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZjMmI1ZDMwNmVlNDQwZTU0YTcxZWE5MWRiZDAzZWVkZmFiZmE5N2VkYTQ2ZWI1YjA3YmQ4MjMyM2M3MzViOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc3NzU3MGM4MTU0ZmVlMmYwMzMyMDUzNmQ3YTQzZDQ5OWUxZDNmNTgzMDRjN2M2NmU4YTY0MGYxYWQ0YWNkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAwYjcwMWEwMDIzNDYwZDNmN2VmYmNlNTljOTYwOGYwOGU2YTQ3ZTRmOGRmMDljNjljNGM1ZDE1NjM4MWRhYiJ9"
+        },
+        {
+          "resource": "repo://tests/test_authz.py#L109-L125",
+          "version": "repo-lines-v1:sha256:f65fdb51d29e96a7a2d876b87c2a092416ebde3e7e31c4d3b369eb7bd9c39336:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NmIwOWY5NWRlYzA1MmIwMTdlOThjZDI2NDI4ZWQ2MTAxMzA5YzJlMTRhNjIzODQxMzlhZWRlZDQyZmE0NzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0M2Y5ZGMzMTFiNzgxM2MzMTkwZTcyM2U1ZTgzYTY3M2QwYmNjZWY2Y2Y1NWQ2NjkwMjM2NGM1ZjBkNzg0ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3YWQ0YWE5N2FlYmQ0ZmRmNTE3NTRjZDM0NjgyZWYxOGVjMzAxZDg5ZmQ1MmNjNjNlODI2YmExZjg1OWE4YTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxOTNlNjkxNTU3ZTY5YjJjYmE2NzkwOWZlMjdkOTkyMTQzYmI3NTRiOTI3NDQ0MDRjMjgxYTFhNTlhNWYzOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41781ddb68a64e16bc24db3ffab11712",
+      "statement": "Every response gets nosniff, X-Frame-Options DENY and a strict Referrer-Policy, and authenticated responses get Cache-Control no-store; no Content-Security-Policy header is set.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L85-L93",
+          "version": "repo-lines-v1:sha256:39cbbd81d3af019d1eb7774635c0eb6857e9907ad615581e892e37f55a063be6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZiMGNmMTVhNWJmN2EwY2I2MDMxNzU1MjA1YTQzMDE1NjMyMjMxOTVkMGU2ZmQzNzc4NDNjNGQwN2MxYzZkOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIwODUzMjkxMGNmY2VmZTU4NzAzZDQzNDQ1YTljMjAyYjEyNDg3NzJmMTZlZjVhMTYzMGU2MmYyNWRmMDI3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWFmNTM2ZDI2ZmQzZTRmMDVjMzM0ZTQzZDEwNThmNTgwM2ViY2U2Mzg4NmY5OGFlZDk3OTgxMzUxMTdiZjBlYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://tests/test_access_control.py#L42-L52",
+          "version": "repo-lines-v1:sha256:db7c0c047003afcdc4915c0a9fc91a146dedaaac1ca07c0a9c9f5554ef521cc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkMzFmMzVjNmFiZWQ5YmI3ZDg0YzMwNzg5NWM4Njk3YzE1Mzc1YmM5MTk3OWI1NWUyNTBlMzhlNzY4ZjY0N2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZmRkMmE5ODcyOTA5NTc0YTQ5MGVjYjI1Zjc1YzZlYTMxYjYxODQ0NjFkZjg5MzBjZTFhYmQ5NDYyM2MyMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3MDdiZmNjNDk5N2ZiODAyMGFmNGE5ZmFjMTljODM5NTY3NzUyNWNhZTY3MjI4MTRiNmNmZDVjNTUxNGYxYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5453db9a8f5462ab563b011bbf4b530",
+      "statement": "is_safe_redirect allows only same-site relative paths, rejecting absolute URLs, scheme-relative // targets and any backslash, and guards both the login next parameter and the post-delete next field.",
+      "evidence": [
+        {
+          "resource": "repo://app/auth/routes.py#L47-L49",
+          "version": "repo-lines-v1:sha256:8e433dece7a716a8b2062b12eee056367d3313f63e380cf408b6d19741f0a05a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAwMTRlZjEzODA2ZDJiMWYxMmM3Yjg4M2JlNDQ5NmJlM2Q4MWUxNzNiNGY3MGJhNzc3MmVhN2FmZjUzODIyYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWFhYjg0N2RkNDY4MDJkOWEzNjI4YzJiY2U3MjhmNmQyYjlhNzBmZDlmOGVhNTUxZTJhMDQ5ZDFhODU3NGY3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU0NzM0YzE3NGQxZDU5N2I5M2MwODI3MzRiOWExYjY1NGExN2ZlOTIzMzcxNDNlNTRhMDBlMzgyMzA5M2VkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzk0YTI1YzNhY2RiMjUxMjFmMmYzNjg0YzMwNTVlZmFmNjI3OTNlZThiMTBhN2JiNDk2YjhkODBjOTAzNWM5NyJ9"
+        },
+        {
+          "resource": "repo://app/auth/utils.py#L4-L15",
+          "version": "repo-lines-v1:sha256:4b1e7dc91c5c31b9cf937936e0f8fc0c8c6b8e49da98dd8d83af26d2460b3362:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZGZiMzVmMjk5NDM1YTE3OGMxMjA3MWMxZGYxY2Q3MmVmMGM5ODg1OTRmYWQ2OWU5NDUyZjg5NThmZDhhNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMzUwMDQyYmFhY2Y1ZjMxZjFkNjlmNjMxZjBlZjYxZThkNjgwNzVmNmViNWI1NjY5ODM1ZjRiOThkNzkyZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1OWU3NGE0YzJhMjk2ZDVkNzBjOTllY2FjZjY1NDFmNzQ2MDlkZjUwMDdmYTJhZDlmZDViNWEwN2E5NGQ2NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/transactions/routes.py#L102-L104",
+          "version": "repo-lines-v1:sha256:65a0dd8f49267874c892bb3cdfb998972f3cdbbb408f143d95d01d67bc8d718e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQxOTg0NWM3OTI2OGM5YWVhNzY0NjU4MzNjZWFmNTUyM2Y0YzQyYzAyNjRiZWJhNmQ5MTJiMTM0NzQ2YjkxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNiYTM2Mjk3ZWZiMzBhNGE5NTgyMzQ2ZjdhYzJhZDk1ODUyYjlmMDFmYTY5ZTZhYThhNjBkNGNiOTM1MjRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGMxNjg4Mjk1MWY5YTYyYzdmMGUwMTJmMDgxNTk3M2VlNDk4OTI0MzZmYjg3ODc3NjhjMDZkODJhNTcyNTUzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_20ab3f044c2f42c7b7b4d3e9486bd787",
+      "statement": "A forged session cookie does not authenticate, and login responses set HttpOnly and SameSite=Lax cookie flags.",
+      "evidence": [
+        {
+          "resource": "repo://config.py#L54-L59",
+          "version": "repo-lines-v1:sha256:6f3177dad323e85bb2f3c28ce5d7b994cdc4c5b8c0cc3679d80c595a409e7613:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQ1YjM2YzNiOTljNWFmMGYwMDY4OWQwYjkxNzA2MzA2MzAzMjI3YWVhNWI2NjRmMmUwYmM5OTdkZTNjZDYxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU5NTFlZTAxMGQyYzBlMmFiNjBjYTk5ZGZlM2E4ZWRkNGJjYjYyNDkzZThkNmIxZDY2NmM0YTEzYjljMzA0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE4ZTVmOTkwY2NmNDFjMjAwOWRiZWRjMTA0NmU0NTQ3NjY0NTNiNjhkYmQ1YmM1NDg0ZGNlMDAyNjExY2RlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFhYTIzNzU1ZGQzMzM0ZDI0ODk2NGM3M2RlM2ExZjY0Yjk5NTJjMTc4NjA5OGM3MmNiYjMwMjI3MjQzMGMxMyJ9"
+        },
+        {
+          "resource": "repo://tests/test_access_control.py#L54-L64",
+          "version": "repo-lines-v1:sha256:89822aeb9272e0f4e74368f8d7afb12a85913e2cbeeffcbb9cae030b836ad8ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkYjYwMjI0NDJmYjFjYWZiYmRiZmZkMzcyNDM1YzRlMzIxNDQ0ZTNmY2E0ZjY3ZmRkMjBmNWU3ZGZhODk1ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OTEyNTJkMjY2NWRkZjc1MWEzODk3NDc3MDUzZDYyNGZiMWVkMDZkMDZjZThmNDNlNDFmZTA2YzM3NGE0MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjZjQzYTI5MDNiZmU0YmVjZDllMzhkYmE5MWU4ZWY3MWExMDJhODZmODBiNjIwNDU3YTVjMjQ1ZjQ5ZjEwZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9eefcbd14a142e1b69c03632d3b611a",
+      "statement": "Login rate limiting and a custom 500 error page are not implemented; they are listed as future phase 6 work.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L186-L195",
+          "version": "repo-lines-v1:sha256:64da25ded19a7c65830d8a40195c558d95074c9c8e1c709198ef9a3e3cf3af2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YzFlMzA2NjhjNGNkZGRmZjNkZTBlMzQ1NTVhOGU4MDIxYmEwNjI0MGQ0M2VhODIzYjRkNDEzMjhjZmMzYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YWQ5NjI2NmU2YTBjNjcxODMyZGM0YTQyMTcyYmFiMjFmNmE1OTk4Mzk4MWJkZWM3NzAwMGFiNTQzMzJjNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViYjY3ODAyODcxMjY0OGQ5Y2ExNDliNDQ0MThiMmRlYzdhNGJhYjFiMzU2NWJkZDQyZjdjNTAwNjcxMDI5ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5ZjdmYmEyODFjYWMzYjIwMDIyMGNiOTU2ODdkZGZiOWVkNGNmNTg3YzI4ZTg3ZDVkYTczYjQ3YjI4OGVkY2YifQ"
+        },
+        {
+          "resource": "repo://app/__init__.py#L69-L69",
+          "version": "repo-lines-v1:sha256:324d754d9923dcb0e211dcf15f7a8558dda02e3ba29c8fabcca9a72a04ff68a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI0ZDc1NGQ5OTIzZGNiMGUyMTFkY2YxNWY3YTg1NThkZGEwMmUzYmEyOWM4ZmFiY2NhOWE3MmEwNGZmNjhhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI0ZDc1NGQ5OTIzZGNiMGUyMTFkY2YxNWY3YTg1NThkZGEwMmUzYmEyOWM4ZmFiY2NhOWE3MmEwNGZmNjhhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE2ZmQ3MzMzMWM3NzZiYTYyYTJkNDhiYmQ1YWRkZTRhNDk0OWEyMTAwYmI2ZTE5ZTVlNzdhYmNmNDYxZjVmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmQxYjRhMDRmMmNmYjIyYjdkODNjMDc4YzEyY2Y0ZGRkM2ZhNGQyZDc5MWRlODQzZTM0ZDZlNmM5NzgxZmI2MyJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-02T12:10:24.700Z"
+  }
+}
