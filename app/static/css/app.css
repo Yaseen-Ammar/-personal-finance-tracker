@@ -236,3 +236,10 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-body
 }
 
 .alert { border-radius: var(--radius); }
+
+/* ---- Assistant ---- */
+.assistant-answer { max-width: 680px; margin-bottom: 1.5rem; }
+.assistant-body { padding: 1rem 1.25rem; }
+.assistant-asked { color: var(--ink-soft); margin: 0 0 .75rem; }
+.assistant-reply { white-space: pre-line; line-height: 1.6; }
+.assistant-note { margin-top: 1.25rem; }

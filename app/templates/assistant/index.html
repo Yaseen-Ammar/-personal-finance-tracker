@@ -1,0 +1,46 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import field %}
+{% block title %}Assistant{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Assistant</h1>
+    <p class="page-sub">Ask about your accounts, spending, income and budgets in plain English.</p>
+  </div>
+</div>
+
+{% if answer %}
+<section class="surface assistant-answer" aria-labelledby="answer-title">
+  <div class="surface-head">
+    <h2 id="answer-title" class="surface-title" tabindex="-1">Answer</h2>
+  </div>
+  <div class="assistant-body">
+    <p class="assistant-asked"><span class="fw-semibold">You asked:</span> {{ question }}</p>
+    {# Plain text only: autoescaped, never rendered as HTML or Markdown. #}
+    <div class="assistant-reply">{{ answer }}</div>
+  </div>
+</section>
+{% endif %}
+
+<div class="surface form-surface">
+  <form method="post" novalidate id="assistant-form">
+    {{ form.hidden_tag() }}
+    {{ field(form.question, size=None, autocomplete='off', autofocus=(answer is none),
+             hint="Up to " ~ max_length ~ " characters. For example: “How much did I spend on groceries last month?”, “Which account has the highest balance?” or “Am I over budget anywhere this month?”") }}
+    <div class="d-flex align-items-center flex-wrap gap-3">
+      <button type="submit" class="btn btn-brand" id="assistant-submit">{{ form.submit.label.text }}</button>
+      <span class="small text-muted" id="assistant-status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+  <p class="assistant-note small text-muted mb-0">
+    Your question and the figures needed to answer it are sent to Google Gemini. The assistant
+    can only read your data, never change it. Answers are written by AI and can be wrong, so check
+    important numbers on the related page.
+  </p>
+</div>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,10 @@
+# Optional: the AI assistant (app/ai/). Install on top of requirements.txt:
+#   pip install -r requirements.txt -r requirements-ai.txt
+# Without these packages (or without GOOGLE_API_KEY / AI_MODEL in .env) the app
+# runs normally and the assistant is hidden.
+langchain>=1.5,<2
+langchain-google-genai>=4.5,<5
+# Imported directly by app/ai/agent.py and tools.py (also pulled in by langchain).
+langchain-core>=1.8,<2
+langgraph>=1.2,<2
+langsmith>=0.16,<1

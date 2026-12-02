@@ -13,6 +13,8 @@
   ('analytics.index', 'Analytics', 'analytics'),
   ('reports.index', 'Reports', 'reports'),
 ] %}
+{# Shown only when the optional AI assistant is configured (see app/ai). #}
+{% if config.ASSISTANT_ENABLED %}{% set nav = nav + [('assistant.index', 'Assistant', 'assistant')] %}{% endif %}
 <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
 <div class="app-shell">
   <nav class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar"

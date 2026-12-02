@@ -63,6 +63,11 @@ class BaseConfig:
     # Display currency (presentation only; validated in create_app).
     CURRENCY_CODE = os.environ.get("CURRENCY_CODE", "USD")
     CURRENCY_LOCALE = os.environ.get("CURRENCY_LOCALE", "en_US")
+    # Optional AI assistant (see app/ai and requirements-ai.txt). It stays off
+    # unless AI_MODEL is set AND GOOGLE_API_KEY is in the environment. The key is
+    # deliberately not copied into the config: the Google SDK reads it directly.
+    AI_MODEL = os.environ.get("AI_MODEL", "").strip()
+    ASSISTANT_COOLDOWN_SECONDS = 5  # minimum gap between one user's questions
 
     @staticmethod
     def secret_key() -> str:
@@ -88,6 +93,8 @@ class TestingConfig(BaseConfig):
     # Fixed so a developer's .env can't change what the tests expect.
     CURRENCY_CODE = "USD"
     CURRENCY_LOCALE = "en_US"
+    # Tests never call a real model, whatever .env says; they inject a fake one.
+    AI_MODEL = ""
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
 
 

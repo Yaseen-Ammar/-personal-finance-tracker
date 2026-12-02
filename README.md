@@ -65,6 +65,10 @@ and understand your finances through a dashboard, analytics and exportable repor
 - Reports filtered by date range, account and category, with **CSV export** of transactions and a monthly summary
 - A configurable display currency (`CURRENCY_CODE` / `CURRENCY_LOCALE`)
 
+**AI assistant (optional)**
+- Ask questions about your own finances in plain English, such as "How much did I spend on groceries last month?" or "Am I over budget anywhere this month?"
+- Built with LangChain (`create_agent`) and Google Gemini; switched off and hidden unless configured (see [AI assistant](#ai-assistant-optional))
+
 **Interface**
 - Responsive Bootstrap 5 layout with sidebar navigation (slide-out menu on small screens)
 - Keyboard accessible, with a skip link, labelled form errors, text alternatives for every chart, and colours checked against WCAG AA contrast
@@ -161,6 +165,24 @@ reports and CSV export. Behaviour that depends on MySQL itself (composite foreig
 `CHECK` constraints, grouped aggregates under `ONLY_FULL_GROUP_BY`) was additionally
 verified against a real MySQL 8 server.
 
+## AI assistant (optional)
+
+The assistant is off by default. The app runs normally, and the tests pass, without it.
+
+1. Install its packages: `pip install -r requirements-ai.txt`
+2. In `.env`, set `GOOGLE_API_KEY` (from Google AI Studio) and `AI_MODEL`, e.g. `google_genai:gemini-3.5-flash-lite`
+3. Restart the app. **Assistant** then appears in the sidebar.
+
+How it is kept safe:
+- **Read-only tools over the existing services.** The model can list accounts and categories, summarise a period, break spending down by category, show monthly trends, check budgets and search transactions. There is no SQL and no write access in `app/ai/`.
+- **Your data only.** No tool takes a user id. Each tool reads the signed-in user from the session on the server, so the model cannot ask for anyone else's data.
+- **Privacy.** Your question and the figures needed to answer it are sent to Google Gemini, as the page explains. Questions, answers and amounts are never logged, and LangSmith tracing is forced off for these calls.
+- **Limits.** Questions are capped at 500 characters. The agent stops after a few rounds of tool calls or 30 seconds, whichever comes first. Rate-limit (429) and other model errors show a friendly message.
+- **Cooldown.** A user must wait 5 seconds between questions. The cooldown is kept in memory for each server process, so with several worker processes a user can ask once per process in that window, and a restart resets it. There is no daily cap yet.
+- **No history is stored.** Each question is answered on its own.
+
+The assistant's tests use a scripted fake chat model, so they need no API key and no network.
+
 ## Project structure
 
 ```
@@ -169,6 +191,7 @@ app/
   models/            SQLAlchemy models (users, accounts, categories, transactions, transfers, budgets)
   services/          business logic: balances, transactions, transfers, analytics, reports, validation
   auth/ main/        sign-in, sign-up, dashboard
+  ai/                optional AI assistant: agent, read-only tools, chat page
   accounts/ transactions/ transfers/ categories/ analytics/ reports/   blueprints (thin routes, forms)
   templates/ static/ Jinja templates, CSS and JavaScript
 migrations/          Alembic migrations
