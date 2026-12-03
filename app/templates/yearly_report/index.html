@@ -1,0 +1,44 @@
+{% extends "app_base.html" %}
+{% from "_macros.html" import year_picker %}
+{% block title %}Yearly report · {{ year }}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Yearly report: {{ year }}</h1>
+    <p class="page-sub">An AI-written review of your year, with practical suggestions.</p>
+  </div>
+  {{ year_picker(year, years, 'yearly_report.index') }}
+</div>
+
+<section class="surface form-surface" aria-labelledby="start-title">
+  <h2 id="start-title" class="surface-title mb-3">Write a report for {{ year }}</h2>
+  <p>
+    The AI plans the report, asks three analysts to look at your income and spending trends, your budgets
+    against what you spent, and your accounts and transfers, then writes a short summary, its findings and
+    three to five suggestions. The key figures are worked out by Ledgerly itself and shown beside the AI's text.
+  </p>
+  <p class="small text-muted">
+    The report is written in the background and usually takes a minute or two. You can leave the page and come
+    back: it's kept for an hour. Any amount in the AI's text that doesn't match your records is marked
+    “(unverified)”.
+  </p>
+  <form method="post" action="{{ url_for('yearly_report.start') }}"
+        data-busy-label="Starting…" data-busy-text="Starting your report.">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="year" value="{{ year }}">
+    <div class="d-flex align-items-center flex-wrap gap-3">
+      <button type="submit" class="btn btn-brand">Write my {{ year }} report</button>
+      <span class="small text-muted" role="status" aria-live="polite" data-busy-status></span>
+    </div>
+  </form>
+  <p class="assistant-note small text-muted mb-0">
+    Your figures for {{ year }}, with your category and account names, are sent to Google Gemini to write the
+    report. The AI can only read your data: it can't change anything.
+  </p>
+</section>
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% endblock %}

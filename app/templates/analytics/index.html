@@ -10,7 +10,13 @@
     <h1 class="page-title">Analytics</h1>
     <p class="page-sub">Trends for {{ analytics.year }}. Transfers between your accounts are not counted.</p>
   </div>
-  {{ year_picker(analytics.year, years, 'analytics.index') }}
+  <div class="d-flex flex-wrap align-items-center gap-2">
+    {{ year_picker(analytics.year, years, 'analytics.index') }}
+    {# Optional AI yearly report (see app/ai/report): only when the AI features and its packages are there. #}
+    {% if config.ASSISTANT_ENABLED and config.REPORT_ENABLED %}
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('yearly_report.index', year=analytics.year) }}">Yearly report with AI</a>
+    {% endif %}
+  </div>
 </div>
 
 <div class="stat-grid">

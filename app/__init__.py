@@ -48,6 +48,7 @@ def create_app(config_name: str | None = None) -> Flask:
     from . import ai
     from .accounts import bp as accounts_bp
     from .ai.review import bp as budget_review_bp
+    from .ai.report import bp as yearly_report_bp
     from .analytics import bp as analytics_bp
     from .auth import bp as auth_bp
     from .budgets import bp as budgets_bp
@@ -59,7 +60,7 @@ def create_app(config_name: str | None = None) -> Flask:
 
     for blueprint in (
         auth_bp, main_bp, accounts_bp, categories_bp, transactions_bp, transfers_bp,
-        analytics_bp, reports_bp, budgets_bp, ai.bp, budget_review_bp,
+        analytics_bp, reports_bp, budgets_bp, ai.bp, budget_review_bp, yearly_report_bp,
     ):
         app.register_blueprint(blueprint)
     # Optional AI features: works out whether they are on. Never imports LangChain.

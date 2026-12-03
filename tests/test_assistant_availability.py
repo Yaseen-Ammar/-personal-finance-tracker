@@ -74,6 +74,25 @@ def test_disabled_when_packages_missing(configured, packages_missing):
     assert create_app("testing").config["ASSISTANT_ENABLED"] is False
 
 
+def test_report_is_on_with_the_assistant_and_its_own_packages(configured, packages_present):
+    pytest.importorskip("deepagents")
+    pytest.importorskip("markdown_it")
+    assert create_app("testing").config["REPORT_ENABLED"] is True
+
+
+@pytest.mark.parametrize("missing", ai.REPORT_PACKAGES)
+def test_report_is_off_without_its_own_packages(configured, packages_present, monkeypatch, missing):
+    monkeypatch.setitem(sys.modules, missing, None)
+    app = create_app("testing")
+    assert app.config["ASSISTANT_ENABLED"] is True  # the assistant and review still work
+    assert app.config["REPORT_ENABLED"] is False
+
+
+def test_report_is_off_when_the_assistant_is_off(configured, packages_present, monkeypatch):
+    monkeypatch.delenv("GOOGLE_API_KEY")
+    assert create_app("testing").config["REPORT_ENABLED"] is False
+
+
 def test_api_key_is_not_copied_into_app_config(configured, packages_present):
     app = create_app("testing")
     assert "test-key-not-real" not in repr(dict(app.config))
@@ -149,7 +168,10 @@ NO_AI_SCRIPT = r'''
 import importlib.abc
 import sys
 
-BLOCKED = ("langchain", "langchain_core", "langchain_google_genai", "langgraph", "langsmith")
+BLOCKED = (
+    "langchain", "langchain_core", "langchain_google_genai", "langgraph", "langsmith",
+    "deepagents", "markdown_it",
+)
 
 
 class BlockAIPackages(importlib.abc.MetaPathFinder):
@@ -187,6 +209,14 @@ with app.app_context():
     assert client.get("/budgets/review/").status_code == 404
     for path in ("/budgets/review/start", "/budgets/review/apply", "/budgets/review/discard"):
         assert client.post(path).status_code == 404, path
+    assert app.config["REPORT_ENABLED"] is False
+    analytics = client.get("/analytics/?year=2026")
+    assert analytics.status_code == 200, analytics.status_code
+    assert b"/analytics/report/" not in analytics.data
+    job = "/analytics/report/" + "A" * 22
+    for path in ("/analytics/report/", job, job + "/status", job + "/download"):
+        assert client.get(path).status_code == 404, path
+    assert client.post("/analytics/report/start", data={"year": "2026"}).status_code == 404
 assert not [m for m in sys.modules if m.split(".")[0] in BLOCKED]
 print("assistant-off-ok")
 '''

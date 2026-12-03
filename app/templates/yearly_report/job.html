@@ -1,0 +1,102 @@
+{% extends "app_base.html" %}
+{% set active = job.status.active %}
+{% set heading = report.title|replace('Yearly financial report', 'Yearly report') if report else 'Yearly report: ' ~ job.year %}
+{% block title %}{{ heading }}{% endblock %}
+
+{% block head_extra %}
+{# Without JavaScript, a waiting page reloads itself until the report is ready. #}
+{% if active %}<noscript><meta http-equiv="refresh" content="{{ poll_seconds }}"></noscript>{% endif %}
+{% endblock %}
+
+{% block content %}
+{% set job_url = url_for('yearly_report.job', job_id=job.id) %}
+<div class="page-head">
+  <div>
+    <h1 class="page-title" tabindex="-1" {% if report %}data-focus-on-load{% endif %}>{{ heading }}</h1>
+    {% if report %}
+    <p class="page-sub">
+      Written by AI on {{ report.written_on.day }} {{ report.written_on.strftime('%B %Y') }} from your records.
+      AI can make mistakes, so check its findings against the key figures.
+    </p>
+    {% endif %}
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    {% if report %}
+    <a class="btn btn-brand" href="{{ url_for('yearly_report.download', job_id=job.id) }}"
+       download>Download (.md)</a>
+    {% endif %}
+    <a class="btn btn-outline-secondary" href="{{ url_for('analytics.index', year=job.year) }}">Back to analytics</a>
+  </div>
+</div>
+
+{% if active %}
+<section class="surface report-panel" aria-labelledby="waiting-title">
+  <h2 id="waiting-title" class="surface-title">Writing your report</h2>
+  <p class="report-progress" role="status" aria-live="polite"
+     data-report-status data-status-url="{{ url_for('yearly_report.status', job_id=job.id) }}">
+    {% if job.status.value == 'pending' %}Your report is waiting to start.{% else %}The AI is working on your report.{% endif %}
+    This usually takes a minute or two.
+  </p>
+  <p class="small text-muted mb-0">
+    You can leave this page and come back: the report is kept for an hour.
+    This page updates by itself, or you can <a href="{{ job_url }}">Check again</a>.
+  </p>
+</section>
+
+{% elif job.status.value == 'failed' %}
+<section class="surface report-panel" aria-labelledby="failed-title">
+  <h2 id="failed-title" class="surface-title">The report couldn't be written</h2>
+  <div class="alert alert-warning" role="alert" tabindex="-1" data-focus-on-load>{{ job.error }}</div>
+  <form method="post" action="{{ url_for('yearly_report.start') }}"
+        data-busy-label="Starting…" data-busy-text="Starting your report.">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="year" value="{{ job.year }}">
+    <div class="d-flex align-items-center flex-wrap gap-3">
+      <button type="submit" class="btn btn-brand">Try again</button>
+      <span class="small text-muted" role="status" aria-live="polite" data-busy-status></span>
+    </div>
+  </form>
+</section>
+
+{% else %}
+<div class="report-stack">
+{% if report.incomplete %}
+<div class="alert alert-warning report-incomplete" role="alert">
+  <strong>Report incomplete.</strong> {{ report.incomplete }}
+  The key figures below come straight from your records and are complete.
+</div>
+{% endif %}
+{% if report.unverified_note %}
+<p class="alert alert-info report-unverified">{{ report.unverified_note }}</p>
+{% endif %}
+
+<section class="surface" aria-labelledby="facts-title">
+  <div class="surface-head"><h2 id="facts-title" class="surface-title">Key figures for {{ report.year }}</h2></div>
+  <div class="table-responsive">
+    <table class="table facts-table">
+      <caption class="visually-hidden">Key figures for {{ report.year }}, worked out by Ledgerly from your records</caption>
+      <thead><tr><th scope="col">Figure</th><th scope="col">Value</th></tr></thead>
+      <tbody>
+        {% for fact in report.facts %}
+        <tr><th scope="row">{{ fact.label }}</th><td>{{ fact.value }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="surface report-surface" aria-label="The AI's report">
+  {% if report.body %}
+  <div class="report-body">{{ report_html }}</div>
+  {% else %}
+  <p class="text-muted mb-0">The AI was stopped before it wrote its findings.</p>
+  {% endif %}
+</section>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block page_scripts %}
+<script src="{{ url_for('static', filename='js/assistant.js') }}"></script>
+{% if active %}<script src="{{ url_for('static', filename='js/report_status.js') }}"></script>{% endif %}
+{% endblock %}

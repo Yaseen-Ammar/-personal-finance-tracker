@@ -4,14 +4,14 @@ from datetime import date
 from decimal import Decimal
 
 from flask_sqlalchemy.pagination import Pagination
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import joinedload
 
 from app.extensions import db
 from app.models import Account, Transfer
 
 from .common import ServiceError, commit, get_owned_or_404
-from .validation import clean_text, validate_amount, validate_date
+from .validation import CENT, clean_text, validate_amount, validate_date
 
 DESCRIPTION_MAX = 255
 
@@ -102,3 +102,39 @@ def list_transfers(user_id: int, *, page: int = 1, per_page: int = 15) -> Pagina
         .order_by(Transfer.transfer_date.desc(), Transfer.id.desc())
     )
     return db.paginate(stmt, page=max(page, 1), per_page=per_page, max_per_page=100, error_out=False)
+
+
+@dataclass(frozen=True)
+class TransferRoute:
+    """All of a user's transfers from one account to another within some dates."""
+
+    from_account: str
+    to_account: str
+    count: int
+    total: Decimal
+
+
+def transfer_totals(user_id: int, start: date, end: date) -> list[TransferRoute]:
+    """Transfers dated `start` to `end` (inclusive), totalled per route, largest first.
+
+    Read-only and scoped to `user_id`. Archived accounts are included, so a past
+    year's figures never change when an account is archived later.
+    """
+    rows = db.session.execute(
+        select(
+            Transfer.from_account_id,
+            Transfer.to_account_id,
+            func.count(Transfer.id),
+            func.sum(Transfer.amount),
+        )
+        .where(Transfer.user_id == user_id, Transfer.transfer_date >= start, Transfer.transfer_date <= end)
+        .group_by(Transfer.from_account_id, Transfer.to_account_id)
+    ).all()
+    names = dict(
+        db.session.execute(select(Account.id, Account.name).where(Account.user_id == user_id)).all()
+    )
+    routes = [
+        TransferRoute(names[source], names[target], int(count), Decimal(total).quantize(CENT))
+        for source, target, count, total in rows
+    ]
+    return sorted(routes, key=lambda r: (-r.total, r.from_account.casefold(), r.to_account.casefold()))

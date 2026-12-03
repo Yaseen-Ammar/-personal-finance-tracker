@@ -1,4 +1,4 @@
-# Optional: the AI assistant and budget review (app/ai/). Install on top of requirements.txt:
+# Optional: the AI assistant, budget review and yearly report (app/ai/). Install on top of requirements.txt:
 #   pip install -r requirements.txt -r requirements-ai.txt
 # Without these packages (or without GOOGLE_API_KEY / AI_MODEL in .env) the app
 # runs normally and the AI features are hidden.
@@ -9,3 +9,7 @@ langchain-core>=1.8,<2
 langgraph>=1.2.25,<2  # interrupt(response_schema=) and is_invalid_resume (app/ai/review)
 langgraph-checkpoint>=4.3,<5
 langsmith>=0.16,<1
+# The yearly report only (app/ai/report). Without these two, the assistant and the
+# budget review still work and the report is hidden.
+deepagents>=0.7.44,<0.8  # create_deep_agent, StateBackend, FilesystemMiddleware(tools=...)
+markdown-it-py>=4,<5  # renders the report with raw HTML, links and images switched off

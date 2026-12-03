@@ -1,10 +1,15 @@
-"""User-facing errors for the AI features, and recognising a provider's rate-limit error.
+"""User-facing errors for the AI features, and recognising a provider's rate-limit
+error (with its retry-after delay) and timeouts.
 
 No LangChain imports: the routes use this module even when the AI packages
 are not installed.
 """
 import logging
 import math
+import re
+from collections.abc import Mapping
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 logger = logging.getLogger(__name__)
 
@@ -35,9 +40,36 @@ NOTHING_TO_REVIEW_MESSAGE = (
 REVIEW_COOLDOWN_ACTION = "starting another review"
 REVIEW_FEATURE = "Budget review"  # how its failures are labelled in the logs
 
+# The yearly report (app/ai/report).
+REPORT_FEATURE = "Yearly report"
+REPORT_COOLDOWN_ACTION = "starting another report"
+REPORT_UNAVAILABLE_MESSAGE = (
+    "The yearly report couldn't be written right now. Please try again in a few minutes."
+)
+REPORT_RATE_LIMIT_MESSAGE = (
+    "The AI service is getting too many requests right now. "
+    "Please wait a minute or two and start the report again."
+)
+REPORT_TIMEOUT_MESSAGE = "The AI took too long to respond. Please try again in a few minutes."
+REPORT_EMPTY_MESSAGE = "The AI didn't write a report. Please try again."
+REPORT_TOO_MANY_STEPS_MESSAGE = "The report needed too many steps to write. Please try again."
+REPORT_BUSY_MESSAGE = (
+    "Several reports are being written right now. Please try again in a few minutes."
+)
+
 _RATE_LIMIT_STATUSES = {"429", "RESOURCE_EXHAUSTED"}
 # LangChain's provider-neutral class, plus names used by common SDKs.
 _RATE_LIMIT_CLASS_NAMES = {"ModelRateLimitError", "RateLimitError", "ResourceExhausted", "TooManyRequests"}
+# LangChain's provider-neutral class, Python's own, and names used by httpx and common SDKs.
+_TIMEOUT_CLASS_NAMES = {
+    "TimeoutError", "ModelTimeoutError", "TimeoutException", "ReadTimeout", "WriteTimeout",
+    "ConnectTimeout", "PoolTimeout", "DeadlineExceeded", "APITimeoutError",
+}
+_TIMEOUT_STATUSES = {408, 504}
+_RETRY_INFO_TYPE = "google.rpc.RetryInfo"
+_SECONDS = re.compile(r"\A\d+(?:\.\d+)?\Z", re.ASCII)  # a Retry-After header: "17" or "17.5"
+_RETRY_DELAY = re.compile(r"\A(\d+(?:\.\d+)?)s\Z", re.ASCII)  # Google's "17s" / "0.5s"
+_RETRY_IN_MESSAGE = re.compile(r"retry in (\d+(?:\.\d+)?)\s*s\b", re.ASCII | re.IGNORECASE)
 
 
 class AssistantError(Exception):
@@ -59,6 +91,13 @@ class StaleReview(Exception):
 
 class InvalidDecisions(Exception):
     """The decisions didn't have the expected shape. The review is still waiting."""
+
+
+def nothing_to_report_message(year: int) -> str:
+    return (
+        f"There's nothing to report for {year} yet: no transactions, budgets or transfers "
+        "were recorded that year."
+    )
 
 
 def cooldown_message(wait_seconds: float, *, action: str = "asking another question") -> str:
@@ -105,22 +144,90 @@ def http_status(exc: BaseException) -> int | None:
     return None
 
 
+def is_timeout(exc: BaseException) -> bool:
+    """A request that took too long: a timeout class anywhere in the chain, or HTTP 408/504."""
+    for error in _chain(exc):
+        if any(cls.__name__ in _TIMEOUT_CLASS_NAMES for cls in type(error).__mro__):
+            return True
+        if http_status(error) in _TIMEOUT_STATUSES:
+            return True
+    return False
+
+
+def retry_after_seconds(exc: BaseException) -> float | None:
+    """How long the provider asked us to wait before retrying, if it said.
+
+    Looks through the chain (LangChain wraps the SDK's error) at, in order: an
+    HTTP Retry-After header, Google's RetryInfo ("retryDelay": "17s") in the error
+    details, and "Please retry in 17.5s." in the message. Never raises.
+    """
+    for error in _chain(exc):
+        for read in (_header_delay, _retry_info_delay, _message_delay):
+            try:
+                seconds = read(error)
+            except (AttributeError, TypeError, ValueError, OverflowError):
+                seconds = None
+            if seconds is not None:
+                return seconds
+    return None
+
+
+def _header_delay(error: BaseException) -> float | None:
+    headers = getattr(getattr(error, "response", None), "headers", None)
+    value = headers.get("retry-after") if headers else None
+    if not value:
+        return None
+    text = str(value).strip()
+    if _SECONDS.match(text):
+        return float(text)
+    when = parsedate_to_datetime(text)  # the other allowed form: an HTTP date
+    return max(0.0, (when - datetime.now(timezone.utc)).total_seconds())
+
+
+def _retry_info_delay(error: BaseException) -> float | None:
+    details = getattr(error, "details", None)
+    body = details.get("error") if isinstance(details, Mapping) else None
+    items = body.get("details") if isinstance(body, Mapping) else None
+    if not isinstance(items, list):
+        return None
+    for item in items:
+        if isinstance(item, Mapping) and str(item.get("@type", "")).endswith(_RETRY_INFO_TYPE):
+            match = _RETRY_DELAY.match(str(item.get("retryDelay", "")).strip())
+            if match:
+                return float(match.group(1))
+    return None
+
+
+def _message_delay(error: BaseException) -> float | None:
+    match = _RETRY_IN_MESSAGE.search(str(error))
+    return float(match.group(1)) if match else None
+
+
 def from_exception(
-    exc: BaseException, *, unavailable: str = UNAVAILABLE_MESSAGE, feature: str = "Assistant"
+    exc: BaseException,
+    *,
+    unavailable: str = UNAVAILABLE_MESSAGE,
+    feature: str = "Assistant",
+    rate_limited: str = RATE_LIMIT_MESSAGE,
+    timed_out: str | None = None,
 ) -> AssistantError:
     """Log a failure and turn it into a friendly AssistantError.
 
     Only the exception's class and HTTP status are logged, never its message:
     provider errors can quote the prompt, and tool errors can contain financial
     data. The status is enough to tell a bad key (401/403) or a wrong AI_MODEL
-    (404) from a provider outage (5xx). `unavailable` is the message for
-    everything except a rate limit (timeouts included), so each feature can word
-    it; `feature` names the feature in the log.
+    (404) from a provider outage (5xx). Each feature can word its own messages:
+    `rate_limited` for a rate limit, `timed_out` for a timeout (when not given,
+    timeouts get `unavailable`), and `unavailable` for everything else;
+    `feature` names the feature in the log.
     """
     kind = f"{type(exc).__module__}.{type(exc).__qualname__}"
     status = http_status(exc) or "n/a"
     if is_rate_limit(exc):
         logger.warning("%s was rate-limited by the model provider (%s, status %s)", feature, kind, status)
-        return AssistantError(RATE_LIMIT_MESSAGE, HTTP_TOO_MANY_REQUESTS)
+        return AssistantError(rate_limited, HTTP_TOO_MANY_REQUESTS)
+    if timed_out is not None and is_timeout(exc):
+        logger.warning("%s timed out waiting for the model provider (%s, status %s)", feature, kind, status)
+        return AssistantError(timed_out)
     logger.error("%s request failed (%s, status %s)", feature, kind, status)
     return AssistantError(unavailable)

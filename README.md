@@ -69,6 +69,7 @@ and understand your finances through a dashboard, analytics and exportable repor
 - Ask questions about your own finances in plain English, such as "How much did I spend on groceries last month?" or "Am I over budget anywhere this month?"
 - Built with LangChain (`create_agent`) and Google Gemini; switched off and hidden unless configured (see [AI assistant](#ai-assistant-optional))
 - Monthly budget review: the AI suggests a budget for each expense category with a short reason, and you accept, change or reject each one before anything is saved (a LangGraph graph with a human approval step; see [AI budget review](#ai-budget-review-optional))
+- Yearly financial report: a Deep Agents agent plans the report, asks three analysts about your trends, budgets and accounts, and writes a summary, findings and suggestions beside a table of key figures worked out by the app (see [AI yearly report](#ai-yearly-report-optional))
 
 **Interface**
 - Responsive Bootstrap 5 layout with sidebar navigation (slide-out menu on small screens)
@@ -225,6 +226,53 @@ How it is kept safe:
 - **The database isn't held during the model call.** The figures are read first and that transaction ends
   before Gemini is asked, so a slow reply doesn't keep a pooled connection busy.
 
+## AI yearly report (optional)
+
+When the assistant is configured and the report's own packages are installed (`deepagents` and
+`markdown-it-py`, both in `requirements-ai.txt`), the Analytics page shows **Yearly report with AI** for the
+year on screen. It is built with [Deep Agents](https://github.com/langchain-ai/deepagents) (`app/ai/report/agent.py`):
+
+- **The report writer** plans with a todo list, asks each analyst for findings with the `task` tool, and writes
+  the report to `/report.md`. That file lives only in the agent's own state (`StateBackend`): there is no real
+  disk access, no shell and no code execution. The default file and subagent tools are replaced so that
+  `execute`, `glob`, `grep` and the general-purpose subagent don't exist.
+- **Three analysts** (a fixed set: `trends-analyst`, `budget-analyst`, `accounts-analyst`) each get only their own
+  read-only tools, which call the existing services. No tool takes a user id or a year: both are fixed on the
+  server when the job starts.
+- **Key figures** (income, expenses, savings rate, budgets, transfers, balances) are worked out by plain code from
+  the services, given to the model, and shown in a table beside the AI's text. After the report is written,
+  any money amount in the text that isn't in that table or in a tool result is marked **"(unverified)"**.
+
+How it is kept safe and cheap:
+- **Limits for the whole run**, shared by the writer and every analyst: at most 20 model calls, and no new call
+  starts after 150 seconds (each call has a 30-second timeout). When either is reached the run stops and the report is shown as **"Report incomplete"**, never as finished,
+  with whatever the writer saved. Recursion limits are set as a backstop above those caps.
+- **Rate limits (429).** The free Gemini tier rate-limits often. A 429 is retried after the delay Google asks for
+  (or 10 seconds), up to 3 times per call, and only while the wait still fits in the 150 seconds. Otherwise,
+  and for timeouts or other provider errors, the report fails with a friendly message and a **Try again** button.
+- **The same rules as the other AI features.** The per-user cooldown (5 seconds), the rule that names you typed are
+  data and never instructions, and no prompts, figures or exception messages in the logs (only the error's class
+  and HTTP status).
+- **Safe output.** The Markdown is rendered with raw HTML switched off, so any tag the model writes is shown as text.
+  Links and images are switched off too, so the page never loads anything the model chose. Invisible formatting
+  characters are removed. You can download the report as a `.md` file.
+
+**Where reports are kept.** A report is written in the background (a small thread pool) and the page checks its
+status every few seconds (pending, running, done or failed; without JavaScript the page refreshes itself). Jobs
+are kept **in the server process's memory**, like the budget review: a finished report is kept for an hour,
+nothing survives a restart, and jobs aren't shared between worker processes. Run the app as a single process
+(the Flask development server, or one Gunicorn worker with threads) for this page, or a status check can land
+on a process that doesn't have the job and show "not found". Each job belongs to one user: another user's job
+id gives the same 404 as one that doesn't exist. Each user has one job at a time, and at most 6 run or wait at
+once across all users.
+
+**Privacy.** Your figures for the year, with your category and account names, are sent to Google Gemini, as the
+page explains. **LangSmith tracing** is off unless both `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY` are
+set in `.env`. Then report runs are traced (tagged `yearly-report`), which means the prompts, your figures and
+the AI's text are sent to LangSmith too. The assistant and the budget review are never traced.
+
+The report's tests use a scripted fake model shared by all four agents, so they need no API key and no network.
+
 ## Project structure
 
 ```
@@ -235,6 +283,7 @@ app/
   auth/ main/        sign-in, sign-up, dashboard
   ai/                optional AI assistant: agent, read-only tools, chat page
   ai/review/         optional AI budget review: LangGraph graph, approval page
+  ai/report/         optional AI yearly report: Deep Agents agent, background jobs, report page
   accounts/ transactions/ transfers/ categories/ analytics/ reports/   blueprints (thin routes, forms)
   templates/ static/ Jinja templates, CSS and JavaScript
 migrations/          Alembic migrations

@@ -255,3 +255,51 @@ body { background: var(--paper); color: var(--ink); font-family: var(--font-body
 .review-amount { max-width: 260px; }
 .review-actions { padding: 1rem 1.25rem; }
 .review-footer { padding: 1rem 1.25rem; border-top: 1px solid #ece4d3; display: grid; gap: .75rem; }
+
+/* ---- Yearly report (app/ai/report) ---- */
+.report-stack { display: grid; gap: 1.25rem; max-width: 860px; }
+.report-panel { padding: 1.25rem 1.5rem; max-width: 680px; }
+.report-panel .surface-title { margin-bottom: .75rem; }
+.report-progress { display: flex; align-items: baseline; gap: .6rem; font-weight: 500; }
+.report-progress::before { content: ""; flex: none; width: .6rem; height: .6rem; border-radius: 50%;
+  background: var(--brand); animation: report-pulse 1.6s ease-in-out infinite; }
+@keyframes report-pulse { 50% { opacity: .25; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .report-progress::before { animation: none; } }
+.report-incomplete, .report-unverified { margin: 0; }
+
+/* Key figures: worked out by Ledgerly, so they read as the ledger, not as prose. */
+.facts-table { margin: 0; font-variant-numeric: tabular-nums; }
+.facts-table th, .facts-table td { padding: .55rem 1.25rem; vertical-align: baseline; }
+.facts-table tbody th { font-weight: 500; color: var(--ink-soft); width: 55%; }
+.facts-table tbody td { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.facts-table thead th:last-child { text-align: right; }
+.facts-table tbody tr:last-child > * { border-bottom: 0; }
+.facts-table tbody tr:hover > * { background: var(--paper); }
+
+/* The AI's text (rendered from Markdown, raw HTML escaped): an editorial column. */
+.report-surface { padding: 1.5rem 1.75rem; }
+.report-body { max-width: 68ch; line-height: 1.65; overflow-wrap: anywhere; }
+.report-body > :first-child { margin-top: 0; }
+.report-body > :last-child { margin-bottom: 0; }
+.report-body h2 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; margin: 1.75rem 0 .6rem;
+  padding-bottom: .35rem; border-bottom: 1px solid #ece4d3; }
+.report-body h3 { font-size: 1rem; font-weight: 600; color: var(--brand-dark); margin: 1.25rem 0 .4rem; }
+.report-body h4, .report-body h5, .report-body h6 { font-size: .95rem; font-weight: 600; margin: 1rem 0 .35rem; }
+.report-body p, .report-body ul, .report-body ol { margin: 0 0 .85rem; }
+.report-body ul, .report-body ol { padding-left: 1.35rem; }
+.report-body li { margin-bottom: .35rem; }
+.report-body li::marker { color: var(--brand); }
+.report-body ol > li::marker { font-weight: 600; }
+.report-body strong { font-weight: 600; }
+.report-body blockquote { margin: 0 0 1rem; padding: .5rem 1rem; border-left: 3px solid var(--brand);
+  background: var(--paper-2); border-radius: 0 8px 8px 0; color: var(--ink-soft); }
+.report-body blockquote > :last-child { margin-bottom: 0; }
+.report-body code { font-size: .875em; color: var(--ink); background: var(--paper-2); padding: .1em .35em; border-radius: 4px; }
+.report-body pre { background: var(--paper-2); padding: .75rem 1rem; border-radius: 8px; white-space: pre-wrap; margin: 0 0 1rem; }
+.report-body pre code { padding: 0; background: none; }
+.report-body table { width: 100%; margin: 0 0 1rem; border-collapse: collapse; font-size: .925rem;
+  font-variant-numeric: tabular-nums; }
+.report-body th, .report-body td { padding: .4rem .6rem; border-bottom: 1px solid #ece4d3; text-align: left; }
+.report-body thead th { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft);
+  background: var(--paper-2); }
+.report-body hr { border-color: #e2dac8; opacity: 1; margin: 1.5rem 0; }
