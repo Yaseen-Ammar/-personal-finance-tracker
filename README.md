@@ -11,8 +11,9 @@ and understand your finances through a dashboard, analytics and exportable repor
 ![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-> **Status:** Phases 1-4 are complete (authentication, accounts, transactions,
-> transfers, categories, dashboard, analytics, reports). Budget management is the
+> **Status:** Phases 1-5 are complete (authentication, accounts, transactions,
+> transfers, categories, dashboard, analytics, reports, budgets), along with the
+> optional AI features (assistant, budget review, yearly report). Hardening is the
 > next phase. See the [roadmap](#roadmap).
 
 ## Screenshots
@@ -310,6 +311,9 @@ so a new route cannot be added without authentication by forgetting a decorator.
 - [x] Phase 3: accounts, transactions, categories and transfers
 - [x] Phase 4: dashboard, analytics and reports (CSV export)
 - [x] Phase 5: monthly category budgets with progress tracking and overspending alerts
+- [x] Optional AI assistant: plain-English questions about your own finances (LangChain)
+- [x] Optional AI budget review: suggested budgets you approve line by line (LangGraph)
+- [x] Optional AI yearly report: a written review of your year with a table of key figures (Deep Agents)
 - [ ] Phase 6: hardening, login rate limiting and a custom 500 page
 - [x] Screenshots (desktop; mobile screenshots still to add)
 - [ ] Phase 7: final polish and documentation
