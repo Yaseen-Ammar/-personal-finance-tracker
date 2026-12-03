@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9ab1fe82b4a41b4e89dab8e5f3e95c4dad35b6a9bcbcf2481a81a7160d25a4cb",
+  "claims": [
+    {
+      "id": "claim_4b716c52410846a0ae5e44aa367cacf8",
+      "statement": "The report writer is a create_deep_agent whose default file and subagent middleware are replaced by a StateBackend FilesystemMiddleware limited to ls, read_file, write_file and edit_file and a SubAgentMiddleware with exactly three compiled analysts, plus TodoListMiddleware and the shared run limits.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/agent.py#L110-L135",
+          "version": "repo-lines-v1:sha256:03bd40e3740ee9ede6555acac7ff220f0a42107d13115d35a9027470b21e499f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YTdiNTNjZGMwNWRjN2FmNTc4ZGE0MzcxNmEzN2FjMDJhN2U4MTA1ZDAyOTI1M2UzODFhZTQyMmU4MTFlZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMmYyODY4YmI0MTRlOTkzNTE2NjQ4OGQzNGNiYjE4NzIzNDIzYzQ2MGJiMmY4Y2EyNTdiMGIwMTJhN2ZlOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMjY2YzkwMDJlZWE5ZWQ3NzJjZGQyZTE1MDk1ZmY2NmNkNjk5ZjYxN2Y0ZDM1MjhmYjkyOTRjM2ZjNDM1NjAifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_agent.py#L181-L215",
+          "version": "repo-lines-v1:sha256:4f903f70568f4806ff4c025d76efbeaa4be845d8c5da5c3ea8443ece1e3e8c9c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZDFjMThmYTQzNGU4ZjNlMmY0ZjkyNDVjNmMxMDJmMjk1ZTg2Y2Y4YmNlYjlhMTc3ZGM2MGJjYTdlYWNjNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMDc4NGFlY2M5ZDY2YmUyMmM3MDYxZTY1ZGZiMzdiZDliNGY2YjRlOTgyNDljMzQ4YWQ2MTI3OWM3OTcyMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNWJjNGVmM2Q5ZWE5OWYyYjZkN2MxYTgzMmYyZWM3ZmY2YTFmZGQ4OGZhYWE2NDUzZjIwMWI4NWFjMTFlMzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aab679bf00db4d1e9e6774ec68cd9495",
+      "statement": "Report tools take no user id or year: build_tools binds both on the server, runs each call in its own app context, and records every result in the run's ToolLog.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/tools.py#L186-L230",
+          "version": "repo-lines-v1:sha256:88773fd54c3bb247ad261919e0746f60f64f2a5a42b0afb6886de2c799aaa66e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYzNjNzdkZGU3MzA3MzBkMTAxNTFmY2I3MWU2YjI3ZWQ2ZjQwYzc4Njg4ZDE5ZTU4NWNjZTcwYzY5M2NkNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3OTZhYzdjY2NhMzc5ZTkzMzI3NTBhMWRhNjE2MDVmNDZlYTczYTQ1ZjVjYmY0MzZiOGI0ZWMyNmE3MzBjMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_agent.py#L233-L248",
+          "version": "repo-lines-v1:sha256:913f9fa5b75497b4c75380b3af066db4c67aabcac7fed5abed8dfbae549f8204:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NzE1Y2Y0NDY5YjBiNjlmMDRhNjAxMTgxYWVlOWZmZDhhMjkwY2M5NmU1MWRkOGFhZmVlMWIyMWJkNjU0ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhOGFiMjhhYjdiYmJjNDRlNDg4OTkyMmZkZDQxMDQ1NjY2YmYxODU1ZDExMjQ2ZmExZDI5NzVjNTkzNGYxMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMDU2MWVmNzk3MWJiMDI3ZWQyMThhYzhjMzAyMmQzZWQ0ZTRmYWNlYWIxZTNkZTcxODQwZmZmY2ZiMWY2N2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_138c45999c024a54a90d7dc3d6a66a22",
+      "statement": "One RunLimits object shared by the writer and all analysts caps the run at 20 model calls and stops new calls after 150 seconds, ending agents gracefully with jump_to end so the run is reported as incomplete rather than failing.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/agent.py#L60-L84",
+          "version": "repo-lines-v1:sha256:808d658d58aefe4ecb8eb9c56ade9bd551acf34d98dee261c8ad497919860745:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYzc1NTYwMTA4MjgyZWIzM2M2NjIzMmQ2NTRmMTRmNzgzOGVhMzZhYjlkM2NlYTNmOTJkYjRlMWM5MjEwNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YzFjNDYyZTJhMzlkNzQ3NTlmNWUxYjEyNmY3NjgzYTJiNzMwMTE4ZTE4ZjUxMjJiMDhjZWRlZWI2NTBlMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        },
+        {
+          "resource": "repo://app/ai/report/limits.py#L42-L88",
+          "version": "repo-lines-v1:sha256:6ed516c24b735979fea600cfcfbb51f570b52852855578ef2d81a2215cf28cba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MzgxMTIyZmFiNWM2M2Y2MDVhOWU5YTVjZjczMDI0ODU4ZGVlMGIwNGQ2MGRlMDJhZmQ2YjRlZWYxNGNmNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyYzFlYTljY2NmOTQ0YmZjMzk5ZWE5MGY4NWI5ZWFhZTdkZTRkN2MwODc2ODkwMGU0MjFmM2M3NTFlOTBkYTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmMjg4MmQxNTIwZmViNTQ4ZjdkZmE3YzMzYjE0ODllMmFmMGJkZGQwZWJmMDViNzgyNmU4ZWU5MWZhOTNiNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4NzFmNDM2MWI4YWQ0YjM5ZDMwZGE2MTI5ZGMxNjU4NDI4YzY2ZjQ0MDE4MzdmODc2ZTdhMDg1ZmY5ODA2MTIifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_agent.py#L301-L330",
+          "version": "repo-lines-v1:sha256:2c6dba50fa881c9e2c60e8dbd36cfcd40f7226c5fdb96a56a77a430d7103fab8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzZDcyMWQxMTgwODkwYTY4ZDJmOGIwYWVmZjQ2M2UyMzg2NmQ0MWJkZDhhZTQ4YmU0ODBlN2Y4MTgxNzI4YWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYTM5YWE0YmQ4MWNkY2Y5OTM2Y2E2NWQyOWVjYWFlZGIyMmQxZDRjN2E1NWVjZjUzZDJlNjZkYjJlOTg5Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjYjI1ZDI5OTRjYzJjODljYjhlYzkwYmFiOWVkNzNiYjgxZDZkODE5NDI0NjA5MDQ1YzhkOTY0ZjRiOGRmNzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59c8f90e996c489f88e98a799648bdb0",
+      "statement": "A rate-limited model call is retried after the provider's retry-after delay or a 10-second default, at most 3 times per call and only while the wait still fits in the run's time budget; otherwise the error propagates.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/limits.py#L90-L114",
+          "version": "repo-lines-v1:sha256:ad886ef40e324796da81cfed6325b43749079cc832139f9c0f07dc88ef7b68c4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNmVlMDYzODg3MjRkNzk4ZDQ4ZWU0Yjc5YjY0YzVkNWE5YjhhNjZkMTI3NGZkNzRjYTM0NGFlYTIyNjFiOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNzJkZDgxZTVlMTUwNmEzN2NiZjBkMzI2MGRjNzY2OWNmMDk0MzEwODhiNjFjOWYwYjhmNTIzYWU5OTE4MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5Mjk3Y2U4OGVkNTAxMWMyZTdiMWE1OTg0ZjljMWJkZDEwNmFiYmY4NTM0ZjA3YzBmOWEzODFlMGIzZWQxMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_agent.py#L332-L368",
+          "version": "repo-lines-v1:sha256:9e10cb003ea161bea2b3453ad9afd237ea52783f994e4acf7060b787adde5a7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYmMyNzZlZjExYzUxOTJjYTNjMjI1YmJiZjAzNmE2YmFmZTViZDdkZDFkZTMyYTA1MGZkZWE5MjA4NmEzNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZDdlNWI4MjE0YmM5MmU0OGVmNWU3YmMzMDdhOGJjODVmOWM0MTM1N2IzNDA2ZTVmNmRiNWEwZTFjNTAwNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY3MmQwYTVjY2NiN2Y3MzQwMTZiOGMxY2VhNjE0ZDFhMGI2NTZmZDZjODhkMWU4ZTE5NGQ0NzE0N2JhOTBjOTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_02505f047ba44145a82817e4ae10244b",
+      "statement": "The report text is taken from /report.md in the agent state, falling back to the writer's last plain message, and both paths are cleaned, flagged and assembled the same way.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/agent.py#L138-L184",
+          "version": "repo-lines-v1:sha256:ea8c90f355ab5f2c5042572b479ebe601dab36114bc8160d250d3b6a3d74ffed:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzNDZkNDIyZjM3YWNmODBlYzViZTJjNzhmMmJiM2MyYTQyMGQ2M2U0MDcyZDIzZjQ1YjJhNGJmNTU0Mzk2YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZWIxMmE5MWUxMTk0MmJhMTRjMGIyMzFjYmI1NDM3ZDllZTZjYzZlNjE1MmJiMjUwYjQzMjEwZGFmZTQyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/ai/report/runner.py#L38-L75",
+          "version": "repo-lines-v1:sha256:16bc5c7417a369dd6b142a76f1b2cd00c7da40b155581fe84436a103883de819:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzN2QzNTVjYzIwNmU5N2M5YmM4M2MyMDJmMWRiZDU0NGRmYjgwNGM5NWE3N2Y3M2IwMWFlODI2MTMxNjhhMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMjYzODk4ZGMxYmFhYjM5NDFlZDA2MDFlODc1OTdjNGQ4NTM4NDdmYjAyZTMyYzY1YmRmNWI3NzM1MjU2NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7161471d75a47ff9b8259f9b663e188",
+      "statement": "When the year has no transactions, budgets or transfers, run_report raises a nothing-to-report message with status 200 before any model call.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/facts.py#L85-L124",
+          "version": "repo-lines-v1:sha256:6947f740dd68a1df5deb0c7684c3119a64c4cd3895540e1b2d3e7c6890f3736b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNjM3ZGExYjllZmI2NWFlYWFkMzNlYjY3ZGEzYzJhMzMyM2NjMjgwOWFjZTg0OTU3YzZlMTRlMzIwNzY5ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYjliNjAwZjBlNWZmZWJlZGEyMTQ5OTk0NzkxMzFjNjIwZWVhY2JlMzMxNjFkNmJkMmIzZmM1MTg5NjJmZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyM2IxNTMzMjJkYmZmZThiNTg5ZGU3ZjM2ZTczOTUwYWYwNTEwY2YyY2U1ODk3NDg3ZTliMjZkM2NhYjNhYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0YjcwZTZmOTAxNmJiZmRkMGQ4NjQyOTQ5YzJjNTlhNzAwZDY2N2VmNTc1Y2QzMmY4YmEwZDZmZWIyMDY5OGMifQ"
+        },
+        {
+          "resource": "repo://app/ai/report/runner.py#L38-L46",
+          "version": "repo-lines-v1:sha256:f35781227746f4e16dec0e486ec91325237957618684c510388c83c7c1c8c172:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM3ZDM1NWNjMjA2ZTk3YzliYzgzYzIwMmYxZGJkNTQ0ZGZiODA0Yzk1YTc3ZjczYjAxYWU4MjYxMzE2OGExZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzNkOGRkMjhlZDZlMDIwMzc5ZGM4NzM4YjlmM2E1Y2I1ZDkwNDVjYjVjNzQ4YzI1NzgyZjQ2MjZhNjQxNjhkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGYyNjM4OThkYzFiYWFiMzk0MWVkMDYwMWU4NzU5N2M0ZDg1Mzg0N2ZiMDJlMzJjNjViZGY1Yjc3MzUyNTY1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU0MTEwMjVlYWZhMWVjZTMzNWM4OGMxMWU4ZWMxYjg0NGJkOWQ0ODI3ZjM5Y2UzZjkxNDU2Y2UxNzM0OWFjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_000a7d6eed7940018ae67689fff6bc0c",
+      "statement": "The key-figures facts are built by plain code from the analytics, budget, transfer and account services, and are given to the writer as JSON.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/facts.py#L85-L142",
+          "version": "repo-lines-v1:sha256:074e59c47527bdd125bc8691df51e78fd0a4bb7c8ef11a1a7ecde39b19b0061c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNjM3ZGExYjllZmI2NWFlYWFkMzNlYjY3ZGEzYzJhMzMyM2NjMjgwOWFjZTg0OTU3YzZlMTRlMzIwNzY5ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyM2IxNTMzMjJkYmZmZThiNTg5ZGU3ZjM2ZTczOTUwYWYwNTEwY2YyY2U1ODk3NDg3ZTliMjZkM2NhYjNhYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d81fa11d55a438495566cd940d94a97",
+      "statement": "Money amounts in the AI's text whose value is not in the facts table or any tool output are marked '(unverified)', using a locale-aware two-decimal pattern that ignores percentages and parts of longer numbers.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/runner.py#L53-L75",
+          "version": "repo-lines-v1:sha256:5fe29addffc6d8936cf1c942a2a9bcc0c7a5888e6a2d62d540f3057360c7dc6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZjEzYmYwZGE1MzU1MjNiMjAyYzY4ZjA3MzdjM2UyMGViZjY4ODQ0ODQzMDZlNTczOTc0YzQyMDc3NmRlNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZTY0NDg5Y2NkZDJhOWUyMTJjNGFlZmFmMGE5NzJmZTM4MTBkNGIzZjA0OGZmYTIwODFhMzBkOTMzY2RlOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/ai/report/verify.py#L22-L77",
+          "version": "repo-lines-v1:sha256:0d790de144b0afc495f5c1194a286e494e1521f02d78c6f4e7854bb873bf2ec7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMGRjZjFmMTJlZWMyNDVjNTM5Mzc4MDA4YWYyNTMxOGEyMDFlMmIxOWQ5MWMxM2IxOGU1MjYzMDRhNDBiNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYTgyMGM3OWQ2YTQ0MDg2MDExNjJhNTg2N2Q5ZDJiNTNlYjQ5YWJiMjVkZjZkMTdlNGZjNGI1Mzc4ZGMyYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjNTBlOGQ1MDhkMGE2M2Y5NjViMDQ3NTU2ZDM5YTU3NzkwYmNhOTJjYWJhNmFiMTBiYmM0NjExZjBhNjJkMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-03T07:06:43.479Z"
+  }
+}

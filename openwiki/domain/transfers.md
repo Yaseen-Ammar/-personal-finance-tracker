@@ -5,7 +5,7 @@ description: How Ledgerly moves money between a user's own accounts. Each transf
 tags: [transfers, accounts, locking, concurrency, domain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:47:09.626Z
+    at: 2026-12-03T07:06:43.479Z
 sources:
   - id: openwiki-source-c6bda3e537abd65962f806d8
     resource: repo://app/models/transfer.py
@@ -21,9 +21,11 @@ sources:
     resource: repo://app/transfers/routes.py
   - id: openwiki-source-6c1e992f86266c5061b1f98c
     resource: repo://tests/test_balances.py
+  - id: openwiki-source-2da112f119cbca7638e113f2
+    resource: repo://tests/test_report_facts.py
   - id: openwiki-source-38499cf88f4803fa3d994d8c
     resource: repo://tests/test_transfers.py
-generated: { by: "claude-code", at: "2026-12-02T12:47:09.626Z" }
+generated: { by: "claude-code", at: "2026-12-03T07:06:43.479Z" }
 ---
 
 # Transfers Between Accounts
@@ -91,6 +93,14 @@ Transfers have **no edit operation**. To correct one, delete it and record it ag
 
 The archived check reads the rows returned under the lock, not the `transfer.from_account` / `transfer.to_account` relationships. An earlier version checked the relationships without a lock, so a concurrent archive could slip in between the check and the commit, and a cached `Account` could hide an archive that had already happened. Locking first, with `populate_existing`, closes both gaps.
 
+## Yearly totals per route
+
+`transfer_totals(user_id, start, end)` is a read-only summary used by the optional AI yearly report (its facts table and the accounts analyst's tools; see [AI Yearly Report: Deep Agent, Tools and Limits](../ai/yearly-report-agent.md)). It groups the user's transfers dated `start` to `end` (inclusive) by `(from_account_id, to_account_id)` with `COUNT` and `SUM`, and returns frozen `TransferRoute(from_account, to_account, count, total)` values with account **names** and totals quantised to cents, **largest total first** (ties by from and to name, case-insensitively).
+
+- Every query is filtered by `user_id`, so another user's transfers and account names never appear.
+- Archived accounts are included, so a past year's figures don't change when an account is archived later.
+- It never touches balances and takes no lock: it is a plain aggregate, like the analytics queries.
+
 ## Routes and form
 
 | Route | Method | Behaviour |
@@ -117,3 +127,5 @@ The archived check reads the rows returned under the lock, not the `transfer.fro
 - **the lock statement itself** (`test_delete_locks_both_accounts_in_id_order`). Because SQLite drops `FOR UPDATE`, the test spies on `db.session.execute`, compiles each captured statement with the MySQL dialect, and asserts there is exactly one `FOR UPDATE` select on `accounts` that covers both account ids and orders by `accounts.id`.
 
 `tests/test_balances.py` checks that transfers never appear as income or expense and that the total across accounts stays the same.
+
+`tests/test_report_facts.py` covers `transfer_totals`: grouping by route within the dates (a December transfer of the previous year is left out), each user seeing only their own routes, and largest-first ordering.

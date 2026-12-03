@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: Application Architecture
-description: How the Ledgerly Flask app is assembled and layered. Covers the application factory, extension wiring, blueprint map, thin routes that call services, the ServiceError/flash convention, ownership and commit helpers, Jinja globals, and the after-request security headers.
+description: How the Ledgerly Flask app is assembled and layered. Covers the application factory, extension wiring, the blueprint map including the optional AI blueprints, thin routes that call services, the ServiceError/flash convention, ownership and commit helpers, Jinja globals, and the after-request security headers.
 tags: [architecture, flask, application-factory, blueprints, services, layering]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:10:24.700Z
+    at: 2026-12-03T07:06:43.479Z
 sources:
   - id: openwiki-source-8c81b1b875c9c2d42285e6f0
     resource: repo://app/__init__.py
@@ -13,6 +13,12 @@ sources:
     resource: repo://app/accounts/__init__.py
   - id: openwiki-source-99f4749869ce1414147ecc3e
     resource: repo://app/accounts/routes.py
+  - id: openwiki-source-a74bd8da54db11beabfd86c7
+    resource: repo://app/ai/__init__.py
+  - id: openwiki-source-25e75682e2a81b74a2c546bc
+    resource: repo://app/ai/report/routes.py
+  - id: openwiki-source-9a345745619f2fb287c1ad5c
+    resource: repo://app/ai/routes.py
   - id: openwiki-source-fadd874fd8c4ceeb8d1457b7
     resource: repo://app/extensions.py
   - id: openwiki-source-bff11afbb0300837db6cfc9f
@@ -27,12 +33,12 @@ sources:
     resource: repo://app/transactions/routes.py
   - id: openwiki-source-964f2b3bd867779c1c959041
     resource: repo://tests/test_authz.py
-generated: { by: "claude-code", at: "2026-12-02T12:10:24.700Z" }
+generated: { by: "claude-code", at: "2026-12-03T07:06:43.479Z" }
 ---
 
 # Application Architecture
 
-Ledgerly is a server-rendered Flask 3 application that stores its data in MySQL 8 through Flask-SQLAlchemy. There is no JSON API: every page is a Jinja template, and every write is an HTML form POST protected by CSRF. The code is split into three layers:
+Ledgerly is a server-rendered Flask 3 application that stores its data in MySQL 8 through Flask-SQLAlchemy. There is no public JSON API: every page is a Jinja template, and every write is an HTML form POST protected by CSRF. The only JSON response is the optional yearly report's per-user job status, which its waiting page polls. The code is split into three layers:
 
 ```
 blueprints (app/<feature>/routes.py, forms.py)   HTTP, WTForms, flash + redirect
@@ -55,8 +61,9 @@ The factory runs these steps in order:
 3. **Validate currency settings.** `validate_currency_settings()` checks `CURRENCY_CODE` and `CURRENCY_LOCALE` with Babel and writes back the normalised values. A bad value stops start-up with a clear `ConfigError` (see [Money, Validation and Currency Display](../concepts/money-and-validation.md)).
 4. **Bind the extensions.** It calls `db.init_app`, `login_manager.init_app` and `csrf.init_app`. The instances are created unbound in `app/extensions.py`, so models and blueprints can import `db` without a circular import.
 5. **Import `app.models`.** This registers every table on the metadata. It must happen before `migrate.init_app(app, db)` so Alembic autogenerate sees the whole schema (see [Data Model and Schema](data-model.md)).
-6. **Register the nine blueprints** listed below.
-7. **Install Jinja helpers, the 404 handler and the after-request hook.**
+6. **Register the twelve blueprints** listed below: the nine core features plus the three optional AI blueprints (`assistant`, `budget_review`, `yearly_report`), which are always registered.
+7. **Work out the AI feature flags.** `ai.init_app(app)` sets `ASSISTANT_ENABLED` and `REPORT_ENABLED` and creates the shared AI cooldown. It never imports LangChain, so the app starts normally without the AI packages; when a flag is off, that feature's routes are 404s (see [Optional AI Features: Gating and Shared Rules](../ai/overview.md)).
+8. **Install Jinja helpers, the 404 handler and the after-request hook.**
 
 ## Blueprint map
 
@@ -71,12 +78,15 @@ The factory runs these steps in order:
 | `budgets` | `/budgets` | `protected_blueprint` | `budget_service` | [Monthly Category Budgets](../domain/budgets.md) |
 | `analytics` | `/analytics` | `protected_blueprint` | `analytics_service`, `chart_data` | [Dashboard and Analytics](../reporting/analytics-and-dashboard.md) |
 | `reports` | `/reports` | `protected_blueprint` | `report_service` | [Reports and CSV Export](../reporting/reports-and-csv-export.md) |
+| `assistant` (optional) | `/assistant` | `protected_blueprint`, then 404 unless `ASSISTANT_ENABLED` | read-only AI tools over the services above | [AI Assistant](../ai/assistant.md) |
+| `budget_review` (optional) | `/budgets/review` | `protected_blueprint`, then 404 unless `ASSISTANT_ENABLED` | `budget_service`, `analytics_service` (via a LangGraph graph) | [AI Budget Review](../ai/budget-review.md) |
+| `yearly_report` (optional) | `/analytics/report` | `protected_blueprint`, then 404 unless `REPORT_ENABLED` | `analytics_service`, `budget_service`, `account_service`, `transfer_service` (via a deep agent) | [Yearly Report Jobs and Pages](../ai/yearly-report-jobs-and-pages.md) |
 
-Each feature package follows the same pattern. `__init__.py` creates `bp` and then imports `routes` so the routes register themselves on it. `forms.py` holds the WTForms classes, and `routes.py` holds the view functions.
+Each feature package follows the same pattern. `__init__.py` creates `bp` and then imports `routes` so the routes register themselves on it. `forms.py` holds the WTForms classes, and `routes.py` holds the view functions. The AI packages follow it too (`app/ai/`, `app/ai/review/`, `app/ai/report/`); their modules that need LangChain, LangGraph or deepagents are imported only inside a request or background job.
 
 ### `protected_blueprint`
 
-`app/forms_common.py` provides `protected_blueprint(name, import_name, **kwargs)`. It returns a `Blueprint` with a `before_request` hook wrapped in `@login_required`. Every route on a blueprint built this way requires a signed-in user, so a new route cannot accidentally go public because someone forgot a decorator. `tests/test_authz.py` walks the real URL map and asserts that every rule on the protected blueprints redirects anonymous requests to `/auth/login`. See [Access Control, Data Isolation and Hardening](../security/access-control-and-hardening.md).
+`app/forms_common.py` provides `protected_blueprint(name, import_name, **kwargs)`. It returns a `Blueprint` with a `before_request` hook wrapped in `@login_required`. Every route on a blueprint built this way requires a signed-in user, so a new route cannot accidentally go public because someone forgot a decorator. The AI blueprints add their "is this feature on?" check as a second `before_request` hook, after the login check, so a signed-out visitor is redirected to sign in even when the feature is off. `tests/test_authz.py` walks the real URL map and asserts that every rule on the protected blueprints (the seven core feature blueprints and `assistant`) redirects anonymous requests to `/auth/login`; the budget review and yearly report page tests check login for each of their routes, with the feature both on and off. See [Access Control, Data Isolation and Hardening](../security/access-control-and-hardening.md).
 
 ## Service-layer conventions
 
@@ -127,3 +137,4 @@ There is one error handler, for **404**, which renders `templates/errors/404.htm
 - How amounts and dates are validated: [Money, Validation and Currency Display](../concepts/money-and-validation.md)
 - How isolation is enforced across all layers: [Access Control, Data Isolation and Hardening](../security/access-control-and-hardening.md)
 - Templates, macros and scripts: [Templates, UI and Client Scripts](../frontend/templates-and-ui.md)
+- The optional AI features: [Optional AI Features: Gating and Shared Rules](../ai/overview.md)

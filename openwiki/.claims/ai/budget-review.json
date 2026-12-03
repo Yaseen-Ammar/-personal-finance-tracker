@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b285858b0cfc7ddd0673d056ec30f73438a3ce68f01f0554dbd4d63a14987bb7",
+  "claims": [
+    {
+      "id": "claim_155f5f3230344f82bdd525385880c84a",
+      "statement": "The budget review graph runs gather, propose, a review node that pauses with interrupt, and apply, ending early when there are no categories to review or no usable proposals.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/review/graph.py#L100-L158",
+          "version": "repo-lines-v1:sha256:d0bdad40af4640e384dc8186dfe1448d2c79eea7338a19ab6b5f6b3f1203ff44:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMmMzZGRmYjk1NmQ0MDY1MGFhYzAyOWM3NDUxMzFkYjBjN2MxODBlMWQ1M2VkNmJkNTZlYzRmZDZiMTY5YWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzOTM1NDNmYTgxMWIxNjA4ODc1NzI0NjM1OTcxMzRmNzE1OGRmOTdhNzMzNDY3ZmIyOGRmZDk3ZGM0ZDA2YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MDEyODY5ZmU5YzE4MDA1NmE1YjNmYzc3OWM2MGUwZjRmZTFlNzY5MGU1YzQ2NGQ0YzA0NjlhYjJmNzNjOGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e484b4bafbf4f7db802adf29e98dd88",
+      "statement": "The propose node rolls back the database session before calling the model and requests structured BudgetProposals output, treating an unparsable reply as invalid model output.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/review/graph.py#L104-L119",
+          "version": "repo-lines-v1:sha256:525083a5f068d6e14f5ccf2a7007532c2e2e458f41e7575dcc5abde2c460d1af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Yjc4Yjg3MDBkMTI3MjBmOGQ0ZDVkZTRmNGY3YmU0ZTczNGU5ZWFhM2M5NzUzZTgyMDZiZjJmNWU2ZTNhMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3M2VmMWU1ZjI0YWY5MDNkOTc3MzM4MDJhZWI3YjIwNmI2NWQxNTUxOGQ3YzJhZDcyNWJlYmFjMDMzYTQ0ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5YTNmNWZmZGY5OTQwYmEzYmViODkxYzM4MTI3ZjJlOGQwZTAzZDQ1MDI0OGRiY2ExYzU0MTJkNDZlMmRhOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed532fb569b6441291ee1b1f08bc940b",
+      "statement": "Model proposals are kept only when their category is one of the gathered expense categories, the amount passes validate_amount, the reason is clean and at most 160 characters, and the category was not already proposed.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/review/data.py#L111-L167",
+          "version": "repo-lines-v1:sha256:106560e96f6db33cf6ba75ded04b8114c32bbf6e573685b6c81c8ccdefb9cec5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYzRjMDhiMTVmZTA3NDVlOWM4MjU5OWI3ZWE1YmQzNTJjZTI1NTEwY2VmOTkzMTlhOWVmZmRlYTkyNDhlZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxYTgyZTgzZmIwODYxZDg1ZGVhZGQzNzUyYzM3MmYwNDdjOWUxODM4NTI0MjYxNGYyYWViNTM3OTYwNDk5NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1OWUzOTM4Y2I5OTVjNGM5MTNjMTk3ODQ3ZjE2ZmUzOTFlMmMyNTNjODE0OWRjYmVmODVhYjBjYzNmOGQ1MmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNzI5YzRiZTA0NGJhZjE1NTFmMWFjYjllZGJiYjk0NTI3OTkxYmIzYzY5NDZlODUzYjExNDRmYjViNjM1YjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_97d8b6f478ee4a17a8075768bae3e83f",
+      "statement": "Paused reviews are kept in one per-app InMemorySaver whose serializer only revives LangGraph's own types, under a thread id built from the user's id, and a stored state naming another user is ignored.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/review/graph.py#L169-L246",
+          "version": "repo-lines-v1:sha256:3c6defddd9b750c0e29d2e5b7f9bf78d2387ad4aff99b5e7b4429e26a277316f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3NmI4Yzg5ZmZjZTEwMmYwODQ4YmQ1ODFlY2QxNDM0YmE5MzMxMDA2NjJhNWUwYThjNjJmNWRhYjk1YjVlYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzOTRkMzkzY2ExYThmZjk1NWM2ODhiMDYxMzM4OGRmOGJlODBjMmQ1NWQ4MzkyZWM0MjlkMThlM2M5MjUwYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ODRiYTZjMDJhMjI5OTQ4NTgwYTI2MTU3NjRiYjE1Zjk2Y2I3ZWZhOTE5MWIwY2Y5YTYzMmQ3ZDZiZmNjMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ODU1YjIwZmI2MmRmMzc4YmI0MjQzNzc1YmRmZTViZWZjNDIwYjkxOTdlZWMwZmI1ODdlMjQ4MjU4NDFhY2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_27843c7e60a94eaa89695af0d7cb827a",
+      "statement": "Starting, loading, resuming and discarding a review run under a re-entrant per-user lock; a review for the same month is returned without calling the model again, and a review older than one hour is forgotten.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/review/graph.py#L194-L334",
+          "version": "repo-lines-v1:sha256:3fcdca44484d71b01f7c11cf17a5a2f90db8ac7ee439492539df3d674cb9bb10:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzYjEwN2U3OTM2ZTcxNDEyMzZjMDc0YTgxOGJkNWJjOTRkMDIyNmQyMjlmYTE5M2FjNjY0ZjhmZjVhZjRjZDFiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMTA0MjRiZGUzYWQ5MWZmOGRhZWE4MWE0YWE1MDRiMmZlOWQzNzkyM2Y1OTM3OTE1MmQ1NDNkN2I0ZGVhZjcxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0YjFjYzc5MTU2MWI4NGQ4M2FlYzE0ODEzZTEyOTYyNmFiNTc0N2RjYTNjZDE0MWUxNjhjMjJiYWMyNDA2MjQ0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjMjk5OTI0NDIwYmMxYmJmOTgyYzliOWIyMzA0NDIzZjIyMzI4N2QzMWZlNTk4NDEwMTJiZTU4MjAzMmVhMmY3In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_cca07ee845ff4717b7c61608b3c994c6",
+      "statement": "Approved lines are saved by save_budget_amounts, which re-checks each category and amount, skips and counts failing lines, and commits all created and updated budgets in one transaction.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/review/graph.py#L133-L136",
+          "version": "repo-lines-v1:sha256:084a989cc76b912526a69670d1981a27ba8c5f3492a0a6dbdc885453f95a6bb8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTBkNTQ1ZmUxNTQ1YjMzOTAyNDcxMDMxZjA2NmYwNmUxNzhkMjQ1YTZjYzAwYmRkZmE4MDMyYjQ2MmRkZDAxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjJkYzUyYzMzMjZlNTk0YzRmM2ZmZjc2NzU5ZjFkNmM5M2FiYmEyMDg1OGM0OWMzM2I0OTZjNTAzNDY4ODNhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQxOTlmOWY3ZGVmNDQ0NzZmZjk5NzhlODU2Y2MyZjdjNDQ3NzkyZGIwYjVhNzlkYmI5MjQzYjdmOTQyMmY3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc1NWM3MzhhY2FhZDc4ZTI4MjA2ZDAwZWJkNTY0YTJiMDY4MjFjNzM3MDgwN2VmNWVjNDI2NGM2MThkNjZlYSJ9"
+        },
+        {
+          "resource": "repo://app/services/budget_service.py#L246-L310",
+          "version": "repo-lines-v1:sha256:e534cc79825f42f7f5b63afff7f50de0e61630759b57e6b9a344c2b537d76ded:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3OGRlYmUzZmVkOGY4YzM4NzdiNjkyMjMwNTZkNTA4YTJiOWMyMmM3Mjk4ZmM2MzdjOWE0NzU0MTZjNGRlNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YTYxMGMxOGM5YzVhYmY4M2E0NTFiNzRiNTcyODJlNDI4YzVlMWZkMmE5OWFlNDU3MjBmNTdlZTcwNTk3NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2caffb9739d643869318c0a1c32143ea",
+      "statement": "The approval form has no default decision, refuses posts whose lines are not numbered in order, and takes category ids from the server's copy of the proposals rather than from the submitted form.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/review/forms.py#L14-L99",
+          "version": "repo-lines-v1:sha256:4178fa10fd8bc16a962e8edf0e7076fa32daab5df60a420b7d648bb7dad7f91e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNzcyNGUwY2M4ZjU5ZmVkY2FhNzc3NDZiYjU1NWZlNThjOGNmMzQxMWNjY2UxOTg1ZWUwMzc0MzA2YzQ0ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNTk5MDBhZDMyYzllZTg5YWE0YmJiNzVlNTU2MGE1Mjk5NzljMTQ3Mzc4MDg1ODEzMzY0NTViZjE0Yzg4ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/ai/review/routes.py#L124-L161",
+          "version": "repo-lines-v1:sha256:1eea3ed12a0d381642decbf3337bbc935655c5b8e8b2340f97af1c53ecf09bf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MzEwNzFhNGMwMzUzNjBiMzdhOTg3YjYzZGZhM2EwZjU3ZDBiZjExYzAyMGY0MmI0M2E3YTNiZDFkMGI3MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhYjkxNjYwMzFjYTljYzUwYzU4OTg0MjkzNGIwODg5NzU3OGI4OTYyODQwZGYzMDdkNjhhYTgxNmJkYzM3ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZmZlMWFlMjRiNmNlMzU4YTNiZTUyMGI2ZmViOTFkNzdjZGEyNzU2NzQ2OTRlMjk4MTJhODg2M2VkYWI3M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkODlkZjVjMmQwMjI1NzIyOWIyM2QwNWFlMTUxZTZmYWYwMWI0ZDgxY2M5NTMwN2YzZGY0YTE5N2MxN2FmZGUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-03T07:06:43.479Z"
+  }
+}

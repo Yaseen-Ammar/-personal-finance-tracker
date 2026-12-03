@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:18b2daa303369506f449e79c295d3feedacf7ee7507da9ea9792da4442336674",
+  "claims": [
+    {
+      "id": "claim_13e9121a44484577b237966a83c00d1c",
+      "statement": "ASSISTANT_ENABLED is true only when AI_MODEL is configured, GOOGLE_API_KEY is non-blank in the environment and the base AI packages can be found; REPORT_ENABLED additionally requires the deepagents and markdown_it packages.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/__init__.py#L28-L83",
+          "version": "repo-lines-v1:sha256:50e134baa6f552550aa39f534fca7b027615e8bb5afd1b191de065f8c7217c3a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZmVkODkzZjJiODM5MDA5NDRkODA2N2RlZDc2NjY1NWVjY2Q2YWRhYmFiNTUxMmQ5M2U5OTg4MzYyN2RmMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyOGIxMjc3ZmVjMDg1ZjQ0YmYxNjVmYjRhMzczMTA3ZjQ0NDU5NWRjMjlhMjk0NDg4MDA0YzBhOTQ3ZDU4YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_assistant_availability.py#L50-L99",
+          "version": "repo-lines-v1:sha256:4b0c5bebf29b922e3edc4a2d860307c6377f6a0b0f2e8319f8aa3bcd99932013:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4NmJhYzAxMTEyZDZkYjUzYTViNjU1MjEzMzNlZmMxNTUzMDA3ZDg5M2ExYmJmZTcwYWY1MjI5NGUwNTU3ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4OTYyY2Q4ZjBmNTNmMWJhNzhmZjI3MDVjZmQzMDhhM2ZkMTgyZjQ0MzAyMzY5YWNmODYwZGQxZmVhYzBmNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0M2RiMmYwZjZhNTIxZjQwNDY4MjgyN2QzNDA3NTYzYzlkNGU1ZDA5YTBlZjE1YzQyYjJiN2NmMzQ5NGIyYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b74fd3f80d440a1baf6e6c841a975eb",
+      "statement": "create_app always registers the assistant, budget review and yearly report blueprints and then calls ai.init_app to compute the AI feature flags and create the shared per-user cooldown.",
+      "evidence": [
+        {
+          "resource": "repo://app/__init__.py#L48-L67",
+          "version": "repo-lines-v1:sha256:12b67c39bfd22c73cad7a30e0679b160c991f2ce907fd9dccc59ad8bc4a448d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NWM4MWMzMjFjYWMyNjZkYmQxM2Y2NjA0MDA4NGE1NmEzZWM3Njg0ZWI3MzdlOTUyNzA3NWE2ZDM2MGQ4YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmOGYyMDI2NWE5NTEyYjgwNDIxYzlkYzNiNWIzNTU4N2Q0NmUyNWFkNmFlMTM4OTNlOWE0NWMzZDZmOTZjZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ZDE3MTZmM2FmZjA4ZmJlNTU4ZDU1NDE2ZmUwZTAxMWUyMWRhMTFmZDc1ODU0NWIxMzRhZGI4YjhmZTg1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYTAzOWU1ODkxNTllNzEzNzUxOTVmZjU2MzdkYTkzOGI2ZTlmNDZiOWI5YTcyMjMyYmI5ZmVlN2U2ZWI1NmIifQ"
+        },
+        {
+          "resource": "repo://app/ai/__init__.py#L77-L80",
+          "version": "repo-lines-v1:sha256:fdce44d30cc7ce939814622b460791056340541eed602506029132242b8d14b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VlNjY3MjNkZWQwZTUwOTc5ZTY4YWZiZjJkODkxYzI1MDJkNWI0NjFkZGUyNDYyNzNmY2VlZTIyNGJkY2E1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjE5OWM5YWM5OGRmOTBjZjNkMzBkYWRhNTVlMzEyODgzZWQ3YTRlZWE4YmYzOTM3OTg5MzE1MzM3YmZiNjA0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDkwMWY1NGZlNjc0ODhkMjA5YWJlZmJkMDM3MGJiYzA4NjNkM2E5NWVkNDk4OTcwZTZhZWIzMjc4ZjMyMDFlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjIyZDFjOGMwZmRkMThiYTI4YjUwM2IyYjZlODFlYTRiODdjNTcwOTVjYWNhYzkzMWRlMTYyODY0NjNiMjA4YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_45b3c98c8dfc4f94ab3f6e202150e890",
+      "statement": "When an AI feature is disabled its routes return 404, checked after the blueprint's login requirement, so signed-out visitors are still redirected to sign in.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/__init__.py#L62-L74",
+          "version": "repo-lines-v1:sha256:c80abe237544a9cd1b5e61a0cdf3dced799d437f02a782a3e072f72369b4fb7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzkyMjM2MGE1ODY1N2VhZTNmNDcxY2VhMDA4MjdmZTdmNGU0M2U3ZTU5NTdjMzMxMGY3MjkxOGIwZDljY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OTE3YjRkODZhYTY4MDAyM2QxNDZlMGVhODRkYmY4NDk2ZThkYzY0NTQ0Y2VkNDQ1NGM2ZWFjMmEyZGRkZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxM2MwYzBhZDY5NjA4YmI4OGY4ZWEzNjlhNjZmYzhkMTMwZmI3OTdjZThkNTZiZTViM2QxMmRhNWZlMGZmNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkYWE0YWEwMGM2NDAwZGZkZGNjNDI1ZDM4YjAxYjczMGM4OWEyMmExMTQ0MmEzNGU1NDNjZThhYTRiZmRjZTQifQ"
+        },
+        {
+          "resource": "repo://tests/test_assistant_availability.py#L119-L132",
+          "version": "repo-lines-v1:sha256:6c557197b3154fcf765baa58bc2546352fafd46390f6957ee92c3380225d96b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMzcyODc4Mjk1ZmUwMDJjZmUyOTFkYTAyODMwZDI5NmFhNTI4Y2M5NTdlNTE3MDdiZTljNTU5ODhhNThjYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkMzU2ZjgxMGE4OTVhZWM3MzRkZTY5ODUwMmM0ZmNkYjE4NjJiN2VhN2FjOWJkM2JjMzhjZTNjNDUxNDdiMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlNmMyNjNmYTNmM2MzMmQzYjZmYTdiNmQ5MTJhMjQzMzk5M2FlNGI0MTE2NDRiYjVhMzRiODQ0M2EyMDMzMjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38aad42f88b749aa8dd6e87c9cffa68c",
+      "statement": "A subprocess test runs the app with every AI package blocked from import and verifies that the main pages work, every AI route is a 404 and no AI package was imported.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_assistant_availability.py#L168-L233",
+          "version": "repo-lines-v1:sha256:514a8a0bb492859b97e83cc6d3890a64a22d183d807b3336db7573cdf0339f04:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMDVjMGZkZmE2NjYyMjk3ZDBlMDJlODc1NDMxNWEzZDNmMGU0MDgzYTAzMTBmZjJiNWIwMDgxZjY1NDcyMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDRmYmI0OTZkNzExN2NjY2ZkNDc0YzAxM2U3OTk3NjBhYTYxM2QyNWM0OGE2MzY4YjJhOWUzNDhlM2MzOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNWVlMjM1MDVlNDM3NjVmM2RlYWExZDQ3YmZjMDE3NzkxNmM4NDc0MzQ2MGMyODFjZTQ4NDI3OWY4NjcxOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e79b85d8a75449484b6bb34898fa8de",
+      "statement": "from_exception maps provider and tool failures to friendly per-feature messages and logs only the exception class and HTTP status, never the exception message.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/errors.py#L206-L233",
+          "version": "repo-lines-v1:sha256:afb297128551f62bafba5179fdfb18e19a24b9909f4a652e1b4e5acdbb60396f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZjUwOTY3OGFkNWY0NWJiZDkwNjcwMzNmYTBkMmNhNDA3YmU1ZTdlNzJhNTQ1Njc0ZGE1MTkxNzQ2ZTZkNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyYmI4OTM3ZWExOWE4MDkyNTBjMWYxY2JlOTg1ZWEwOTRkZGQxMDgzZmY1MDRjYzZlYjFmZDhlMGQzZmU1MWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhOTk5YmViYmQ5OTMzOWEwYjExODQ3OWU5OTBjNmFmZDBkYjE5NGJlMTQxNTljNzM1MDBkZTE5NmZmODI3YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69649de2aac740fe9598ae9261d77a24",
+      "statement": "Rate-limit, timeout and retry-after detection walk the exception's cause and context chain; retry_after_seconds reads a Retry-After header, then Google's RetryInfo retryDelay, then a 'retry in Ns' message, and returns None when no delay can be read.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/errors.py#L109-L204",
+          "version": "repo-lines-v1:sha256:efd2ec79b0cf9006996592c33f0e0bb84600d57d0c0fcad7d9c65c7217365133:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZTdkYTY2NTUzMDRkMjA1ZDZjZGVmOWRkNGY5NjY4OWZjYmI1NjRmYjVhMDMzNWEyMDY1NTcwYjg1NjJjZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ODI2NjM2YWFlZjk2NjBkZDk5ZjFkN2U5MDM4NDEwMjcyMTAxY2ZiOWMyZDMyZTdlZGU3OGViNTVmYjg3NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmNGE0NTYzY2U3ZDAzNTA1NDk2ZDExYmYxYWY5OGRmY2UwNjMzOWQ0MTMwZmFmOGIwM2RlY2VjYTg4MTVkYmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_615b8b3969ce4604b8dcfde407253b4b",
+      "statement": "The yearly report enables LangSmith tracing only when LANGSMITH_TRACING is truthy and LANGSMITH_API_KEY is non-blank, while the assistant and budget review always run with tracing disabled.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/agent.py#L124-L129",
+          "version": "repo-lines-v1:sha256:b6aeadfacefc9e34723449f650b1fcd1b2342a3edb73e8092b742769b715aab5:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYyMzUyZmI5NTc4OWQxYWE2MmY2Nzk2OWY5NDhkZjY0MTU5ODM2NDVkYmEwYTYyYWZhNWZlNjgzOGUwN2NiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmRlY2FjY2U5NGNiN2E0MTNkOGZlZDU1ZjgxMjA3ZTFkMzI2M2Y4M2RlMzc2MDMwNTlhZGY1N2U3ZDgxMzM0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjMwNDcyMWYxZTkxYmY4ZmQ0Njk4YWY4OGZiMjM0ZjdiODgwYjgzMmE4NWMxNWYyODVhMzY4N2I1MGZmMzI1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg2MzcwZmQxMjU0ZWE1OTk2ZjVkZmIwNzJjZDViYWNlMzIxMzFkZWRkNDI3YTA2NTYzZDBkMjM1MTM2YWFmNSJ9"
+        },
+        {
+          "resource": "repo://app/ai/report/agent.py#L99-L103",
+          "version": "repo-lines-v1:sha256:a03252f7eb9f80e3f30ccbdd53f957fe45f21c98155fcae5b4ef83cb23c52451:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJhY2FlOWZmNmQ5OGU4YjRiOTI0ZjlkYjhmODgyYWQxNTE2YWY4MDQyMGM3MGY3NDM0NDQ3NGI1MTY1ZTAwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGE0NGVhM2FjNzVlNjkxNjNkOGI5MjA1M2YwMDc4ZWI2NjFiMGNmNGY3OTEzZThmNjUyNDZiOGVmNzk2ZTdmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTQ3ZjljNDc2YWIwN2RkODhhYmEzYTAzMWQ0YWZkY2RlNGRiNTczZGQ4NzFhOGQzN2VkYzM1NTJmYjU3NDkyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE1NjhmZDc4ZjFlNGI0ZDM3NzhjMWUyNzU4YzM5ZjIzMmYzNWRkMmFhM2FkOGUyMGE1YWNlYWUyOWRlOGVhNCJ9"
+        },
+        {
+          "resource": "repo://app/ai/review/graph.py#L219-L223",
+          "version": "repo-lines-v1:sha256:7e849c81e4e8db5b3456ed5ba373c192902bc3c9081637e911d8da0e6fcf0ce6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg1MjIyZTI4NGQ4M2NhYWJhZTAyYWQyM2M4YzQ0NjQyMzZjZDFkM2FlMDE3OGE4OWY0NjhmNGVjNWE0NzE0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjAzOWVhNWRhYWU4NGNmMjA4NmZkNTU0NmUyMmYxMjY3MjVjYWM3NGRjZTYxN2ExOTJhOTIyZGQ0OGVkMDljYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZiZDAwOTMxNGJjMjcwODQxNjczNGEwMmFlNWZmMzlhMWU0OGEwNTBiZTkxZjQzYjJmYWE5MjAwMmM2MmJmYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzg4ZWZlOGQyMTMyZWM5ODczZGJiNWRlMTJmMGQ4YTEzZmVjYjFiNTU5OGYwYmViY2RiZGE2ZWExNzc2YTYyMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c42cd5cdc814d58a66483a03c6411d2",
+      "statement": "The assistant, budget review and yearly report share one in-memory per-user cooldown of 5 seconds, and a refused attempt does not extend the wait.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/cooldown.py#L11-L39",
+          "version": "repo-lines-v1:sha256:320877f523980b9940605e83a1f45dcfe3aca297a952be91cb09a461d76a49d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNzM2NzU2YTA2YTdhOTVmZjNiMWE4MTk1MTgyMTk2ODRkYmZjYWRjNDEyZGQxYmFmMGQ2NWQ3NzhlMGZhNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5ZTFiYjg0MjkwYTUyNWFhOTZhNzRlOGNmYzc4YmYwZWJlOWQwM2JjYzQyMTViYzZjN2UyNTUyMGJmNDNlNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://config.py#L66-L70",
+          "version": "repo-lines-v1:sha256:a6b4804270781a224b5c07d8195239b9007db01434d9aaceba6131c29ff875d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDllZjNmMzA5ODE4M2ExZmE4ZWQ5ZDc2ZTZiYzM5ZjE4NmRiN2JmYjcxOTY2ZTFjM2U3MDk3NjYxNmIwNDUxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc0YjViMGZiZWQzNGRlZGIwMTFkMTA2NmQzMGJiZTc0YzY4ZDQ4YzMxYTBhMTE0NWE4MjQ0ZjcxMjMyNzVlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJmNWU3NDYwYWE3NmM5OTI4YzIwZmUwNmNmZDA0MzA0ZjJlMzFjN2ZiNjFkNmZmYTU0NWNmMGM0Nzk1N2VlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg2NzU4NzNkODQ4MzAzMWM1ZDg3Mzc5NDE2YWJjYzMyMTlkNGZmODNhNjcwNDgzZTkzMDk5ODBkOWIyOTVlMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-03T07:06:43.479Z"
+  }
+}

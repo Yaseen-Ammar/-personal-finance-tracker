@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:15de0e235c47ce5e8a33007f4d01c134998a024625e324407a879443b99ab3d8",
+  "pageVersion": "sha256:50c5c0c642c14b30cf6d9019bd48f158fac397e8be37e35d1c3a6668e43020b7",
   "claims": [
     {
       "id": "claim_200add46adb74ab087105faad8032dec",
@@ -15,7 +15,7 @@
           "version": "repo-lines-v1:sha256:f8c95e28a4352427770fbb4312b6ebf17cb0a0bd5c5acdbf57b473b129d3ea74:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzODI3Yjk4MmJhN2I0MWFiYmFjNjY1ZGFjNzdkYmFlYzRlZWZiYmQ4ZDU1YmNlY2ZhOTcwOTM0MWMwNjQ0MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4MWQ1OTE3YTkyYmNkZTY0NTZjMjljYzJkYjZmM2M3YWMxMDI1YzY1NzVkMjliMmRlMTA0Yzg2ZWNmOGFiNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMTk0YjU5NWE0MDA1NmM1YWZiYTA0ZDAwZjQ0NmNjYjNiMGRkMzJiMWY4OTMxODVjMTg0ODM0YTNmZTc0NTkifQ"
         },
         {
-          "resource": "repo://config.py#L67-L69",
+          "resource": "repo://config.py#L72-L74",
           "version": "repo-lines-v1:sha256:9319be6e837209060c8dd9a4b0ff4aeaa2854d36da762d28ff3f7e0aee11561e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFhYmNkMGNjNjkxM2Q0ZjUxZWIyMWU0ZjVhZmMyZTkwZjg2ZDM2YTQ1MGJiNDJjYjA1YzZmM2UwZDcwNmY4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU3NWQ3NTY5MjJlMWIyOGFhYmJmOTRkOTY4N2EzOWNhYjE3OTVmOTRlOTMxMmU2MWQ0Yjk2Zjc5Y2NmZmFmZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFmZTE2MDk4YzViMzMxOTlhN2Y1MjBmMjgxYTFkNjFlMjJiOWU5ZjM2NzZmZWYxMWNmOWVmNzAwNTQzZmFlOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNhYWUwMzhlMzg3OGMzYmZkYTJlNzI2MDZlMzc5YThiMGU4NTVkYjcwNjkzNTczZjliNzJhNWRlYzU5ZDk2MSJ9"
         },
         {
@@ -43,8 +43,8 @@
       "statement": "ProductionConfig sets DEBUG False and secure session and remember cookies (requiring HTTPS); the base config uses HttpOnly, SameSite=Lax cookies, CSRF on, scrypt hashing and MySQL pool pre-ping with 280-second recycling.",
       "evidence": [
         {
-          "resource": "repo://config.py#L48-L79",
-          "version": "repo-lines-v1:sha256:12c670e669484ab905b1398f387cc32a6e23f25468131f5126ac14d840f972e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYzZiMDFlMmNkMDU2OTQ5ODEzYTg0ZGY2NWVjZTIzNTU5Y2ZlNWRiNDdiNjY2ZDA2ZWUxMzc1ZDIxY2IwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3Nzk3OWZjMjgxODFmMTExNDcxZDAxYzEzZDUyZjljNmZjOTRhOWFlYmRlN2UyNDc1NDM3ZDQ5YzBiOTc5NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3YTNjOTJjNmRlZmViOWI0NjY5ZmY4NzQyNjcyMzczZTdiNTg4YjZjNjBlZjQ4N2M0NDgzMjM3NjY3YTQ4NTgifQ"
+          "resource": "repo://config.py#L48-L85",
+          "version": "repo-lines-v1:sha256:3c4ba51a43ee18d579cd1bc7bc796463dfa8079c98a7984a63c1f6d8f3440f75:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYzZiMDFlMmNkMDU2OTQ5ODEzYTg0ZGY2NWVjZTIzNTU5Y2ZlNWRiNDdiNjY2ZDA2ZWUxMzc1ZDIxY2IwMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMGQzMTFmMGYxMjFmNWY5ZjJjODBmMTg1MzVmNzdkOTAxZjAwNDFlMWViMTZiMWY2MjZmZTE0YzNkZTU2M2EifQ"
         },
         {
           "resource": "repo://tests/test_config.py#L55-L59",
@@ -54,11 +54,11 @@
     },
     {
       "id": "claim_8e0dd86c601549b0bee6a3258f8ef673",
-      "statement": "TestingConfig disables CSRF, uses a cheap pbkdf2 hash, fixes currency to USD/en_US and uses an in-memory SQLite database.",
+      "statement": "TestingConfig disables CSRF, uses a cheap pbkdf2 hash, fixes currency to USD/en_US, clears AI_MODEL so tests never reach a real model, and uses an in-memory SQLite database.",
       "evidence": [
         {
-          "resource": "repo://config.py#L82-L91",
-          "version": "repo-lines-v1:sha256:34843e9f3bf91aff31b033d7858297bfc5b694a205488014155162d5752a8ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
+          "resource": "repo://config.py#L87-L98",
+          "version": "repo-lines-v1:sha256:6087d4c6f020d4806ff5b48e30a33abe87727f804fda0c9e60a460d69578bb53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
         },
         {
           "resource": "repo://tests/test_config.py#L46-L52",
@@ -75,7 +75,7 @@
           "version": "repo-lines-v1:sha256:219d64549d35b4751e68ad03e3d305cbf45e8234786417e26410012f9969a0c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg4OGViN2VmYWE5OWE5MTQyYmE2OWQ0MGQ2YWU3NzU5MDZmMDlhOTJiNmQ3NjljMTI2YmJiYjcyOTBiNmM3YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzMWFjZjJiYTI3ZGIxMjhmMGM3MzUzNmFlYWM4MWM2NDdjODBiYmRlNGM5OGVlMDA1ODk3YmIxMTI4NDJkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjQ1ZWQ1NDRkZTBhYWVmMWQ2M2MwYmQ4ZDg5OTcxNmQ4NWNmMDhjNDMwMzU2MGQ2N2UzNjkyZTExYzQwYmZmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTYzMzVkZDBkMmZmZWU2YjRmNmQwZmJjZjVhYTFmOTcyZGI5MzkzYmE0OTgzNmU2NWI1MWY1ZjQxZWEwMjNmMiJ9"
         },
         {
-          "resource": "repo://config.py#L94-L98",
+          "resource": "repo://config.py#L101-L105",
           "version": "repo-lines-v1:sha256:4c83e30a0d888bb084448444dfaff9018f6f115de0650894ea07acaa822d10da:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmMwYTA0ODMzOGVkYTU3MDVkZTRhNWU5MTBlNDZiM2FkNTBhYWM4NjZkZDg5ZjI2M2I4MTZlODY3OWNmOWU2OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWE2ODI2MDVlZjZlNjlkZDlmYTFhMWJhZjk2OWQ3OTlkMTBiNmM3OWE2MDJlZTQxNGE0NjBiNzNiYzFlNDJkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
@@ -117,10 +117,34 @@
           "version": "repo-lines-v1:sha256:cd8d15d0bc134d618383995f6df143c827a65ad1f995c0b1d6c9a4f8ffc07ca2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmN2ZjN2FjMDI5NWNjMmMzOWJmYmQxNTMyZTdmYzBlNDJjZWE4Njk4Njk1MGE2NDFlYTViMWIyZmI4MzIxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MjM5YWFkZWJmOWE5YjEwNWUyZWZlY2NhMzEyOWY5MTk4MDY3OTkzNDE4NTI5ZGRjODExN2Q0MTk5N2I3ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0YWE5MTVkYTFmOTM3YzQ1MDBmNGM3Y2ZlNzc4NzZlMjlhMDdlZTRhZjViODQ4ODVhYmM5NDUzYzg0NjgyY2UifQ"
         }
       ]
+    },
+    {
+      "id": "claim_7bbe96d683d942558f9c82aae4e387fa",
+      "statement": "The optional AI features are configured through AI_MODEL in the config and GOOGLE_API_KEY in the environment, with a 5-second per-user cooldown; the key is deliberately not copied into the app config.",
+      "evidence": [
+        {
+          "resource": "repo://.env.example#L16-L30",
+          "version": "repo-lines-v1:sha256:7f02a472da6d727b101e6d4ce59bca67abcd52b1363f3f7e209164ca11513028:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NTFhMWIwZmRiZGYzYTFiZGY2YzliYmI5YjA1Mjg0NDgyZjExNDNiM2QwMzhhZDQ3NTQ4YjFiZDg1NGFiMDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYjZjZGNjNzU3YmUwOTVlODkwMGYxOWNiNzQ2NWRhYWI4ZGUxOWM1YmQ2ODcwYjY3YTQ0NTQyNzBjM2NmZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM4ZmYyY2UyYjQ2NzBjNmRjY2YwZjZhZWVjOTNlNDY3ODk5MmFjMGZhMjEyNjY2ZDBjNDk3ODY5YjMwMWRlNGYifQ"
+        },
+        {
+          "resource": "repo://config.py#L66-L70",
+          "version": "repo-lines-v1:sha256:a6b4804270781a224b5c07d8195239b9007db01434d9aaceba6131c29ff875d0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDllZjNmMzA5ODE4M2ExZmE4ZWQ5ZDc2ZTZiYzM5ZjE4NmRiN2JmYjcxOTY2ZTFjM2U3MDk3NjYxNmIwNDUxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc0YjViMGZiZWQzNGRlZGIwMTFkMTA2NmQzMGJiZTc0YzY4ZDQ4YzMxYTBhMTE0NWE4MjQ0ZjcxMjMyNzVlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJmNWU3NDYwYWE3NmM5OTI4YzIwZmUwNmNmZDA0MzA0ZjJlMzFjN2ZiNjFkNmZmYTU0NWNmMGM0Nzk1N2VlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTg2NzU4NzNkODQ4MzAzMWM1ZDg3Mzc5NDE2YWJjYzMyMTlkNGZmODNhNjcwNDgzZTkzMDk5ODBkOWIyOTVlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1fa22f25e2b8433782dfe67f66fdbbdb",
+      "statement": "requirements-ai.txt holds the optional AI packages, with deepagents and markdown-it-py listed separately as needed only by the yearly report.",
+      "evidence": [
+        {
+          "resource": "repo://requirements-ai.txt",
+          "version": "repo-file-v1:sha256:cb712e2f2818b919abd38378239f84967295571031040cab4d39e0d36f938b82"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-03T07:06:43.479Z"
   }
 }

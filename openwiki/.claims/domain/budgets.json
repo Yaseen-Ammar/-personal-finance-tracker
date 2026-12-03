@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9e9b2f530ba366a1e2c945401c35af882a3ea82ae0306f4bf13df74feafeb2cd",
+  "pageVersion": "sha256:9ddbd787665dd5f44551d817b12656978323ae31ac8b3b145447fcb4859b46ec",
   "claims": [
     {
       "id": "claim_e716a42febb8421b8e5419052f02d845",
@@ -11,11 +11,11 @@
           "version": "repo-lines-v1:sha256:94da31c33fab9f712b2b9f35a74ba1dc7f1297074f4ffd02910f59c7690bdfc2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkyOTJkMmVjNWY4OWYwNjFhZDc1MzEzOWM5YTZlNTdhZTNhNTU4NDk3YjI2MmViZWY2OGVhMzAwYWUxYjAxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2NiYjc2YTNkMmJmYWRmOTBiMzJjOTE2NjE3YWY0NTUzMDkxN2NjZjRhMDhiOGU0NWZlMTZjODU0Y2UwMmE5YyJ9"
         },
         {
-          "resource": "repo://app/services/budget_service.py#L125-L149",
+          "resource": "repo://app/services/budget_service.py#L126-L150",
           "version": "repo-lines-v1:sha256:b16a573d28652ce6a9b4e7df8ac7ddbac11064540899b46e4b4b59fe3d5491d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzODc5YzZmYmVlMzAxN2NjYTEzOTVjNzQxYmNjZDBlYjc1NGViNTc4NTZlZWQyNDBiYmIwOGUzNjMwMGM3MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlM2E1YjExNDIzNTM1YTJiOGU4ZjFlZGY0ZmE1NDQwNjMzYWI0NTIxNmZlN2Y2MGNjZDdmZTc5NDQ1MzFjZjIifQ"
         },
         {
-          "resource": "repo://tests/test_budget_service.py#L116-L130",
+          "resource": "repo://tests/test_budget_service.py#L118-L132",
           "version": "repo-lines-v1:sha256:e79c26117727b73c12bbca334cdb066acc74cc7c502c5f39d934ecf1907d1c50:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwYjk4ZGNiYzRlNDExYjUxZjIwYzBmMTkyZjkzNTYwNDgzNDVlN2VmZWZlOWFlNGJkMmNhMTQ0YzQ1Y2UyMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MDQxMzZhYWFlYWE4YWI2YmQ5M2JhN2RjMjQ2NzE4OGNhYzE4MDJhMjlhZmYxZDAzOGY2NzViYmI4ZjJkMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwYWFjMjE5MzIyZTdmZjA5MjhiZTg3MWQzNzhkNzIxNDM3MmU1ZTcwN2Q0N2M4YzA3NmNhZTE5YWMyNGFiODUifQ"
         }
       ]
@@ -25,15 +25,15 @@
       "statement": "Budget status is OVER when spent exceeds the limit, WARNING when spent*100 >= limit*80, otherwise OK, using exact Decimal comparison; spending exactly the limit is WARNING, not OVER.",
       "evidence": [
         {
-          "resource": "repo://app/services/budget_service.py#L26-L26",
+          "resource": "repo://app/services/budget_service.py#L27-L27",
           "version": "repo-lines-v1:sha256:f26337e4c0ec6d755f26079c63e6711a108e09a8dca8ca6a30583333f19cee64:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI2MzM3ZTRjMGVjNmQ3NTVmMjYwNzljNjNlNjcxMWExMDhlMDlhOGRjYThjYTZhMzA1ODMzMzNmMTljZWU2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI2MzM3ZTRjMGVjNmQ3NTVmMjYwNzljNjNlNjcxMWExMDhlMDlhOGRjYThjYTZhMzA1ODMzMzNmMTljZWU2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDIxYWZjYWY5OWQzZmVkMmExY2MyN2MxMmQxNjFjN2JiMWNhZGYwNDZlODUyOGJlMjQwMDk3ZGZjZjIzZGJiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmFjYmU4OTA5MTNmZDk1M2I3MzExZGFkNGQ5NWMwNzI3NjE5MmZmM2M4OWZlZDYwNmM1YTk0OWQ5MTU3MTQxMSJ9"
         },
         {
-          "resource": "repo://app/services/budget_service.py#L67-L73",
+          "resource": "repo://app/services/budget_service.py#L68-L74",
           "version": "repo-lines-v1:sha256:e1839d72a723528f42c2f4eca31678dbc930a16e12fc8a6e4dc2dd6c602515c2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNkMDBjZjI3MDk2NGQ0NGExM2RmYWM4NzUyYjA5ZmNjNDM1YjBmMTliMzE2YWJjZjgxYTdhYTY0YmIxMjJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg2NGJlMjE3ZDhmZTkzOTU1OGQ3Mjk1NGNjNTg3MTdmMTczNWVhOThhN2IxNWZmNzdiZmUxYTRjNjJhYjIyNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDc5NDg4N2U5OTk5OTM1MjQ5YzJjN2M2MWU3ODAxNzExY2I3OWE0MWZlMjQ5MDU2NGMzYWY3NmIzMjEzMDVmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
         },
         {
-          "resource": "repo://tests/test_budget_service.py#L141-L158",
+          "resource": "repo://tests/test_budget_service.py#L143-L160",
           "version": "repo-lines-v1:sha256:cf578f92f5a8b96c7ece33aa1a3bfbfe97fe41639edf23167bca8cf76f8853de:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMzQyNmVkYjZmNWUwMGE5NzMzZGY3ZWZhYmIzOTNlYjFhMThhMmM2MTVjYmI2NDE4MWU0NDYzZDhjZTc0YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNGUwYjc5YjZhODMxNDZjZjU0MGExNzIzN2MyZDM4YjFkOTViOTFhNzFhOWYwOTQ2ZWNhNDY5NjAxOWFjMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiZWM3Mzc3OTI4YmM5MzEwMGUyMTdiNjNjYWNjNzU2YWVjMTMzNWQzM2YxYzdjY2U3NDNkZjAzZDQ4YWFlYWIifQ"
         }
       ]
@@ -43,11 +43,11 @@
       "statement": "BudgetLine.percent is rounded down to 0.1 so near-limit usage is never displayed as 100%, and bar_width caps the progress bar at 100 while the label keeps the real percentage.",
       "evidence": [
         {
-          "resource": "repo://app/services/budget_service.py#L58-L65",
+          "resource": "repo://app/services/budget_service.py#L59-L66",
           "version": "repo-lines-v1:sha256:c1ce1399ef375d1ceb785cb5a7472385d152074a0c8741eba84951f37086e0e2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNkMDBjZjI3MDk2NGQ0NGExM2RmYWM4NzUyYjA5ZmNjNDM1YjBmMTliMzE2YWJjZjgxYTdhYTY0YmIxMjJkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg5MWU0NGY1MjZjZjNkMDcyZWU1NjhkNWE2MTNlYmNiYWM0Y2ZhMzI1YTQwYmVkM2IwY2FlNDAwMTczMTAxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYwNDI4MGJiYmFlZmUwYjkzM2VlZTQ3ZDcxODE3N2FjMmMwYjEwM2RjNTVkNDhlNzhmNTc0OTU3MmM3NzIwNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTY1YjJiZjY3ZGE4Y2RmNjNhMzE3MDlmNmI2NDZmYjM4ZGViOTk5MmM0MzIyYTM3NTVkYjRhN2FlMWJkZTUwZSJ9"
         },
         {
-          "resource": "repo://tests/test_budget_service.py#L163-L167",
+          "resource": "repo://tests/test_budget_service.py#L165-L169",
           "version": "repo-lines-v1:sha256:07c42cca4c4f47aaf4c667a9511d49bca94c4e7cde6f407f5b8ed3c79ee8d773:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZhMjU0M2I3YjVjZGJmYjA3ZTc5MzgzZTg0MDY2Mzk4NjJhYjc3YjAxNDUzOTljNTE2MTkyZDkzZjllOTU1YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNhOWExMmFlYzI0OTI2NDZhNGNmOTkyYmYwZjYxMGY5NTU1MWE2NjhlYzQzYjRlMjAxZDc5ZGQ0YjM0YWRjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2JiNDUzZjA1MjBjYmZjMjBmMzBkNzYwMzdhMWI1OGQ5MDY4NzcwODIzY2Y3ODM2MmQ3MDY0NzQ4OGFlZDY5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGNkYWRkNGM2NTFmNjUwZDJiZjM0ZTEyZjkyNzk2ZGNlMDVlNjdlY2YzNjhkODlkZDAwZDZiNTY5Y2M0YWVjMiJ9"
         }
       ]
@@ -57,15 +57,15 @@
       "statement": "Budget lines in a summary are ordered most-at-risk first: by status severity, then percentage used descending, then category name; the summary also lists unbudgeted expense categories with spending and counts copyable previous-month budgets.",
       "evidence": [
         {
-          "resource": "repo://app/services/budget_service.py#L139-L149",
+          "resource": "repo://app/services/budget_service.py#L140-L150",
           "version": "repo-lines-v1:sha256:cc55b299397f10bee61bdb8d4574b26807a5e93a23695cbfcb791e48d70c28e3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ZTBhZmY3NmQ5ZDc5ZjY0N2E3NzIwNjJhZTgxMjEwZDBjMWY3MjQ4MzhiOTVlMjEzNzNjN2ExNThmOTM0ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1YzcxZmNlMzhkYWQ3MzY3MzM5ZDhkYTk5M2YwMzYyZjYzYWFiMDNiODViYTVjYjlkMDlkM2FkYTZmMGJmN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlM2E1YjExNDIzNTM1YTJiOGU4ZjFlZGY0ZmE1NDQwNjMzYWI0NTIxNmZlN2Y2MGNjZDdmZTc5NDQ1MzFjZjIifQ"
         },
         {
-          "resource": "repo://app/services/budget_service.py#L36-L36",
+          "resource": "repo://app/services/budget_service.py#L37-L37",
           "version": "repo-lines-v1:sha256:c156caa29b11f93b56b9ce3326411bc89ea53fb26786f186fd57cdcdd978af8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE1NmNhYTI5YjExZjkzYjU2YjljZTMzMjY0MTFiYzg5ZWE1M2ZiMjY3ODZmMTg2ZmQ1N2NkY2RkOTc4YWY4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE1NmNhYTI5YjExZjkzYjU2YjljZTMzMjY0MTFiYzg5ZWE1M2ZiMjY3ODZmMTg2ZmQ1N2NkY2RkOTc4YWY4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTNiZmQ4YWRhMWY4ZWQ5ZTI0M2EwNmFlMzMwMDEwYzc2MzAyZmI5OTJkOTk0Yzk1YTgxOGI2ZDlhYTI5NGY1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
         },
         {
-          "resource": "repo://app/services/budget_service.py#L76-L113",
+          "resource": "repo://app/services/budget_service.py#L77-L114",
           "version": "repo-lines-v1:sha256:87678546fdcd05c54e813406566c3cf036c81cf27173ce650190ce23defab084:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMDExOTZmOGZlNGJlY2Q0YjFmY2JlNGNmZGM0NDNlNDExMjNlNDcyNDk3YmRjOTY0NDZkOGZjNDI2NTNmOTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMGJlMzM1MzAwMjU5YWU0YjMyNjgwZTE3ZWU5YmU5YWNkOWE2ZTU1NjNhZTA1ZjlmNmRiYTlkZGNiNTlmNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkM2ZmOTBjYjg4ZTI4NzAxM2IyZGYxN2I2N2Y5NWIwNDFmYTQzZjQ3NWVhNmMyNjM2MDc2NzQzMzJhOTNhZDcifQ"
         }
       ]
@@ -75,11 +75,11 @@
       "statement": "create_budget accepts only the user's own expense categories, rejects months outside 2000..next year, and refuses a second budget for the same category and month.",
       "evidence": [
         {
-          "resource": "repo://app/services/budget_service.py#L169-L193",
+          "resource": "repo://app/services/budget_service.py#L170-L194",
           "version": "repo-lines-v1:sha256:bd785b24ea3bf4fa890f5ccade5ccb45e23587c1c986dbed3fb187dadc61d011:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNjczZmVkN2VmNjlhNzNlNjc3OGVhMDk2MTE0YmE0YWE0ODIzOTk2NjNlMGE5YjFjOTJlY2ExNTE5MDc3NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MjkwYzYzMDQ3MTQ4MWY0YjllMjM1MjNhOWE5ODM4MTJiYzg1Y2I1NjY5YTYxZGIzODM5YjhiNDRlY2FhOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNGIyOGQ4OGVhZGI4MzUwZDc5NzJhNmMyODM4ODJhNzU3NzA5OGY3NDFjYjBlZGFiNWEyNzZhYzYwYmJiMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMTdhYmY1NTMxMDMxZjY2OGRlZWZjZmQyN2IzYTk3YTFkMzNmZTc4YzRjNjRlMTRlY2UxYTY5NmI5ZjQ0ZjkifQ"
         },
         {
-          "resource": "repo://tests/test_budget_service.py#L61-L87",
+          "resource": "repo://tests/test_budget_service.py#L63-L89",
           "version": "repo-lines-v1:sha256:95c88322c9421c806ed0fc850c115b8d4365707c95f050c5655a7e4aaf15f6aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhOGQwNWM4YTg2ZGUzYWRiYmU5Nzk5OTk2MDkxMTc2OWI4NTM3NWY4MjUxZTk0NTAzYWU0ZDdjMmVkNDQxYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllZDJhOTRiNDIyMjU1NTRiYTg2OGNjNTk1Y2IwZTJjNDVkNzViN2FhYmVjYzRjNmNlZmFkM2JjYjkwMTUxMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMDQ2MTRiNTAzNjA3MTcyOGI5MDRlYWFhMDQ3MDk2MzNkNzE3MDU1OGZlYmU0Y2MzMTg0ZGM1YmQ5ZjUxODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhYWJiZjBkNTc0ZTUyOGMxMjFhNTkxMmZiMzc1MTYzMWE4MWIxZWEyNDY4ZWMwZGI2ODM5NjQ1ZjRkYmYyOTIifQ"
         }
       ]
@@ -89,11 +89,11 @@
       "statement": "copy_previous_month copies last month's category limits only for categories without a budget in the target month, never overwrites, is idempotent, commits once, and raises ServiceError when the previous month has no budgets.",
       "evidence": [
         {
-          "resource": "repo://app/services/budget_service.py#L212-L242",
+          "resource": "repo://app/services/budget_service.py#L213-L243",
           "version": "repo-lines-v1:sha256:0a9ae5dc260ad9677b2ac49586ee39faea2085556c6011779f420bbdc06179a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZTc4ZTRmZjI2YmY5NTYyZjFmMzI0MjVlNDJlYjJhNTg0Y2U4MDMwOTY2NDdiOGYzNGViZWQ2MGQ1OGEwMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0MjQ0YTgyODA5NzBkYWQ2ZjM5NWNiZWQxZTg5ZGJmNTAyYWYyNjZlYTQwMzM4MDVmZDlkZGU3NmI4MDQxNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzVkYjQ4YjliMmU1YTM4MGNlYmMzYjlmNzRkYzNlNGMyNmQyODI1MWRmMzg4N2JiZGE4ZWI4Njc0NDJhMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://tests/test_budget_service.py#L252-L285",
+          "resource": "repo://tests/test_budget_service.py#L254-L287",
           "version": "repo-lines-v1:sha256:d4fe6be4148011da0c1321f8faed7d8b1f84046aac81b1149b113b5fe43fb918:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1ZDVhMDAzMDk3MzViNGE0OGZhMzc4MWFiNGZlNDM4OTJmNWFlYjcxZDU3NDE0OTVkOWZiMjVlZDY0ODgzNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiNmY0ZWNhOGIzY2ZjN2Y2NzhiMGExMTBmY2ZhNDJhZTlkZjA0NzkwMTQ3OTgwNzhjZGIyMmZjMjg5M2MzMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2YjQwYjhkM2NkNjE4MzAxN2I2MDYwOGEwMzdmOWE1NTE2MDFmZjMyODc2NzM1NGU1MGQyMTY2ODdhMWUxNjkifQ"
         }
       ]
@@ -107,7 +107,7 @@
           "version": "repo-lines-v1:sha256:a0bcd6bbb15306c209aa1f204f523c7604007154dc6ba66328b19b247d1dac04:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiODRlNGQxYTI0YTk1MDkzMTIxNmMzMjU2ZDgyYTFiOGQ0OTMyYWRkZWQ2MzYxMDI1NjRjNzA5NTYzNTM3MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmMzBhNjU4ZDhlYTg4YTBmZWYyODVmMTkyYmFlOWIyMjVhYmI5MWY0N2UwZWE2NDVlNTczOGM0MzZjM2I4ZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2Y2EwMjNkODU5NmQ1ZDk4MWE2Nzc2YWJhOTViYjQ4MWNlMmM3MDFmMWYyMmRjODRhYzZmOWE0MzNlZTM2NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NzcwNTc0YTUyYWExNTllYTg0MDhjNTBlOTcwM2MwMzYyYjUxYmExZmVjMGIzNjk5MmZhZTFiMGEyMzdmNjAifQ"
         },
         {
-          "resource": "repo://app/services/budget_service.py#L196-L209",
+          "resource": "repo://app/services/budget_service.py#L197-L210",
           "version": "repo-lines-v1:sha256:5142e4417f1ec43ce9f49d94bb433552fef19ba19d060128de34abf897344673:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZWUwMjg0NGI0MTIzYWM5ZDg2OTNjZDRiZWIzZjY3MTExMDdhMGI2OWFmZjNlZmQ3OTFiMTNkMmMwMjdiZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODkzNzhlNDI0NDg1YTU4OGFmNGUwYWRlM2FhOGE0ZjgxNzUzNDdiYzA4MmE2OTY3ODBlOTg2ZjdmNjBhMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5Njg2NDRlMzViMTI4MjQwMWQ1NDQ3ZTZlZGNiODQzNmRmNDUxYTU4Njc1MDc2Y2NlNmZmOGM4NzJlMjljMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZDA1ZWFhNGY5MDYwZGU0MDI0ZDZlYjUyNjI2ZGRiOTAxZmFiZGFjODkwODUyNzQ5YzRhMzgwOTFlZWE4NjQifQ"
         }
       ]
@@ -121,7 +121,7 @@
           "version": "repo-lines-v1:sha256:a680cabdddffcb75b70820613bb5eaab0e302e98993a358c83f7f97ef73baa51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MTI4MjY4YWE5ZWVjZmI2Y2RhM2I4OWVmM2IwOTkxMjc3NWU5NzQzMGE0Yjg4M2Y2YjY2YzU5MzA1NWQwMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2YWNiYTRiZDlhMjkwODNkMmZmNjViY2Q1NDdlNjM4NjFiMDNjZjAzZDVmMTE0NjYwZTFhMTM1YzU3ODBiYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2YWIzMzMxMjc3YjE0NjU0ZjFjNjUwZjY5NzhjZmQzNWQxMzYzNmY3YWU3MjkyMjYzNzg0MzM5M2I4NmU1ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://app/services/budget_service.py#L152-L165",
+          "resource": "repo://app/services/budget_service.py#L153-L166",
           "version": "repo-lines-v1:sha256:d9e6b42e2df7aa3ac8074dfb4477a675cfde2fdadbf7943dc9a37162ad2ec430:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYzIwZTg0MzI0OTk0ZTA0YmZlOWNjYWYwNDE2ZDA1YzA5YTExZTE1MzBkMzI5MDg3Yjg5YzI3NDYzZTQ0ZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNGIyOGQ4OGVhZGI4MzUwZDc5NzJhNmMyODM4ODJhNzU3NzA5OGY3NDFjYjBlZGFiNWEyNzZhYzYwYmJiMjgifQ"
         }
       ]
@@ -149,10 +149,34 @@
           "version": "repo-lines-v1:sha256:dcdb16e73502e21a2749588e4823fa3bf384c02fbf56399c025ada72eff28c22:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzczMzQ2OTIwN2U5ZmY4YjhkMmUzZDI0ZTA2ZjM0Yzk0ZWZjZjdjMzljMTliNDMyNWFiNWU2N2U1M2I0MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjMyNmJiYTliNjM0MzcwYzgxNTFjM2Y3Y2E4ZmYzZWFhNzNiYzVhNDc1MGFiYjZlNGJiMmU0NjhhNWZkZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZDBlODkxMzlhMmU1NTk0ZjkwMWIyZmNmYmJmYzJjOTI0NDNkZDdiZTg2Mzc5NTQ3MTRmYzE3MzA0NzBmZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0OWRlZjE1ZDQzYWNjZGIzZmIyOWIwZDc1ZDkxMjNkZTBlN2JkNzUxMzExMDJmYmE2ZjFmYmJjYmM5YzE2ZmUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9dbf2b50a9cd4895a286a4b6b5f1b1c6",
+      "statement": "save_budget_amounts re-checks every line against the user's expense categories and validate_amount, skips and counts failing lines, updates existing budgets and creates missing ones for the month, and commits all of them in a single transaction (or not at all when nothing passes).",
+      "evidence": [
+        {
+          "resource": "repo://app/services/budget_service.py#L246-L310",
+          "version": "repo-lines-v1:sha256:e534cc79825f42f7f5b63afff7f50de0e61630759b57e6b9a344c2b537d76ded:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3OGRlYmUzZmVkOGY4YzM4NzdiNjkyMjMwNTZkNTA4YTJiOWMyMmM3Mjk4ZmM2MzdjOWE0NzU0MTZjNGRlNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YTYxMGMxOGM5YzVhYmY4M2E0NTFiNzRiNTcyODJlNDI4YzVlMWZkMmE5OWFlNDU3MjBmNTdlZTcwNTk3NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_budget_service.py#L316-L380",
+          "version": "repo-lines-v1:sha256:3f0c89f5fb0725f045d044e0e7dfc42a6b65f428a5f4bbd734c6d74767bdbc09:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNGMxYzA3ZTE2Nzg4NmE1Y2QxNjQyZjRlNThmNTc0Y2M2NjA2N2M3ZmQ1ZmExZjE5ZTAxMzZlMWRjZTQxMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3M2MzOTE0OTFkZGM5MTUyNGU5NDZjZTJjYzYzMzljYWY1ZWNlNzg5ZGQ1YWIxYjViNmQ0MzhiMGUxYjI0ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxOWY3NTAwMmU1ZTc0MDBjNDA5NGI1Y2UwZTE5NmM0MTdkNWQ4NThlYjZjMDlkODI2NGVhYzZhMDZkNjY4OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f36a75507ac14675a226c7cbf807458b",
+      "statement": "The Budgets page shows a Review with AI link to the budget review for the month on screen only when the AI features are enabled.",
+      "evidence": [
+        {
+          "resource": "repo://app/templates/budgets/index.html#L24-L27",
+          "version": "repo-lines-v1:sha256:6ec0b90021b1ee3cc97a44b7c6095ecdd077a2bd445e02641428515aa7faf43b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjA5YjNlMGQzZmRmOWFlZTJhZTFhZmEyNmYwN2VmN2M4N2FhNWY3MTVlZjNkYjZmZDJhZjk4NGM4OWU1MDEwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJhNGJjMDdmZjgxYTMzNmQxMDNlMGE0MjE5ZTY3MjA1M2E5ZmU3N2UzODlhMDllODhlOTU0MjE1NDdiZjZkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDAzOGJlYWUyODMzMmI3MjRkZWNhNGU3MmM3ZDlhNjNlYzg0M2QwMDEwZmFjMTg1ZDM1NzljZjU0NzRkYjBjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjcwYjg1Yzg2OGMyMjRmMWE3OTliNmE0NjFmY2NiNGJjMjMzYjY0NTE0N2VkOTkxNWQzY2Q4NTlmYmNiYzI1ZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-03T07:06:43.479Z"
   }
 }

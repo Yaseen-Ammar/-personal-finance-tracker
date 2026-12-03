@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d8f3ecb69f58a7848238db1f1f25d6e798464221a9249b39d92278fd3d61e468",
+  "claims": [
+    {
+      "id": "claim_3840a1f118ac44b39c4294eec2322b66",
+      "statement": "Report jobs are looked up by job id and user id together, so another user's job is indistinguishable from a missing one and every job page, status and download returns 404 for it.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/jobs.py#L95-L109",
+          "version": "repo-lines-v1:sha256:9eb34399938dec71e5a158d2af37bd5b81c20537058e4f5385415e4593878866:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNzkxOGEwOGZkOGQ0YmNhZTVlNzllYmU5ODAzZDZlMzg0MjgyNzBjZDY1N2M5YzI1Yjk2ZWNkMDFkMTU3MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NjFiOWMwNTRlYTRhNTQ3OTYwNDdmNzJkMTJiNDhkMGJiYWMzZmIzNzU0NGVmYjU3ODQ5Y2I1ZWI5NzRjM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkNmQ0ODliZDRiMmZlOTI4YWQyMzc4NWE2ZjFhM2E0YmQ0OWI3ODk3ODg2MzBlYWMyOTYxYWVjNjVhM2VmNjAifQ"
+        },
+        {
+          "resource": "repo://app/ai/report/routes.py#L58-L63",
+          "version": "repo-lines-v1:sha256:f108f9d733bcdce20ec730de638af3694f86ec75646360941745867f4847cd7f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGU4ZTkyMThmMzBiOWIzZjE0NDk1OWY0M2ViN2I3NjBiMGQwOGYzY2RmZTQ1Mjc0OTljNzY3ZTZiOTQ4ZTZjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ3MjU0NTBmMTYyMTg1NDY1YzIzODM4OTFhYmQyODRiYzBhM2VkODVkODk5NzE0ZDIzNWM4ZTY5NTgxYTljMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk1Njg0ODQyYWRiMzEzZGE5YTFhZDJlNzM4YzJkZWMzODJhMzQyY2RkMGZhZDNjNzI2MGEzMDgzMjkzYjU1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDZhMmY5MDViOGQ0OGM0YTQ0ZWI1N2IxNDQzZmJjM2I1NGU3MTVkZjM0NWExMjk5YWU0YWZjNWM0YWJkZWM2OCJ9"
+        },
+        {
+          "resource": "repo://tests/test_report_pages.py#L280-L290",
+          "version": "repo-lines-v1:sha256:7918b2eafa51f374330b15f79ee69f9132a7a4549c9500e1f4e163995772f38c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2OTVkODU2MGVmZTQ3YTc1N2U5ZDVlNjkxMGExODQzNTdjMDg2ZDgzNzdjNWEwZWEwZTc3ZjEwZTYzZTUyOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZmEwOWYzYzZhNmRkYjJiZThiYWJmNDIyN2NmYjE4Nzc1YjJiN2VjNGY1ZWEzYzcxMzIzYTQ2MmRmNDM4OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkZDJmY2I3YWU0MGQ2MmYyYzQxNjY2YmYyOWJjNTNlZmVhMjc3OTc5NjE1YTNjN2YxNGVmYjNhOTE2MmVmOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZmFhYTU4MGVkZWRkZWI2MDQ2MjY5MjRkNzRhNWVlZjAxMjZhNDY0MDI3ZmY0YmZmMGI2Y2YyZmE1N2IwNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06afe6e2275c41f89426b9eef4b9f61a",
+      "statement": "Each user has at most one active report job, starting again returns it, at most six jobs may be pending or running across all users, and finished jobs are forgotten after one hour while active jobs never expire.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/jobs.py#L111-L168",
+          "version": "repo-lines-v1:sha256:7f6a73f7287594b9ab48bf746a8a605be54bcd10e318b7308f0ffb627f767c94:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZjM4NTRjZjMyNzUwNDA5YTFkZWI2YjhiZDFhNGUxNTZjNmY5OTUzNWUyMjQ5N2Y5NWNjZGFkOWIzNDU2NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZGE4Mjk1NGVlZGE3YjM3ZTZiZWU5Y2NlNWQwNTZiMzhmNzU5YTliMDI0ZjhhMmExNTY4NTI1YTRhN2FlYmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZThhNzk1NTg4MTNhYzA0NjBjN2UzYzdiZDg4MjhmNTdmYjczN2MzNGZiNDFhNzViNzJkYTE3NGYwNjA3ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwNmE0MjBkMjBhMmIwMTM2MmZhN2U3NmVmNWI2NWM4OWUzODhiYTEwZDU3MzI0NjNkOWM1NWQ1NjMyNDA3NzIifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_jobs.py#L144-L186",
+          "version": "repo-lines-v1:sha256:208933062d1e10bef2842c8551d3674dac90a2011d7ecc599be63fb414b3f333:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMzQ4NmE3NDAxZWMzNWJjODgyY2M1MDJlNjJkYzYyMTg2MWNhMjc0ODJjOTk4ODhjNGZlNjMzYzRhMjBkYzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjZWE0OThiMGNhNmFhYzMzZmQzNDE4NjJkYjEwZjdhOWY5NWQzNmRiNTMyZTAyYzE2YjE1ODZmOWMzMTk0MGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0MWQ2ZTJlYzRhZjFiOGUzODM3NDQ2M2FhYmM2NDQwZTI0Njc2N2YyOWUwYzRhYWY2ODk5YzhkYjAyYzU5ZjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6708dc20e56d46b5a97bac9a79e764f6",
+      "statement": "Report jobs are kept in the process's memory and run on a lazily created two-thread pool; an unexpected runner exception is logged by class name only and replaced by a generic friendly message.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/jobs.py#L136-L184",
+          "version": "repo-lines-v1:sha256:2f6daad64aa1f70b8e180fdecfceb03d96707fb7b16eda4c61fdcb5377104460:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkZjJiZTAwYjllNTJhMGM3OGMyMjZhYzU1Y2Q0NDlhMmJjYzA0NTQ0ZjQxNjg0MjQyNTY5NWM0ZWVhMTFhZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZmJjMzMxODQ2NmQyZDQ2MDJiNjY5MjZmZGFjYjdkYTZiN2QwMjhlZjI4ZDQzOTYyMzQ4NzE4OWQwZWY0YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmODdmZDc2OWNkYzY5M2NkYjUxNTA3ZmY3NzhhYWU1ODQ2ODUzMGMzYjhmYTg2ZDk1MjljNTFiYmY2OTRhMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_jobs.py#L96-L108",
+          "version": "repo-lines-v1:sha256:9061000f70c014ce49b61ecc677eabf643c0bca9ab9817046ba10455010bc97f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3N2NjNGVlMjQzYjc2NzViZDQ2NTNmNWQ3Yjg2OTBjZjZkYTRiOTM5ODdlZGNlNDU2M2Y4NjhjNzIxZWUwZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwY2M0NTc2YjI0MGMwYjU1ODFlZTFiYzRkYTUyMDhlNTVjOGMzZWFmMDBlZWJkZmUyZWE0NzQwNGQ1MDYyMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4MTYyZWNkOGFlNjA3MmUxMDk0YjQ2MmE3NzUyODk4OWI2MWVjNmMyMjZjZWMxYTRlMDhjYjEzZDg0YWQ2NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7f22bfb5ebe4394aad0074df4e9528b",
+      "statement": "Starting a report validates the posted year against the user's selectable years, redirects to an already active job, applies the shared cooldown, and refuses a year with nothing to report before creating any job or calling the model.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/routes.py#L66-L115",
+          "version": "repo-lines-v1:sha256:89608e87e604f4ed1dad0236d7873034b2ad8fc3147ae78b07f44244f0aa255d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmNDg3ODEyOTk1NGExMTc4NWVlNzBkZGM4ZDY4NTc0ODFkYmZmMzg0NTk4N2Q0MjQ2Mjk1YTRmOThiYTE0NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwOTA4ZDMxMTRiNTAzNzg2MzliMWY1NmEyOTY4NTc4YWJlMTA4YmMwZjIzNTNkMTNjZWFjOWFjYzUyMTgyZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNTM1ZDQxODY0ZDkzNTlhMmRlZjUyNTkyOGZiNmYxZGZiYzM2NjQxMzRjZThhNTM0NzEwZGFmY2U1ZTAwNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYjYyZjZlMmE4MTdkNjc4OThmZWE2MzhiMjU4MzM2NTliM2EzZDhhOGFiYjAwMjU0YWJiMzY5NjgwMjM1MTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d60ace3926c64eb985e90d075957c32c",
+      "statement": "The waiting page is polled through a JSON status endpoint by report_status.js with backoff, and falls back to a noscript meta refresh every 10 seconds without JavaScript.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/routes.py#L136-L143",
+          "version": "repo-lines-v1:sha256:a2cad5d15fead7f54ded7a3fd1909956cc7605fee6313ebc92c779263502b2a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY2ZTI4YjNlNjYzMmEwN2VhOGMzYmZkMzNkNWI4NDNjMTUzNGVmY2NlNGE1MjczMTdhYWRiMzExYzJjODczMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTk3OTEyMjczOTVjYzMyYjZmOWVmMTVkYTE1Y2EwMDUzM2NmMWU0NmMxYTU3MDM5YjliODU3NzIxYTAwOTlmZSJ9"
+        },
+        {
+          "resource": "repo://app/static/js/report_status.js#L1-L51",
+          "version": "repo-lines-v1:sha256:8e962b1a845eaf9812c6fffe5fade3546430fa1928ab2fb550e70b3f49b55667:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNzYyNGFjYTk5N2FjY2NkMjVmZWEyYTNiOGE1NzQ0NmFkY2NjNzIyZmI2MWFlMzBlNDg1N2JlNmZkMzc0M2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZmFjNWEzMDM5YmJhZDI4N2FjODE1ZDUzM2NmM2FiZDRiNDIxNzkyMGNiZTJjOTNiYjM0YTZlMzAwMDMxNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://app/templates/yearly_report/job.html#L1-L45",
+          "version": "repo-lines-v1:sha256:a89204b88a7ca3cbf186141458aae4bb803c2e1c1b2129d39b1f85cb734d9f77:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNjAyMjRjNGE0MWM5OTU4Y2M3YjFlOTkzODBkMmMyY2EwNWYzZTMzM2ViYmJiMWM0ZDExZWMxM2IxMDI2MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxOWIyZTE1Yjg3NWI0NzQyNjI3OThiYWZmYjBjZmM0MzllM2JhZWUzYTMyNDdmYTFjMTU0MzA0NDE5MjdkZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0e9b1cbd49a4940b9049989f09b6d77",
+      "statement": "Report Markdown is rendered with raw HTML, links, images, autolinks and linkify disabled, so model-written tags are escaped and no model-chosen URL is loaded or made clickable.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/render.py#L1-L26",
+          "version": "repo-lines-v1:sha256:e81f9012ba96295ebead6ed2ce53de11ecc16d974f90f1917a0134ae2ce6f375:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MDE0MzUyZTJiZTUxMjY5NGRlNmIzZDJkZTZmZjUwMjczMmQ0YTEyMTkxOWJiOWIwZGUzMjk3MjJlZWY0ZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZDc3NDUwMzUyYTJlZjk5MjBkZDRkZGE4MjAwMDI0ZTU3YTIyOWQ3MTMwNTVjNDc4NjcwY2M3YmExYmE4MDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_render.py#L38-L60",
+          "version": "repo-lines-v1:sha256:6d0af40f3b626d82bfb0f904cbea852165a94078a6050691bbbdc255d73a41b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NTdiNzY2ZWEyMDBhOTc2YjhhODY1MDBlOTRiYmMzZWE2NzM2ZmFjNmMyZmUzODM4ODMwNTRhOGI2OWRlOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNGYxZDNjMWMyYjNmNDAwODE1NjI0NjFmZTliZDRjZDlkMGIyZmFkMzQzNmIxYjJlNjNkOTgyYjczMTk4MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNTYyZGEzZGMzNDJhMjdkYzdkMGRhMzQzNmZjNGM4MzMyMzg5NTI2ZjhhOWQ3YmEyYjQ3MGE0ZDdhNWEwY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c48a6bf8599744ecb134c05a329e1d62",
+      "statement": "The finished report downloads as text/markdown attachment ledgerly-report-<year>.md assembled by code from the title, incomplete and unverified notices, the facts table and the cleaned body, and the download is 404 until the job is done.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/routes.py#L146-L153",
+          "version": "repo-lines-v1:sha256:057da4bcc5f5c36a81a4b971e1e51644d01807c43a31ecdfc69c625fb565cbdb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODU3MTNmOTkwZjBhNDQyYzEwZjlhOGIxOWFjOTljZDI2N2M2ZGRlOWJiMjM0ZmJiYzQxYjJmNWMxYThkOTJhOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIwODUzMjkxMGNmY2VmZTU4NzAzZDQzNDQ1YTljMjAyYjEyNDg3NzJmMTZlZjVhMTYzMGU2MmYyNWRmMDI3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://app/ai/report/text.py#L53-L95",
+          "version": "repo-lines-v1:sha256:818c4e172ba0b419d957229b2dd7b054e2faf0360ddb8f680ed23f52267caff2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZjFiMjU3YzJkZTQzNThjNGRlMDYzOTVhYjMzNTNmOWEwYmMzYTc4NmM3MjAyM2I2MDhjM2RjZmJmM2NjY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxODgxMzA2NjdhMThhN2VhYmNkMjg2M2UyZWI0ODU2YzI2Zjc1NGM4MzZiZGNjMzkyN2ZjODI1MDI1N2MwZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-03T07:06:43.479Z"
+  }
+}

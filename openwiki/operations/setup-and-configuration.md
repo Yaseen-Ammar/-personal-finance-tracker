@@ -5,8 +5,10 @@ description: How to configure and run Ledgerly. Covers the .env variables, the d
 tags: [operations, configuration, environment, mysql, migrations, deployment]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:10:24.700Z
+    at: 2026-12-03T07:06:43.479Z
 sources:
+  - id: openwiki-source-5f5b95b3d6a215fa02ceb945
+    resource: repo://.env.example
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
   - id: openwiki-source-8c81b1b875c9c2d42285e6f0
@@ -15,11 +17,13 @@ sources:
     resource: repo://config.py
   - id: openwiki-source-a41ded727f97fd17b9db4917
     resource: repo://migrations/env.py
+  - id: openwiki-source-a036e646d17c4756cf0ef6f6
+    resource: repo://requirements-ai.txt
   - id: openwiki-source-7017e216c55f5973f65b7050
     resource: repo://scripts/check_db.py
   - id: openwiki-source-81af13fa7982f0b3becf1286
     resource: repo://tests/test_config.py
-generated: { by: "claude-code", at: "2026-12-02T12:10:24.700Z" }
+generated: { by: "claude-code", at: "2026-12-03T07:06:43.479Z" }
 ---
 
 # Setup, Configuration and Database Operations
@@ -40,6 +44,9 @@ Ledgerly targets **Python 3.12+**, **MySQL 8.0** (through PyMySQL) and the Flask
 | `FLASK_APP` | for the CLI | `.env.example` sets `wsgi.py` | `flask run`, `flask db ...` |
 | `CURRENCY_CODE` | no | `USD` | ISO 4217 display currency |
 | `CURRENCY_LOCALE` | no | `en_US` | Number format (`en_GB`, `de_DE`, ...) |
+| `AI_MODEL` | no (optional AI features) | empty (off) | `provider:model` for LangChain's `init_chat_model`, e.g. `google_genai:gemini-3.5-flash-lite` |
+| `GOOGLE_API_KEY` | no (optional AI features) | none | Read by the Google SDK itself. The app only checks that it is non-blank and never copies it into `app.config`. |
+| `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` | no | unset (no tracing) | LangSmith tracing for the **yearly report only**, on when `LANGSMITH_TRACING` is truthy **and** the key is set. Traced runs send the report's prompts, figures and AI text to LangSmith. The assistant and budget review are never traced. |
 
 `_require(name)` treats a missing **or blank** value as missing and raises `ConfigError("Missing required environment variable X. Copy .env.example to .env and fill it in.")`. These checks run inside `create_app`, not at import, so importing `config` never fails. Building an app without the variables fails immediately with that message.
 
@@ -58,6 +65,8 @@ Ledgerly targets **Python 3.12+**, **MySQL 8.0** (through PyMySQL) and the Flask
 | `SQLALCHEMY_ENGINE_OPTIONS` | `pool_pre_ping=True`, `pool_recycle=280` | same | same |
 | Database | `build_database_url()` | `build_database_url()` | `sqlite:///:memory:` |
 | Currency | from env | from env | fixed `USD` / `en_US` |
+| `AI_MODEL` | from env (stripped) | from env | `""` (tests never call a real model; they inject a fake one) |
+| `ASSISTANT_COOLDOWN_SECONDS` | `5` | `5` | `5` (tests replace the cooldown object as needed) |
 
 The engine options exist for MySQL. `pool_pre_ping` drops dead connections without the user noticing, and recycling at 280 s keeps connections younger than MySQL's `wait_timeout`.
 
@@ -110,6 +119,24 @@ The two existing revisions and the default-category backfill are described in [D
 
 Tests don't use migrations. The fixture calls `db.create_all()` on in-memory SQLite (see [Test Suite and Testing Procedures](../testing/test-suite.md)).
 
+## Optional AI features
+
+The assistant, the monthly budget review and the yearly report are off unless configured (see [Optional AI Features: Gating and Shared Rules](../ai/overview.md)):
+
+1. Install the extra packages on top of the base ones: `pip install -r requirements.txt -r requirements-ai.txt`. `requirements-ai.txt` pins LangChain 1.x, `langchain-google-genai`, `langchain-core`, LangGraph (≥ 1.2.25, for `interrupt(response_schema=)`) with its checkpoint package, and `langsmith`. For the yearly report only, it adds `deepagents` (0.7.44 up to 0.8) and `markdown-it-py` 4.x.
+2. In `.env`, set `GOOGLE_API_KEY` and `AI_MODEL`. `config.py` loads `.env` into the process environment with `python-dotenv`, so the Google SDK and LangSmith read their variables from there.
+3. Restart the app. `create_app` sets `ASSISTANT_ENABLED` (model + key + base packages) and `REPORT_ENABLED` (that plus `deepagents` and `markdown_it`). Without them the app runs normally with the AI links hidden and their routes returning 404.
+
+**Run as a single process while the AI features are on.** Several things live only in the process's memory:
+
+- the per-user cooldown;
+- the budget review's paused reviews (LangGraph `InMemorySaver`);
+- the yearly report's background jobs, a two-thread pool per process.
+
+A restart forgets all three. Several worker processes would each have their own copy, so a report's status check could land on a process that doesn't know the job. Use the Flask server or a single Gunicorn worker with threads. With `flask run --debug`, the reloader's restarts lose any report in progress.
+
+**Privacy.** Questions, review figures and report figures are sent to Google Gemini, and each page says so. On Gemini's free tier Google may use prompts to improve its products, so the README suggests a paid key for real financial data. The free tier also rate-limits often: the assistant and review fail fast with a friendly message, while the report waits for Google's retry delay within its 150-second budget.
+
 ## First run (summary)
 
 1. `python -m venv .venv`, activate it, then `pip install -r requirements.txt`.
@@ -129,4 +156,5 @@ Tests don't use migrations. The fixture calls `db.create_all()` on in-memory SQL
 - Login rate limiting and a custom 500 page are planned for phase 6 and are not implemented. Only a 404 handler exists.
 - Charts need internet access because Chart.js comes from a CDN.
 - Transfers can't be edited, and accounts and users can't be deleted (see [Data Model and Schema](../architecture/data-model.md) for why deletion needs an ordered service).
+- AI state (cooldown, paused budget reviews, yearly report jobs) is in-process memory only, as described above.
 - The README's status note still says budgets are "the next phase", but the roadmap marks phase 5 (budgets) complete and the code ships it (see [Monthly Category Budgets](../domain/budgets.md)).

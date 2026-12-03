@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6b8d308c2bb76fe4eb317849d8238dceb5db58140a3527fd43db0ed5e29f894d",
+  "claims": [
+    {
+      "id": "claim_92cd67f6f3e74a1cbbf3582c5887e7f9",
+      "statement": "The assistant route validates the question before acquiring the per-user cooldown, returns HTTP 429 while the cooldown applies, and imports the LangChain agent module only when a question is actually answered.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/routes.py#L14-L39",
+          "version": "repo-lines-v1:sha256:53bc09026882d5214a62c1fe26dd7adf713aabcb464b6863735808d3ffd7b04c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNjNhNDRhNWVmNzc3ZjI0MzNiNDQxNmE1NzZiYzk3OTdhYjJhNGIwNzU0MDE1YWRhMDY0YWIzMGU3ZDQ2NDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MDZhY2Q3NmJkMjIxYmJkODY2YWQzMWU3MmJiNDNmODFiN2RlYTBlOWQyZGZlODNlODU4NmMyZTE1ZWI3MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhYzZkOWI3OTc4ZGMzY2Q1NzFjNzE2ZWJmODQyNDZjODYyZjdiNjE1NGYzNTc4MzM1YTNhMTc2MjdjNmNhZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYTE5YzMyMWFhYWEwMjNiZTRkNGNlZDI0ZWE1MmExNjg4MTJkOWUxZWY1MmVhNzI2NDMwNGE3MGEzNzZmMWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47c4fa0c99724a6bbd5847d4e29fe37a",
+      "statement": "Each question runs a fresh create_agent with the read-only TOOLS, a TimeLimit middleware that refuses new model calls after 30 seconds, a recursion limit of 12, max_concurrency 1 and LangSmith tracing forced off.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/agent.py#L39-L52",
+          "version": "repo-lines-v1:sha256:df5f25099f77da0b33a89164206a846cf9e2b7bbb2c0c270dfd589dec5f77bf2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NGIyNDYyOGQyMTljYjk4YmFiYWNhMzFjNDYyNjIwMDAxMDViNjQ1MmQ2ZDEwZWI3YjJkMTQ3MmE5OWNiM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2NmE5OTJmYzI1MDA3YzZkMWE1YTU3MDJhNjIyNGI4MWJlYTJjMzdiYmEwY2Y0MDA1MWI3ZTA3YjMyMmYxZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4Mzk1NDlmMmU4MjY1N2U5MTY3ZGE1NWFhNGRiYzAxYjQxMDQzZmM3YjIwODQyMmQ0OTEzYjQ2NGIzZDQyNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZTIxMjNiZGNjODMwMGQ0NjU5ZDlhMjY1NjYyOGRmZjMxN2NmOWY0MzM0ZDI2NzBiZDhjZTEwZTVlMzY1NjYifQ"
+        },
+        {
+          "resource": "repo://app/ai/agent.py#L83-L143",
+          "version": "repo-lines-v1:sha256:2225ec99be70fb7c4991f5e2babdf69602f871d806278d365d609802955a606d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkOWFlNDFmMWE4YzIzMWEwZDFhYThlOWFiNjFkNDk1YmQ2YmM3MjMxMWYzZWI2YWM4MWE0MzQ1ZGZhYTc0ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZWVlY2ZhMjEwYTE2MzYyYjk5YWE5YmZjM2M5MjkwOGFjZjhmNmQwZTgyYTVlNDFkZjFkYmQ2YmM5NDdiOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZTA2ODE3MjM0MGU2NmM5MjRmNGE3NDk3NmYzN2FkNWMwYTUzMWU2MzE3ZjBjNjZkMWMwNDNkYzhjZjBjNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4d28bc4427b4e33bc00cdd08814780a",
+      "statement": "Assistant tools take no user id: each reads the signed-in user from current_user on the server and raises PermissionError when no user is signed in.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/tools.py#L49-L54",
+          "version": "repo-lines-v1:sha256:4956894639c78b4e4f0ab14fb624d41e9616e4d47a50da493157b199e2d32918:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IxZDAxZDBlY2YxMzQ0YzlkZjVhMDY5NmM3MDZiOGU2OWJkMTM0NDhmYzc2MDNiODY4OWY2MzBiNDc4NWQxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRjNjlkZTNiYzY2Yjg0ZWM0YmI4NmQ5NjBjNTU3NzQ2MDMwM2FiMzAxMDEyYzgzYmQwY2ZiZjBiMTY4ODQ4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFiNjg0MzBmYTlhZDJlN2M5ZjFiNDkxMWRlYmJjY2Y3MzFjYTczZTdmMTRmMDEyOTNhYWM0NTg1NDk0YWE4NCJ9"
+        },
+        {
+          "resource": "repo://tests/test_assistant_tools.py#L251-L262",
+          "version": "repo-lines-v1:sha256:a0d41c9d2238373b672cff26663914351ac15de6782183ea0b62eee669dfce32:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OWI0ZDMyNzQ4ODRhNDg5OWIzMDA5NzVjNWM2MjhhZDEzZTlhZTk4ODgyNzBlODI0YTY2MmM5ZTZlZDY4MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlMzhhNTUwZTY0MzI5MjhmMzc5ZjdlMzg1ODVjZDU0ZGVmZWY5ZjEwM2MwMGViMzYzNWIxYzYzNTMzZmQ5M2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZDc3NDYxYWUxYjhjODU4N2IzZmI2MDg1NjI3ZGFkZGQ3OGU2YWJmZjQ3YzQ5MjhhYzQyZTQwM2UyNGIyMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0300130f4eb40c59dec26ed2df54b6f",
+      "statement": "The assistant offers exactly seven read-only tools built from existing service read functions, and tool argument errors are returned to the model as 'Error: ...' text instead of failing the request.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/tools.py#L116-L284",
+          "version": "repo-lines-v1:sha256:4e24a500d10b56f393d5cdfd0181ec6fc61e4e0bfcbe65c5a60f74c667a6121c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkMTJiNjljMDc3NjMzYjk1ZGRjZjI4NzllNmYyOGI3ZGQ1ZDlmNmY4MTY5MzU0MzUzOTVlYThkYTE1ZDM1MzRmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmOTQxNmUwOWY3OGJhMzE2YzAzMjU2ODIxM2I4NTVlZTc1NmU0MTU2NWQ5MThmMDk1MTljODFmZDYyMGY0MDYwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1MmYzZTk4Yzk4ODJhYjUxZWE0MGQwYjY3MjkxOTMxMGFlYWZlY2VmZWJmYjE0OTFmZTNkNDBjZTVhNTJiMTkyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://tests/test_assistant_tools.py#L54-L64",
+          "version": "repo-lines-v1:sha256:769ff98481de76ca0cd1d87a1c076d5bf510186a61ea386e0b1ee37ba98f7e0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YjllOWEzNjE3YjgyN2RlN2UwOTM5MTBmNmJhNzQxZDdkZDJlYmQzZGViMTM3MTliZDk1NGQ5MjMwYjFmYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmNTcyYjlkMzFhNmY4ZjAzMWU3M2JjYWZiMTA4ZTViMmFlMzc3MDg1MjM1N2Y4Nzg5MjZkMDUxMjk4MmVhMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYzFjODg5MzE1OTBiZjkyM2YwNjE1ODRhODdiZDQ1YTY3ZTkzNWRiMWMxNjQ0Y2UxNTcwZDgzNTgzZDFlODgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c16d6814ff4240f0940cf03280e7ca51",
+      "statement": "Running every assistant tool for both test users changes no database rows, and the top-level app/ai modules are checked to contain no raw SQL or commit calls.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_assistant_tools.py#L265-L292",
+          "version": "repo-lines-v1:sha256:0913b83c3b864921fde0482ab657b3c9819b365474cae8845f9d84e4855290b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzczOTA4M2Y3ZDAzM2FkZWRmMDMyODQwNzc5NGEwN2ZjZGRhYjhmMTMyNjE5Yzc0ODdmNzhiYTkzNWQ0MjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMzAyN2Y1OWUzNmE5NTVjNDU5MmJmNDQ4ZGM4YmNlNTA3ZDI4Yjc5ZDAyNzNmZWNiOTZmNDliNzI2YzMzMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlZjY1MGUzZTYzNjIzZjk1MGViMmI2ZDAzMjM3MzUzMTExOTA3ZTYyODg2M2EzNjhmMzA5ZWEzMmFlMjAwOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNGM3NDBiMmUwYjE1MGM4Zjg0NWQ5NmE5OTI5YjAzZGExODQ1YTI3NGFjYTA4OWZjNTkzZjEwN2RmYzcyZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_295ef67e8f9f4131822f2084de47356a",
+      "statement": "Model output on the assistant page is escaped rather than rendered as HTML.",
+      "evidence": [
+        {
+          "resource": "repo://app/templates/assistant/index.html#L13-L24",
+          "version": "repo-lines-v1:sha256:04947609f348fbdc5884b8d9c496e962e6d446960cb919242cb12e00fd31b254:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZWRjYWVmMjdjNTc1YTdhOTUxZGVlOTFmNTM5MmM0ZjI5MWQ3Zjc0NzI0NjE2MTAxZGZiYzA2YzIyZTBjMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZDczZGEyNjFkZDg4NDQzMDEwMGM3ODA5MDEzOTZmOGIwYjRlOWMyYjJkMDU5MmE1MjIwZDlmZTViNTM0MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0OTgxZTYyNzQxMDY4OTBiNDQyYTgyMzc4ZjZlNmY4YmNiMjEzYjZlN2UwMmFiZDc2MzYyYTY0MjRjNGQzOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyZmUxODYzYTQ5Y2NlNTkwNTQyN2U3NGYxMTY1NDk0M2Y2MzgwMGM3OGNlNDk5ODliZmNhMWU0MzllNDM3NDgifQ"
+        },
+        {
+          "resource": "repo://tests/test_assistant_chat.py#L115-L119",
+          "version": "repo-lines-v1:sha256:3d7fd784b530fd7ce1c713b918b2ea7f27e09e6ff75e022e1ffd9e78d14858f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQ2MDExY2JiYWI2ZjAwZTQ3OWVmYWE5ODU0YmQ5OGVmNzUwOTBiZTJjOWNkMjkwMTFjNjdmYjI2ZjliZjkyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTRmZmViM2U4ZjhhYzlmNThhZmYyOTlkZDMyMGI4ODFhYTNlMjEwOWZhODkyOTVkNGVmMTcxMWFjMDVlMTg2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzdlZWRmN2EyOWYyMDQ1OWNjYzEwMjk3MTRmZDZhMzM1N2U4NTk1MjgyMDMyNmI4MTI1OTc0MTcxZmI2M2YwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjczOTA3NTljMjk1ZWNiMmEwMTk3N2ExYmE2NDZmOTNhNmViYzY0MDRiMTU4OTlhYzZhMzM1YzZhOGMxZjQ3YSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-03T07:06:43.479Z"
+  }
+}

@@ -8,6 +8,7 @@ okf_version: "0.2"
 
 # Directories
 
+- [ai](ai/)
 - [architecture](architecture/)
 - [concepts](concepts/)
 - [domain](domain/)

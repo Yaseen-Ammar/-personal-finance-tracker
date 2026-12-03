@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a1395c49b9974c90469a87dff05df17e897bd010105d42acc40633e29de9bc0c",
+  "pageVersion": "sha256:6cf82d9111bd12210e5ce0c7472e5f8a84617fc25aa5cd56afec9ffcd8a64ce0",
   "claims": [
     {
       "id": "claim_c8e19b4a7a3040a7bc609d0f9b5611bc",
       "statement": "Tests build the app with create_app('testing'), which uses an in-memory SQLite database created with db.create_all() and dropped after each test rather than running Alembic migrations.",
       "evidence": [
         {
-          "resource": "repo://config.py#L82-L91",
-          "version": "repo-lines-v1:sha256:34843e9f3bf91aff31b033d7858297bfc5b694a205488014155162d5752a8ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
+          "resource": "repo://config.py#L87-L98",
+          "version": "repo-lines-v1:sha256:6087d4c6f020d4806ff5b48e30a33abe87727f804fda0c9e60a460d69578bb53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
         },
         {
           "resource": "repo://tests/conftest.py#L37-L45",
@@ -45,7 +45,7 @@
       "statement": "The csrf_client fixture re-enables CSRF protection, which the testing config disables by default.",
       "evidence": [
         {
-          "resource": "repo://config.py#L84-L84",
+          "resource": "repo://config.py#L89-L89",
           "version": "repo-lines-v1:sha256:c4366e017f14e835e40ad1ee354282ae373e7d1a3bf0ea7c709361f022b037fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzNjZlMDE3ZjE0ZTgzNWU0MGFkMWVlMzU0MjgyYWUzNzNlN2QxYTNiZjBlYTdjNzA5MzYxZjAyMmIwMzdmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzNjZlMDE3ZjE0ZTgzNWU0MGFkMWVlMzU0MjgyYWUzNzNlN2QxYTNiZjBlYTdjNzA5MzYxZjAyMmIwMzdmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjEwZDMxMWYwZjEyMWY1ZjlmMmM4MGYxODUzNWY3N2Q5MDFmMDA0MWUxZWIxNmIxZjYyNmZlMTRjM2RlNTYzYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMzYWZjNTgxYjQ4MGQ5NDg0ODUwMjY1NjNhMDU2ZGQzOTQwMGQ1NzE0MDg0NzA0NWRkMmI1OTZlMzBjYzQ1MSJ9"
         },
         {
@@ -70,11 +70,11 @@
     },
     {
       "id": "claim_ffe16bc92ce34609a708ec8a1c085ea6",
-      "statement": "Login enforcement coverage is driven by iterating the application's URL map for the blueprints listed in PROTECTED_BLUEPRINTS, so new routes on those blueprints are automatically tested.",
+      "statement": "Login enforcement coverage is driven by iterating the application's URL map for the blueprints listed in PROTECTED_BLUEPRINTS, including the assistant blueprint, so new routes on those blueprints are automatically tested.",
       "evidence": [
         {
-          "resource": "repo://tests/test_authz.py#L9-L31",
-          "version": "repo-lines-v1:sha256:1d93ab30f53ea0c71ce920489585651063896bf186b4fa24d019ca01e4555210:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTA4NGI3NjJjYjhjYTg2NGYzNDUxOTdjYjJlMjIyMGZkMTZjMGE2ZWU2NGIwZmE3YTE0NjdmZjJhYzUxY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjMzOThlODcxNWY3NDNhNWRiZDgxYjFkMWZkMGE2M2Y2NDY3Y2E0MjlmZmQwZDIwYTMwNTVlMDMwZmI1MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmUzOTE4NzJlYzc4ZGY4ZDVhMmJkYzc0M2Y5ZDE1OWU0Y2M3ZTZkMTMzN2JhYmU2MzczNjkyM2E5NzY5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+          "resource": "repo://tests/test_authz.py#L9-L33",
+          "version": "repo-lines-v1:sha256:4c36db3acff8aa929d16ee3fcab0ceb3494e03f8eb15d3cbeed0a43c2a46cac6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MmJlMjdmYzhmZjYyMjNhZDMzYjY2OWQzMWJmMjJkMTBmYzBhMWM4Yjk2N2ZhZGJiMjRhNjQ0NDJmYTJhYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjMzOThlODcxNWY3NDNhNWRiZDgxYjFkMWZkMGE2M2Y2NDY3Y2E0MjlmZmQwZDIwYTMwNTVlMDMwZmI1MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmUzOTE4NzJlYzc4ZGY4ZDVhMmJkYzc0M2Y5ZDE1OWU0Y2M3ZTZkMTMzN2JhYmU2MzczNjkyM2E5NzY5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
         }
       ]
     },
@@ -115,10 +115,68 @@
           "version": "repo-lines-v1:sha256:6f9cfc49254d3272fad8d9ddf746d466536e3ebf5930c9d9a09907ea460863d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MjZjNzVhZmQ2MGQ2ZGZmMTJiNDYwNWU3NzI2NTRiNjllYTcwN2JhYTU3NWE0YWE1N2I1ZTUxYzc2MTRiNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmNmZGYyZmI4ZDIzYjY3N2NmNDJmZTA1NGQwYzE1OWI0MjFlNmVjZTMyZmM1MzQxYjgxMTRlMWY2MTVlNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZGE3YWQ3ZmNhZGNiYWQ3ZWRkMDM2NDJjZWZmNzk2YzlmYzM1OTllYzczNDljYzcwZDczZTk2NGJlMmZhNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YWI1Y2Q4NDcyNDE4M2JlZjk2MTYzMGNmMzQzMDM3NjVjNTc0YTExZWQ0YWZlOGU0ZDQzYmVkZDA3ZThhZWIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_350e7b7f5a4d412488cc25a264099595",
+      "statement": "AI test modules that need LangChain, LangGraph or deepagents call pytest.importorskip, so they are skipped rather than failed when only the base requirements are installed.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_assistant_chat.py#L10-L10",
+          "version": "repo-lines-v1:sha256:ad4b5c868111a359e8934ffc4bef6719fd0758067a1b437c542aad7b078f887c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ0YjVjODY4MTExYTM1OWU4OTM0ZmZjNGJlZjY3MTlmZDA3NTgwNjdhMWI0MzdjNTQyYWFkN2IwNzhmODg3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ0YjVjODY4MTExYTM1OWU4OTM0ZmZjNGJlZjY3MTlmZDA3NTgwNjdhMWI0MzdjNTQyYWFkN2IwNzhmODg3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGY2OWM0MDQwZDg0NmFlYTM4OGVhNTY0YjNiMjc1MDMwZTU5ODcxMzAwMTVjNTM5ODkwMzgwY2M0M2M4MjRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2E0OTc3YjYyZGYzYTViODhiNjdkNTcwMDk3MTQxMmU3MjUzNmIyNmM2ODkzNzcyYzliYWUyOTI2Y2EyNzJhNCJ9"
+        },
+        {
+          "resource": "repo://tests/test_budget_review_graph.py#L8-L8",
+          "version": "repo-lines-v1:sha256:7cb9160f89e41c9df55a63aacdf2a716963394f9277ecd8c70084cd2788c1cfe:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiOTE2MGY4OWU0MWM5ZGY1NWE2M2FhY2RmMmE3MTY5NjMzOTRmOTI3N2VjZDhjNzAwODRjZDI3ODhjMWNmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NiOTE2MGY4OWU0MWM5ZGY1NWE2M2FhY2RmMmE3MTY5NjMzOTRmOTI3N2VjZDhjNzAwODRjZDI3ODhjMWNmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGY2OWM0MDQwZDg0NmFlYTM4OGVhNTY0YjNiMjc1MDMwZTU5ODcxMzAwMTVjNTM5ODkwMzgwY2M0M2M4MjRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNlMzU5Mjg5YzlmMWRiNzc5ZjcxODA2ZWJkNjlmZTM5ODY5YmY0ODUwNWJlNTExZmY4MDg5NzRjN2JjOWFlNSJ9"
+        },
+        {
+          "resource": "repo://tests/test_report_agent.py#L10-L11",
+          "version": "repo-lines-v1:sha256:e59cc85f555bb69a5697f16aec040fb750c339d443b041a8c169cb078f00a466:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmY3N2U0N2RhOWU1NTM2YjBlMWY0OGZhZTQ3NjlkMTliNmQwNDM0ZjNiM2Q1MGEzZjBmZmY1NjIxOWExZTViNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBhMWIxNWRhNjAwNjA1NGZlODlkYjM5NzdiNjk2ZGFmNDdjZGRiYjc2NzJlYTQ4MjBjMjhjNDQ4OTc0MGRmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGY2OWM0MDQwZDg0NmFlYTM4OGVhNTY0YjNiMjc1MDMwZTU5ODcxMzAwMTVjNTM5ODkwMzgwY2M0M2M4MjRiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGExOTczMGFmOGExZjAzYTNkNjg2NmMyZmQzMTc5Mzg4MDQzOTRiY2FkN2IyOWI4YjkzNTE4ZWY1N2ZhYzJjNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b3a6e45e8dc46dba707602a6ae69cad",
+      "statement": "The fake chat models replay scripted steps, record calls and bound tools, accept any tool or schema passed to bind_tools, and route calls for several agents by the role named at the start of the system prompt.",
+      "evidence": [
+        {
+          "resource": "repo://tests/fake_chat_model.py#L1-L112",
+          "version": "repo-lines-v1:sha256:99bcc3c1c0e879b0acf4095ea6ba1e294802c5220a3da6bc035e2116ecdf5256:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmNWNjNzdmNTMyNDVjY2RmOTQ3ZmY0NDY3ZDJmZTRiYzRmYTdjOGNiNmQ1ZGQzZTViYmFiNGI5NGMyNzU3NGFmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhM2E3OWM0YjU3M2NiNzZjNDBlM2JlNmRmZjgyYjI3MTkwOGE3OGY4ZTM3Y2FlNTAyZGU1Njc3M2QzNzljNTAxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b7eb61941cfe4ea590e95c9f69298b98",
+      "statement": "Yearly report isolation tests match whole amounts that only one user has, and also assert that the user's own amounts are present, so a name clash cannot hide a leak.",
+      "evidence": [
+        {
+          "resource": "repo://tests/report_data.py#L60-L88",
+          "version": "repo-lines-v1:sha256:517d3ea1abcb2d1cc7d64ab18925b1c0f74a57729f98071b336a485b4e7e70cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxY2JlMWVhNzg3Y2Y1MDE4NWQ1YzExYWY1YzA4NjJkZjBiNTZhYzIwN2I5NmEwZDE5ZWEzNzllNWJlNGY1YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUxZTdiMTMwMzc4NzEzZTkzNjI4YjZhNTNmNTEyN2RhMjk4ZTk3NmY2ZTlhMTEwYzhhNzk1NTMxOWQ2NzFlZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMDg2MGY3ODlmZjYyZmI1OTYwYWE1Y2ExYzg5MGFkMWFjMGNkMmNjNWRhOWQzMTA3YTI0YTFjZDkzODA4ZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ee1892ce5dc49ec90ef7f30d3a218dd",
+      "statement": "A subprocess test starts a fresh interpreter in which every AI package import fails and checks that the core pages work, every AI route is a 404, and no AI package was imported.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_assistant_availability.py#L168-L233",
+          "version": "repo-lines-v1:sha256:514a8a0bb492859b97e83cc6d3890a64a22d183d807b3336db7573cdf0339f04:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMDVjMGZkZmE2NjYyMjk3ZDBlMDJlODc1NDMxNWEzZDNmMGU0MDgzYTAzMTBmZjJiNWIwMDgxZjY1NDcyMmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDRmYmI0OTZkNzExN2NjY2ZkNDc0YzAxM2U3OTk3NjBhYTYxM2QyNWM0OGE2MzY4YjJhOWUzNDhlM2MzOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNWVlMjM1MDVlNDM3NjVmM2RlYWExZDQ3YmZjMDE3NzkxNmM4NDc0MzQ2MGMyODFjZTQ4NDI3OWY4NjcxOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_206813fcea3e418ca0e8db8e39fd4753",
+      "statement": "Report page tests inject an inline or manual executor into JobStore so they control when a background job runs.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_report_pages.py#L65-L76",
+          "version": "repo-lines-v1:sha256:1e6f37dbf152ea125bd8acbd64756f7c017ca07e56df6639c302066d364bbb57:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyY2I1OWQzYmVhMDU0N2NkMDAxYjVlN2UxODA2YjQxOGY0NTE1OTBiYTM4MjliZGIwMzU4NzUwMzk3M2EzNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzYjA5Yzg3ZjBjMzVjNWVjZjQwNTQ4NGM2NTBjNDQ3YTQ4ZTgzN2ZlMjM2OTY4ODFkNDRhYWYwZWQyNjNmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:47:09.626Z"
+    "at": "2026-12-03T07:06:43.479Z"
   }
 }

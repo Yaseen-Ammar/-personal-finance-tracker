@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:db5e442fec33948b3923317380c0e4cc6b9bfdd40193098d0ec830bb0f9a1679",
+  "pageVersion": "sha256:ecd58c1ae4e1211ab0d6dffe29218cc6575fa9114119308ec71f62de3a6ccfd2",
   "claims": [
     {
       "id": "claim_c37aab27fc4945c180f077076a2caff4",
-      "statement": "create_app selects the config class from its argument or FLASK_ENV (default development), resolves SECRET_KEY and the MySQL URL at runtime for every non-testing config, validates currency settings, binds extensions, imports models before Flask-Migrate init, and registers nine blueprints.",
+      "statement": "create_app selects the config class from its argument or FLASK_ENV (default development), resolves SECRET_KEY and the MySQL URL at runtime for every non-testing config, validates currency settings, binds extensions, imports models before Flask-Migrate init, registers twelve blueprints including the three optional AI blueprints, and then calls ai.init_app to set the AI feature flags.",
       "evidence": [
         {
-          "resource": "repo://app/__init__.py#L14-L71",
-          "version": "repo-lines-v1:sha256:9e8f5cd70ab0e60a597482a11cb4219c4cd3af3333aaf9380d92a4f8ddd3bb89:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NDFhM2NlMmU3OGI5OGU0YWE0NTdiZjRkZjFlNTk2NmFhNWNhMmE2ZWFlM2Y1MGMzYzMwYmYwY2Y1NGNkMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNjdiNDY2Mzc4NzVjM2JiN2Y5MDNiMWRiODczNGI0YTI5NjY4NWRmNGRiZTY2YTRmNmNlZjdmZGM0MTE2M2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYzI5MmJmNThjMGFiZTA5ZmU4M2EyMDIxNjA1ODhjMDZhMmY3NWZjMjZkMWEwNDA3NzQ0OWJhY2JjNDljOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhNzRlMjFlZDhhZmE1NzU0ZDkzOGJkOGRlMzdlYTUyNDY4ODExYWEwNDQ0MjAzZTQyYzk5YWY5ZjEyZGEwM2EifQ"
+          "resource": "repo://app/__init__.py#L14-L75",
+          "version": "repo-lines-v1:sha256:fd3094d093fcf5ab5b5ca9f5050438b0ed6342acd85f0247926f258372555b7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NDFhM2NlMmU3OGI5OGU0YWE0NTdiZjRkZjFlNTk2NmFhNWNhMmE2ZWFlM2Y1MGMzYzMwYmYwY2Y1NGNkMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZDIzNjVhMjhlYjU0MDg2ZjJlNDdhMTlmZWE0MDg4NThkMmRmNjg4ODMxM2UzYWMzMDlmZTI4NzI5YjliOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwYzI5MmJmNThjMGFiZTA5ZmU4M2EyMDIxNjA1ODhjMDZhMmY3NWZjMjZkMWEwNDA3NzQ0OWJhY2JjNDljOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlZmFjOWE2YjY4ZDA5NDRmZDMzNmRjOGYzOTM4YjhhMTVjZGY2YzQ2ZWJiODViNDk4MzViODIxNGNhMDE5NTUifQ"
         }
       ]
     },
@@ -28,7 +28,7 @@
     },
     {
       "id": "claim_91586c99649146f79202133b8102c4fc",
-      "statement": "protected_blueprint creates a Blueprint whose before_request hook is wrapped in login_required, so every route on accounts, categories, transactions, transfers, budgets, analytics and reports requires a signed-in user without per-route decorators.",
+      "statement": "protected_blueprint creates a Blueprint whose before_request hook is wrapped in login_required, so every route on accounts, categories, transactions, transfers, budgets, analytics, reports and the AI assistant requires a signed-in user without per-route decorators.",
       "evidence": [
         {
           "resource": "repo://app/accounts/__init__.py#L1-L5",
@@ -39,8 +39,8 @@
           "version": "repo-lines-v1:sha256:3dccf22669cd4d84cb4fd8435931dff093361abf2ef83ad6daf9d32f220df5a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZjQ1NTdjMTUzNzIyZGQ2NTFiOTczNzllYzQ2OTdmOTczM2U5N2EwNmFhMjY0NTczZjIzMzNlNTE2OWIzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlMjMzY2Q3NDc3NWY1YzlmYTMwNjlmMmQyMjU0ZWYxNjUyODAxMmFlNDE5ZWM5MDJiOTVkMTUwYWU4MWIyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczM2Q5NDgzZDAzMzA4ZmNjM2QyZWM3MmQzODViYWExZjQ5OWRhZTJmNjAwZTliZWY5MzVjY2FkYTcyNzhkMWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzNzZmMDQ0M2Q0MmE1MzYxNjgzYjI5ZWU0ZTVlNWY1ZTE0NTE1OTY3M2QwM2E3ZjA3MTAzODcxMGZiODJjNzkifQ"
         },
         {
-          "resource": "repo://tests/test_authz.py#L9-L31",
-          "version": "repo-lines-v1:sha256:1d93ab30f53ea0c71ce920489585651063896bf186b4fa24d019ca01e4555210:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTA4NGI3NjJjYjhjYTg2NGYzNDUxOTdjYjJlMjIyMGZkMTZjMGE2ZWU2NGIwZmE3YTE0NjdmZjJhYzUxY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjMzOThlODcxNWY3NDNhNWRiZDgxYjFkMWZkMGE2M2Y2NDY3Y2E0MjlmZmQwZDIwYTMwNTVlMDMwZmI1MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmUzOTE4NzJlYzc4ZGY4ZDVhMmJkYzc0M2Y5ZDE1OWU0Y2M3ZTZkMTMzN2JhYmU2MzczNjkyM2E5NzY5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
+          "resource": "repo://tests/test_authz.py#L9-L33",
+          "version": "repo-lines-v1:sha256:4c36db3acff8aa929d16ee3fcab0ceb3494e03f8eb15d3cbeed0a43c2a46cac6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MmJlMjdmYzhmZjYyMjNhZDMzYjY2OWQzMWJmMjJkMTBmYzBhMWM4Yjk2N2ZhZGJiMjRhNjQ0NDJmYTJhYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkZjMzOThlODcxNWY3NDNhNWRiZDgxYjFkMWZkMGE2M2Y2NDY3Y2E0MjlmZmQwZDIwYTMwNTVlMDMwZmI1MTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZmUzOTE4NzJlYzc4ZGY4ZDVhMmJkYzc0M2Y5ZDE1OWU0Y2M3ZTZkMTMzN2JhYmU2MzczNjkyM2E5NzY5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE0MjZiZWE3ZmFiYTA1YTEyYzFlMWM4NjBkYTY3YzYxNzM4ZmZjY2NjYTRmNjc2ZTRiOTI2ZGVhNjZlMDIifQ"
         }
       ]
     },
@@ -83,7 +83,7 @@
       "statement": "The app registers a currency Jinja filter, currency_symbol/currency_code/page_url/month_names globals, a 404 error handler, and an after_request hook that sets nosniff, X-Frame-Options DENY, a strict Referrer-Policy, and Cache-Control no-store for authenticated users.",
       "evidence": [
         {
-          "resource": "repo://app/__init__.py#L64-L93",
+          "resource": "repo://app/__init__.py#L69-L98",
           "version": "repo-lines-v1:sha256:bf4adf07602d9ccf49448513a07f247559990a077356c5cd9a0a68df2cf9268f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhYjM0MTg1YTljMmUzMmM3ZjUzOWE3NmRhNmE0NDk3ZTU0MGQ1OTUwNDM0YzBmNzlkNDY1YTUyOGM0M2RlMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyMDg1MzI5MTBjZmNlZmU1ODcwM2Q0MzQ0NWE5YzIwMmIxMjQ4NzcyZjE2ZWY1YTE2MzBlNjJmMjVkZjAyNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2OGU1ODQyNDM3Y2RlM2JjOWFjNmY4ODllNjFlOWRhMmRjNmVmNDc0ZDYzM2ZmYmU0ZDRlNmNkY2JhNGY0MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -101,10 +101,38 @@
           "version": "repo-lines-v1:sha256:a74645e8b9e374432ab9c232f8c4420434594af2828cd4cb57c5ecc84d0695f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhmNTAyYzEwNjhjZTllYzViZTg5MGU2MmNmZGEzNjU3YmI4M2NkZmU2YTYzOTQ4NTE1MGE3MTQ4YmJmZjNhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVlNmNkYTI4MTQ0YzNmNGFhOTI2ZWE2ZmY0NThjNWVlOGY0MzExNzk1M2E2OTFlMjYyMGRiNzM5M2E3N2MzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRmNGRkMzQyOTRkZjY0NTY1ZjAwYTcxMDhhNTAwNzQ5M2Y1YmExYjZjZjc4N2I4MjYwNmNlNDU1OTA5MzkwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2JmMjMzYjgwMTYxMDA3ZjkxODYxZmYxYzQ2OWQ1ODA1Yzg5MWNhNmNjYWVkNjc0ZGU0NmUxZWY2NTE5YTVjNSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_0bf67e3a218b481ba6f944e46402c7f8",
+      "statement": "The AI blueprints register their feature-enabled check as a before_request hook after protected_blueprint's login check, so a disabled AI route is a 404 for signed-in users while signed-out visitors are still redirected to sign in.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/__init__.py#L62-L74",
+          "version": "repo-lines-v1:sha256:c80abe237544a9cd1b5e61a0cdf3dced799d437f02a782a3e072f72369b4fb7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzkyMjM2MGE1ODY1N2VhZTNmNDcxY2VhMDA4MjdmZTdmNGU0M2U3ZTU5NTdjMzMxMGY3MjkxOGIwZDljY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4OTE3YjRkODZhYTY4MDAyM2QxNDZlMGVhODRkYmY4NDk2ZThkYzY0NTQ0Y2VkNDQ1NGM2ZWFjMmEyZGRkZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxM2MwYzBhZDY5NjA4YmI4OGY4ZWEzNjlhNjZmYzhkMTMwZmI3OTdjZThkNTZiZTViM2QxMmRhNWZlMGZmNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkYWE0YWEwMGM2NDAwZGZkZGNjNDI1ZDM4YjAxYjczMGM4OWEyMmExMTQ0MmEzNGU1NDNjZThhYTRiZmRjZTQifQ"
+        },
+        {
+          "resource": "repo://app/ai/report/routes.py#L37-L38",
+          "version": "repo-lines-v1:sha256:4853ea7d2cdc8ce37453f60648b1f28f2d3d75349b8d0fd50d87c5b2233bed2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIyMDFlMTA4ZmQ4ODViMjU0MThjZGE5ZmE0MDg4NmNhYWU1YjkyZTllN2VhZjMyMjVhMzRjZDU4ZjcwMjliYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDkwNDAyNWU2YWY5ZTY5YWIzZjdkZTc1MGFjNzgzZDAyNGUzNmUxZWNlNWE4NTdiMDA5NGNmNWQyNTA3MTdlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EyMDY0ODU4YTQ0MTkwODU4ZTNjYjNmYjE1YmM5MjMyZGY0NTg2ZmNkYTVjMGM3NDBiMzM0MDIxNDk2ZDU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM3NDhhMGM4N2UyZGE3MjI0YmQwNGRiMDhhN2NiNmFlNjYyMzlmM2RlY2RlZjE3NjRiZDQwZTdmMmFkODJlNyJ9"
+        },
+        {
+          "resource": "repo://app/ai/routes.py#L10-L11",
+          "version": "repo-lines-v1:sha256:78a4e7268cded7f417e16063614d4d9bbde2507bbc8615a8a298b8e1e2cb7a58:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGM0ZmVhODk1YmMyZWEyNzlkNWQ4YTg1OTEyOTlhNjExODBiMzdiYjM4ODY1NDA0MmQzMWIxY2Y1MWI2M2ZmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY5MDJlNWRmZDgxNzQ5YWQ1YzY0YzFjYTY1NTE4NjZjZmY5Mjc2MzY5NDYyYmI0ZmY3ZDJmMDA5YTg2MmRiOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBhODAwYzE5ZjlmMTkzMTkzMTQxOGM5NWQ1ZWZkMjRhOGQ5NDNjYzgxMDE2MjZlZmY1YjRiODNlMmJiNjUwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzgxMDU4YTc5ZjA4MTY3M2U3NmM0M2FlOGQ2ZTgzZDAyM2I2OWY4YWQ3MDZjMWMzZmIwZGM2M2IzZDczZTA3YSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_69d879630bc8474d9bdbc16ada8464d2",
+      "statement": "The only JSON response in the app is the yearly report's per-user job status endpoint polled by its waiting page.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/routes.py#L136-L143",
+          "version": "repo-lines-v1:sha256:a2cad5d15fead7f54ded7a3fd1909956cc7605fee6313ebc92c779263502b2a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY2ZTI4YjNlNjYzMmEwN2VhOGMzYmZkMzNkNWI4NDNjMTUzNGVmY2NlNGE1MjczMTdhYWRiMzExYzJjODczMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTk3OTEyMjczOTVjYzMyYjZmOWVmMTVkYTE1Y2EwMDUzM2NmMWU0NmMxYTU3MDM5YjliODU3NzIxYTAwOTlmZSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-03T07:06:43.479Z"
   }
 }

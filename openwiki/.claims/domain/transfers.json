@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:13e2cf813470bca9edd1db00d487c64f02900212a643eb5fb3f3d73438cc5aaf",
+  "pageVersion": "sha256:39802a0ead1f3b3fefae8b7ed250f47f3245b806ffceb31c3cc3330f3f025e3a",
   "claims": [
     {
       "id": "claim_5d02210752c546459feafa5d9e65533e",
@@ -113,10 +113,24 @@
           "version": "repo-lines-v1:sha256:9a6623ca8ac0d6cb4f728cbbc4ba900acaff1088fb10091fedca540f96bf4a51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlNjEyNGM4ZDhiNmQ5NDBhYjkwMWY0OWYzMTZlZTU2YjU5MWJlM2FiNDAwYTZlMzVjY2Y2MzlmYTdlZjhlYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NGIwNzUxZDBlYWQ0Y2U0YTM0OGU1ODU4NDk3OThmYjM1ZWU4YTU4ODQ3OWU2YWEzNWMyNjgzNzhlNmJjYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjODI1NTA3MTZlNWQyYzllZWRlNDViNzc2YWYxMmQ3OTM5ZDJmNzY2MGZmOWE0MjdkMTk1OGY5ZTBhMDQyMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9e8ecac937e249fc8bdb22a4d3248f11",
+      "statement": "transfer_totals groups one user's transfers within an inclusive date range by from and to account, returning per-route counts and cent-quantised totals with account names, largest total first, including archived accounts.",
+      "evidence": [
+        {
+          "resource": "repo://app/services/transfer_service.py#L105-L140",
+          "version": "repo-lines-v1:sha256:5c54b027cbcbf03940790d6970190dc101a3f7721f8bbd47668f15e8257c6601:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZWMzZTA1ZTc0NmY2ZWRjNWU3ZWEyZDJiNTk3ZjFjYjlmMmE4NjA0YTAzZmFhZGE4M2Q1MWQwYzhkMmM1YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1NjlmOTEzNzU4NmM3MDg2OWQzMTBjOTEwZDY5YzFkNzA5Njg5ZDZkMWQ5YmViNmZlZWU1MzAxZWE5YTRlZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://tests/test_report_facts.py#L147-L166",
+          "version": "repo-lines-v1:sha256:fde83ead42c6951bea3b59643cc13b0df468feed8975d5ab0366b337acaebe9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ODQyYWRjOTA3YzUzM2VjZWVkZDgwZGE2MjNhNmY0ZGQ2NGFjY2EzNDE2ZjEzNTRjZjdiY2VlNjNjNGZjN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMjk4YjIzZjhhNTU0OTFlNjkwOTA5ZDkwZWNhZDlkZDg2NmU4ZDJlNzNlNjRkMWZmNmRkNTRkMzg3Yzc2NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwYmI3NzcyODRjNjM0MDgzMTFmMTA4MDIwNWMwYjc4ZTFjYTRmMjdiZDk1YTRmNjkwMDRjZTZjYjRiYmFjNTEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:47:09.626Z"
+    "at": "2026-12-03T07:06:43.479Z"
   }
 }

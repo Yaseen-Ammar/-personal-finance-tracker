@@ -5,8 +5,10 @@ description: The read-only analytics layer behind the dashboard, analytics, budg
 tags: [analytics, dashboard, aggregation, periods, charts, reporting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:10:24.700Z
+    at: 2026-12-03T07:06:43.479Z
 sources:
+  - id: openwiki-source-450767d895c2c9c0e8fd21cc
+    resource: repo://app/ai/report/facts.py
   - id: openwiki-source-6ff59aed575eade9edcd9b20
     resource: repo://app/main/routes.py
   - id: openwiki-source-827a84f5ebbd9af93bb12c19
@@ -15,13 +17,15 @@ sources:
     resource: repo://app/services/chart_data.py
   - id: openwiki-source-83211387ba360c1beae56a71
     resource: repo://app/services/periods.py
+  - id: openwiki-source-e6d76fa5ff021765e50a629e
+    resource: repo://app/templates/analytics/index.html
   - id: openwiki-source-b7b895d609c2e5e00e8c931c
     resource: repo://tests/test_analytics_service.py
   - id: openwiki-source-e088f7a9d783a6c93a7b7e7d
     resource: repo://tests/test_dashboard.py
   - id: openwiki-source-3f95edd8e2b0597f9ab9a08e
     resource: repo://tests/test_periods.py
-generated: { by: "claude-code", at: "2026-12-02T12:10:24.700Z" }
+generated: { by: "claude-code", at: "2026-12-03T07:06:43.479Z" }
 ---
 
 # Dashboard and Analytics
@@ -116,6 +120,15 @@ In the change notes, rising expenses are styled as bad and falling expenses as g
 - `cumulative_net` is the running total of net since January.
 
 The `YearAnalytics` result also carries the year's `totals`, `spending` and `income_sources` (category totals in each direction) and `busiest_spending_month` (the month with the highest expenses, or `None`). A year with no transactions shows an empty state, and the page does not load Chart.js.
+
+### The optional AI yearly report
+
+When the AI features and the report's packages are present (`config.ASSISTANT_ENABLED and config.REPORT_ENABLED`), the Analytics header shows **Yearly report with AI** next to the year picker. It links to `/analytics/report/?year=<year on screen>`. The report builds on the same services:
+
+- **Facts table.** Built by plain code (`app/ai/report/facts.py`) from `build_year_analytics`, `period_totals` for the previous year, `budget_service.summarize`, `transfer_service.transfer_totals` and `account_service.summarize_accounts`.
+- **Analysts' tools.** They call the same read functions.
+
+So a report's figures always match what this page shows for that year. The year the report accepts is checked against `year_choices`, like the picker. See [AI Yearly Report: Deep Agent, Tools and Limits](../ai/yearly-report-agent.md) and [Background Jobs, Pages and Safe Output](../ai/yearly-report-jobs-and-pages.md).
 
 ## Chart payloads
 

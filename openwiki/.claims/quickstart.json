@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7f792491e6494351c560645a89b4aa009ef9c38afde340baf0c9f897d4490deb",
+  "pageVersion": "sha256:562f7a7504be86513baa94f3288e0a50e5854e411ddae4f7718ea5b7abdb268a",
   "claims": [
     {
       "id": "claim_8a4e1ed726344bf59bb0569a2d286955",
@@ -18,11 +18,11 @@
     },
     {
       "id": "claim_eabfc80941c0407e832353bf7ea91130",
-      "statement": "wsgi.py builds the application through create_app, which registers nine blueprints: auth, main, accounts, categories, transactions, transfers, analytics, reports and budgets.",
+      "statement": "wsgi.py builds the application through create_app, which registers twelve blueprints: auth, main, accounts, categories, transactions, transfers, analytics, reports, budgets and the optional AI blueprints assistant, budget_review and yearly_report, then calls ai.init_app to decide whether the AI features are on.",
       "evidence": [
         {
-          "resource": "repo://app/__init__.py#L48-L62",
-          "version": "repo-lines-v1:sha256:31c822433fcd3a05b7cdbfb3ed2eb4caf861641722cd1242548c315d2a15eb39:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4Zjc5MjRjODFjNGFhYTg3MjFiMTcwMDE1MWQ5YTg4MDcxZjFjYTRmM2Q3YjA5ZDNjODFkYzI1MDgxODU4YWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3MGNjM2QxZjA5OWNlMDliNjVhNzY2ZThlYTdjZWYzNWIzNTc3YmRiYjA3YTdiMWZlZDY2NWY4MzQ3NTBkM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ZDE3MTZmM2FmZjA4ZmJlNTU4ZDU1NDE2ZmUwZTAxMWUyMWRhMTFmZDc1ODU0NWIxMzRhZGI4YjhmZTg1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYTAzOWU1ODkxNTllNzEzNzUxOTVmZjU2MzdkYTkzOGI2ZTlmNDZiOWI5YTcyMjMyYmI5ZmVlN2U2ZWI1NmIifQ"
+          "resource": "repo://app/__init__.py#L48-L67",
+          "version": "repo-lines-v1:sha256:12b67c39bfd22c73cad7a30e0679b160c991f2ce907fd9dccc59ad8bc4a448d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NWM4MWMzMjFjYWMyNjZkYmQxM2Y2NjA0MDA4NGE1NmEzZWM3Njg0ZWI3MzdlOTUyNzA3NWE2ZDM2MGQ4YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmOGYyMDI2NWE5NTEyYjgwNDIxYzlkYzNiNWIzNTU4N2Q0NmUyNWFkNmFlMTM4OTNlOWE0NWMzZDZmOTZjZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ZDE3MTZmM2FmZjA4ZmJlNTU4ZDU1NDE2ZmUwZTAxMWUyMWRhMTFmZDc1ODU0NWIxMzRhZGI4YjhmZTg1NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViYTAzOWU1ODkxNTllNzEzNzUxOTVmZjU2MzdkYTkzOGI2ZTlmNDZiOWI5YTcyMjMyYmI5ZmVlN2U2ZWI1NmIifQ"
         },
         {
           "resource": "repo://wsgi.py#L1-L7",
@@ -39,28 +39,42 @@
           "version": "repo-lines-v1:sha256:a1529724f0bdb275ef425a482d2abeafa9d49378c2be128e272d91472fd33bcb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Y2MmFlMjhhOWFlMGQ3MzhiNmZiNzFlMDdmYmY1NzQ0NGE2MjQ1MTViYTJmMzIxYzUxOWZiMDhlNDc1M2E1NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWJhOGZmYjVlOWYyMzYzMzIyNDI1ODRkZTM5NDg2OTg3NDhmNWM5ZjAyOWVhNmFlMmU1YzI0ZTg1ZDEzY2Q5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRlYzk4N2E2YjZhM2MwMjk0NDJkNjVlZWY4YjgxZjA3Y2VhZTRkYTMwOWZlNTczOTkzZGI1NGY0NDE2OTIzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY5OTQ3NDY0MzE4OTNhMWFmYzQ3NzVlMDQyY2QxNmZmMTg0NWQzNjE3MWZmYjM3YjIyZjg5MTk0YmFkZDA3ZCJ9"
         },
         {
-          "resource": "repo://README.md#L191-L200",
+          "resource": "repo://README.md#L306-L315",
           "version": "repo-lines-v1:sha256:8a47d7ed622f9c2538b74593984641ab1fab298a97b23c3397a407a08a56458c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MzRjMDIwMmNkNDA0MTI2ZDQxMTI1NGM3NjBkZGQ4OGY2YjI1YWIxNjQ1NTljMGFkNjUyNWM1ZTRkOWUyNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyODAzNzEyMTMyODk4MTZjNWY5ODY1OThlYWJjYjZlYWYxYTMzODE3NGQ2ZjM3MTBhN2RiMGI0MTQ1MmE3YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkOTI3NzljZjVmOTNlMTBlMTBjOTdkMjZiYWFkYjBiOWQwMGYzYWZjNjVkMmI4MzJmZTg2NTg1NTZjZThhOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNWM0NjA0YmQ3YTlkMzM1ODY5NTdmMTlhZjU3ZWU5ZmMzOWMzNTYwZDljNzAwMTlkNGFmZGYyZWExMDY4ZTIifQ"
         }
       ]
     },
     {
       "id": "claim_42d178a8968c42f89c4741afd071fb7f",
-      "statement": "The test suite runs with pytest from the repository root against an in-memory SQLite testing configuration, so no MySQL server is needed for tests.",
+      "statement": "The test suite runs with pytest from the repository root against an in-memory SQLite testing configuration that also clears AI_MODEL, so no MySQL server, API key or network is needed for tests.",
       "evidence": [
         {
-          "resource": "repo://config.py#L82-L91",
-          "version": "repo-lines-v1:sha256:34843e9f3bf91aff31b033d7858297bfc5b694a205488014155162d5752a8ea4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
+          "resource": "repo://config.py#L87-L98",
+          "version": "repo-lines-v1:sha256:6087d4c6f020d4806ff5b48e30a33abe87727f804fda0c9e60a460d69578bb53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzA2OWY0MGUwNWU2YzZlMjgwNzJhZDAwZWMyODUzYmUwZTNhNWUzMzJhODA3MjI0NTc5NWZlMjU1OTc3YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MDRlMzExOTYzYjMwMzM2OGZhNWRhYWMwMWE3ZGM2NzZlYzQzN2ZjMjczNmM5M2VjOTAyNTA2MzdlMWE0OTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3MDdmODE0NDAxNjVjNjBlODliZWY1YThmMTVlNmQyY2Y5MzYwMDFmMzQwODk0YzM2NDczYWE3Y2ZlNjUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjViOTQwMWEyNTRmNWM1MjhlZjM5M2JkZDFlZTkyYTMwY2IxODA2MTQxNzNjNWJkZmM4MTUzNGM5MjIxMDRmZDAifQ"
         },
         {
           "resource": "repo://pytest.ini#L1-L3",
           "version": "repo-lines-v1:sha256:6c6ccf864e8f2d2e0223ee8e39bfde660c12435aa37d81e2b14000a6bee15003:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODI1MGQyMGY0MmI0MTlhZjQwNzA2NDkwZWFkNzhhYWJhYjlmZWJhOTNlYWIwOWEzZjYyNmUzZGU1MjU2ZTFmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg3ZGQ3ZjZiZmNkZDRlZjg2ZTQ3Y2RiMmVmYWZmMDVkMTE5MGE5MjUwMWQyYjNjMzMxYzNjN2FiMTIxMmRmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_7af7b16edfa74684bee8d79b85a1c405",
+      "statement": "The optional AI features need the extra packages from requirements-ai.txt plus GOOGLE_API_KEY and AI_MODEL; without them the app runs normally with the AI routes returning 404.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/__init__.py#L62-L83",
+          "version": "repo-lines-v1:sha256:448c46a66558503dad4c9e1e13bcae64b7d901bde426ac219ace2d6a986b4d05:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYzkyMjM2MGE1ODY1N2VhZTNmNDcxY2VhMDA4MjdmZTdmNGU0M2U3ZTU5NTdjMzMxMGY3MjkxOGIwZDljY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZmVkODkzZjJiODM5MDA5NDRkODA2N2RlZDc2NjY1NWVjY2Q2YWRhYmFiNTUxMmQ5M2U5OTg4MzYyN2RmMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxM2MwYzBhZDY5NjA4YmI4OGY4ZWEzNjlhNjZmYzhkMTMwZmI3OTdjZThkNTZiZTViM2QxMmRhNWZlMGZmNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://requirements-ai.txt",
+          "version": "repo-file-v1:sha256:cb712e2f2818b919abd38378239f84967295571031040cab4d39e0d36f938b82"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-03T07:06:43.479Z"
   }
 }

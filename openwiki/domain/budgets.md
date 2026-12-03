@@ -5,7 +5,7 @@ description: How Ledgerly budgets work. Each budget is a monthly spending limit 
 tags: [budgets, budget-service, spending, status, domain]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T12:10:24.700Z
+    at: 2026-12-03T07:06:43.479Z
 sources:
   - id: openwiki-source-87edf620fb139e91271d8f5e
     resource: repo://app/budgets/forms.py
@@ -17,11 +17,13 @@ sources:
     resource: repo://app/services/budget_service.py
   - id: openwiki-source-1f1059a0fbcb49c40122a5e8
     resource: repo://app/templates/_macros.html
+  - id: openwiki-source-9944960930344c6c855e42f8
+    resource: repo://app/templates/budgets/index.html
   - id: openwiki-source-ba2988b553bf9d0a6645d55f
     resource: repo://app/templates/main/dashboard.html
   - id: openwiki-source-7ea8f7eb88fca5d65a0abdb1
     resource: repo://tests/test_budget_service.py
-generated: { by: "claude-code", at: "2026-12-02T12:10:24.700Z" }
+generated: { by: "claude-code", at: "2026-12-03T07:06:43.479Z" }
 ---
 
 # Monthly Category Budgets
@@ -87,6 +89,8 @@ The status compares exact `Decimal` values, never a rounded percentage. Spending
 - **`delete_budget(user_id, budget_id)`** deletes the budget and returns its `Month` so the route can redirect back to that month. Transactions are never touched.
 - **`copy_previous_month(user_id, month)`** copies last month's `(category, amount)` pairs into `month` for any category without a budget yet. It is **additive and idempotent**: it never overwrites, and a second run creates nothing. It raises `ServiceError` when last month has no budgets at all. Rows are added in one session and committed once, so either all are copied or none are. It works across a year boundary (December → January) and returns the number created.
 
+- **`save_budget_amounts(user_id, month, amounts)`** sets several budgets for one month at once, from a mapping of category id to amount, and returns a frozen `SaveResult(created, updated, skipped)` with a `saved` total. It exists for the AI budget review's approve step, and it re-checks every line because data can change while a review waits: the id must be an `int` naming one of the user's **expense** categories (checked in one query), and the amount must pass `validate_amount`. Failing lines are skipped and counted, never saved. Existing budgets for the month are updated and missing ones created; everything is committed once ("saving reviewed budgets"), so either all lines are saved or none, and nothing is committed when no line passes. Unlike `create_budget`, it overwrites an existing budget, because the user approved that exact amount.
+
 Update and delete use `get_owned_or_404`, so another user's budget id returns 404.
 
 ## Routes
@@ -100,6 +104,8 @@ All routes sit under `/budgets` on a `protected_blueprint`. Month context comes 
 | `/budgets/<id>/edit` | GET/POST | `BudgetAmountForm` (amount only) |
 | `/budgets/<id>/delete` | POST | Through the confirmation modal; redirects to the budget's month |
 | `/budgets/copy` | POST | Copy last month into the month in the query string; "nothing to copy" flashes as info or warning, not as an error |
+
+When the optional AI features are on (`config.ASSISTANT_ENABLED`), the Budgets page header also shows **Review with AI**, linking to the budget review for the month on screen (`/budgets/review/?year=&month=`). The review suggests a budget per expense category and saves only the lines the user approves, through `save_budget_amounts`; see [AI Budget Review With Human Approval](../ai/budget-review.md).
 
 `BudgetCreateForm.for_user` offers only the user's own expense categories that have no budget this month. Any other id fails "Not a valid choice" before the service runs, and the service checks ownership and type again.
 
@@ -116,7 +122,7 @@ On the **dashboard**, `main.dashboard` passes `budgets=summarize(...)` when the 
 
 ## Tests
 
-- `tests/test_budget_service.py`: exact storage on the 1st; invalid amounts; expense-only; foreign or missing categories; duplicates at the service and database level; the month range; what counts as spent (transfers excluded, archived history included, other users invisible); status boundaries; summary totals, ordering and unbudgeted spending; copy semantics; and interactions with category retyping and deletion.
+- `tests/test_budget_service.py`: exact storage on the 1st; invalid amounts; expense-only; foreign or missing categories; duplicates at the service and database level; the month range; what counts as spent (transfers excluded, archived history included, other users invisible); status boundaries; summary totals, ordering and unbudgeted spending; copy semantics; interactions with category retyping and deletion; and `save_budget_amounts` (creating and updating, re-checking every line against the user's expense categories, one commit, a failed commit changing nothing, no commit when nothing passes, and the month range).
 - `tests/test_budget_pages.py`: the HTTP flows, empty states, accessible capped progress bars, form choices, CSRF, cross-user 404s, escaping of hostile category names, the configured currency, and the dashboard card.
 
 ## Known limits

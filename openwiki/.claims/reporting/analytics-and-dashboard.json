@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c9938b11b4c1f883b9f1412caa0b123f4ac0255773655e081c7317ead5633989",
+  "pageVersion": "sha256:b374959f0b4079a2e99f31800c755a839d8556b13abf6e8a1d11b999d84930e7",
   "claims": [
     {
       "id": "claim_7abcf3e607ec480e91992e2a4c02e030",
@@ -149,10 +149,30 @@
           "version": "repo-lines-v1:sha256:68794842dfaefe43cb2cab5b204d659740de34262ec5c6fb27d8be75bfccaed5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YzZhZmViNDFmZDljMDY0ZGExMjIzZmFmMjZiMDNiYjc4YmQ4ZjRiM2Y4YWI0MDU0MzgzMmEyNjZmMjU0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYmIxMjkwN2NhMGYwOWNmNTU5ZGUzMGRmMGE1MjVhMGY2MzlkMWE2YjkyNGFlNTUzZmMzZGY4NDRmNTlmMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwNGQ2ZGNiOWEyMTQxMTgzOTRhMWJjZGI2ZWZhZDc3ZDYxYmEzNzkwYTlkNTQxMGZhNzUyNTI1OTU2ZjJhNzUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e8348748efa64ddd90430f7aeebd655e",
+      "statement": "The Analytics page links to the AI yearly report for the year on screen only when both ASSISTANT_ENABLED and REPORT_ENABLED are true.",
+      "evidence": [
+        {
+          "resource": "repo://app/templates/analytics/index.html#L13-L19",
+          "version": "repo-lines-v1:sha256:99b365d00f1f99cbeca557cc958af35ed7078cdd7c8a44eb9303fc3fe1dd2464:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMzMTQzY2JkOTAzOGQ5MWI0Y2ZlYmQyMDBhYWU1ZWI3ZTNkOGZhMzQ0ZWNjYTE1ODIxZWI5MGI4N2JiY2U2NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmI0MTYzNjc2ZjY5ZWI5MTg1NGU1ODI4MTJlMTlhNDcxMTZlMTE1ODI2MGM2MjRjMWY2MmQ3NDRkMDM5ODUzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzQ2YzMwMmE2OWNkYmQxNzM1ZDFiNjNiYzcyNTVlODM1MmRkMzY1MjM0OWM0MmMxMzQzZTVjYWE2ZjYzZGEzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2M2Nzc2ZTA2OTgzMmNkODAyZjE3YzcxZjczMzI5ZTU3YTgwOGQyNDdhMGVjMTYxZGU1ZjRkMmUzYTQ2ZmU2NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8cee5deea7bf4ed98a75d14b68b8bb3b",
+      "statement": "The yearly report's facts table is computed from the same analytics, budget, transfer and account services as the Analytics page, including the previous year's period totals for comparison.",
+      "evidence": [
+        {
+          "resource": "repo://app/ai/report/facts.py#L85-L124",
+          "version": "repo-lines-v1:sha256:6947f740dd68a1df5deb0c7684c3119a64c4cd3895540e1b2d3e7c6890f3736b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNjM3ZGExYjllZmI2NWFlYWFkMzNlYjY3ZGEzYzJhMzMyM2NjMjgwOWFjZTg0OTU3YzZlMTRlMzIwNzY5ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYjliNjAwZjBlNWZmZWJlZGEyMTQ5OTk0NzkxMzFjNjIwZWVhY2JlMzMxNjFkNmJkMmIzZmM1MTg5NjJmZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyM2IxNTMzMjJkYmZmZThiNTg5ZGU3ZjM2ZTczOTUwYWYwNTEwY2YyY2U1ODk3NDg3ZTliMjZkM2NhYjNhYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0YjcwZTZmOTAxNmJiZmRkMGQ4NjQyOTQ5YzJjNTlhNzAwZDY2N2VmNTc1Y2QzMmY4YmEwZDZmZWIyMDY5OGMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T12:10:24.700Z"
+    "at": "2026-12-03T07:06:43.479Z"
   }
 }
